@@ -526,6 +526,17 @@
   .reveal .recap-can { text-align: left; font-size: 0.66em; padding: 0.5em 0.9em; margin-top: 0.6em; }
   .reveal section.expert .small { font-size: 0.68em; }
   .reveal section.expert ul.small { font-size: 0.68em; }
+  .reveal .levelkey { display: flex; align-items: center; gap: 0.9em; flex-wrap: wrap; margin-top: 0.55em; padding: 0.4em 0.7em;
+    border: 2px solid #dbe5f1; border-radius: 8px; font-size: 0.56em; color: var(--ink); }
+  .reveal .levelkey .ar { color: var(--navy); font-weight: 700; }
+  .reveal .levelkey .lk-lead { font-weight: 700; color: var(--navy); flex-basis: 100%; margin-bottom: -0.3em; }
+  .reveal .levelkey .lk { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 600; }
+  .reveal .levelkey .lk small { font-weight: 400; color: var(--muted); font-size: 0.92em; }
+  .reveal .levelkey .lk-n { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em;
+    border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.9em; }
+  .reveal .levelkey .lk-blue { background: #1d4ed8; } .reveal .levelkey .lk-green { background: #15803d; }
+  .reveal .levelkey .xbadge { display: inline-block; font-size: 0.8em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    color: #fff; background: #7c3aed; border-radius: 4px; padding: 0.15em 0.45em; }
   .reveal section.expert pre code { font-size: 0.62em !important; }
   </style>
 </head>
@@ -615,12 +626,13 @@
 <div class="st">8 · Projects<small>your turn</small></div>
 </div>
 <div class="grid4" style="margin-top:0.5em;">
-<div><img class="fig" src="assets/08_yolo_edge/g_nms_before.jpg" alt="35 raw YOLO boxes before NMS" style="max-height:300px;"><p class="cap">Level 2 · 35 raw boxes → 5</p></div>
-<div><img class="fig" src="assets/08_yolo_edge/g_task_pose.jpg" alt="YOLO26 pose estimation" style="max-height:300px;"><p class="cap">Level 3 · five tasks, one API</p></div>
-<div><img class="fig" src="assets/08_yolo_edge/u_pothole_test2.jpg" alt="Pothole detections from the trained YOLO26n" style="max-height:300px;"><p class="cap">Level 6 · your own pothole model</p></div>
-<div><img class="fig" src="assets/08_yolo_edge/g_imgsz.jpg" alt="Same photo at image sizes 160, 320 and 640" style="max-height:300px;"><p class="cap">Level 7 · speed vs size on the Pi</p></div>
+<div><img class="fig" src="assets/08_yolo_edge/g_nms_before.jpg" alt="35 raw YOLO boxes before NMS" style="max-height:230px;"><p class="cap">Level 2 · 35 raw boxes → 5</p></div>
+<div><img class="fig" src="assets/08_yolo_edge/g_task_pose.jpg" alt="YOLO26 pose estimation" style="max-height:230px;"><p class="cap">Level 3 · five tasks, one API</p></div>
+<div><img class="fig" src="assets/08_yolo_edge/u_pothole_test2.jpg" alt="Pothole detections from the trained YOLO26n" style="max-height:230px;"><p class="cap">Level 6 · your own pothole model</p></div>
+<div><img class="fig" src="assets/08_yolo_edge/g_imgsz.jpg" alt="Same photo at image sizes 160, 320 and 640" style="max-height:230px;"><p class="cap">Level 7 · speed vs size on the Pi</p></div>
 </div>
-<aside class="notes">Nine levels, each ends with a check or quiz. Levels 0-2 are ideas (paper and pen), 3-4 are the tools, 5-6 your own model, 7 the Pi, 8 the project. If time is short, Levels 3 and 4 can be run as self-study from Lab 8B.</aside>
+<div class="levelkey fragment"><span class="lk-lead">Each level follows the same path:</span><span class="lk"><b class="lk-n">1</b>Learn the idea <small>easy first</small></span><span class="ar">→</span><span class="lk"><span class="xbadge">Expert corner</span><small>Levels 2–7, optional</small></span><span class="ar">→</span><span class="lk"><b class="lk-n lk-blue">✓</b>Level recap <small>plain words</small></span><span class="ar">→</span><span class="lk"><b class="lk-n lk-green">?</b>Check or quiz <small>try first</small></span></div>
+<aside class="notes">Nine levels, each ends with a check or quiz. Levels 0-2 are ideas (paper and pen), 3-4 are the tools, 5-6 your own model, 7 the Pi, 8 the project. If time is short, Levels 3 and 4 can be run as self-study from Lab 8B. Point at the strip at the bottom: every level starts easy and ends with a plain-words recap and a check or quiz. The purple Expert corner slides (Levels 2-7) are optional depth: skip them if time is short, or set them as reading for strong students.</aside>
 </section>
 
 <section id="yolo-in-one-minute" class="slide level2" data-menu-title="YOLO in one minute">
