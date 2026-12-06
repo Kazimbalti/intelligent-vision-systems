@@ -567,6 +567,7 @@
 </div>
 </div>
 <p class="plain small"><b>Why this matters:</b> "detect, count, follow" is the most common computer-vision job in industry: shops, traffic, sport, farms, factories, robots. After today you can build one end to end, on a €100 computer.</p>
+<aside class="notes">Two minutes. Left: what they already have (CNNs, a pretrained detector, reading papers, a Pi). Right: today's path. Say what we skip and where it lives (R-CNN in L13, tracking in L11, NPUs in L14) so nobody waits for it.</aside>
 </section>
 
 <section id="learning-outcomes" class="slide level2" data-menu-title="Learning outcomes">
@@ -581,6 +582,7 @@
 <li><b>Train YOLO26</b> on your data; interpret losses, <b>precision, recall, F1, mAP50, mAP50-95</b>; pick a confidence threshold.</li>
 <li><b>Export to NCNN</b>, benchmark honestly, and run detection, an IP camera and a <b>pan-tilt tracker</b> on a <b>Raspberry Pi 5</b>.</li>
 </ol>
+<aside class="notes">Read the seven outcomes quickly; they are the exam and lab targets. Point out that outcome 6 (train and read P, R, F1, mAP) is the one employers ask about most.</aside>
 </section>
 
 <section id="roadmap" class="slide level2" data-menu-title="Roadmap">
@@ -602,6 +604,7 @@
 <div><img class="fig" src="assets/08_yolo_edge/u_pothole_test2.jpg" alt="Pothole detections from the trained YOLO26n" style="max-height:300px;"><p class="cap">Level 6 · your own pothole model</p></div>
 <div><img class="fig" src="assets/08_yolo_edge/g_imgsz.jpg" alt="Same photo at image sizes 160, 320 and 640" style="max-height:300px;"><p class="cap">Level 7 · speed vs size on the Pi</p></div>
 </div>
+<aside class="notes">Nine levels, each ends with a check or quiz. Levels 0-2 are ideas (paper and pen), 3-4 are the tools, 5-6 your own model, 7 the Pi, 8 the project. If time is short, Levels 3 and 4 can be run as self-study from Lab 8B.</aside>
 </section>
 
 <section id="yolo-in-one-minute" class="slide level2" data-menu-title="YOLO in one minute">
@@ -614,6 +617,7 @@
 </div>
 <p class="plain" style="font-size:0.7em; margin-top:0.6em;"><b>Analogy:</b> a class of 400 students looks at one photo, each student watching one small square. Each one shouts "a person's centre is in my square, the person is about this big". The teacher (NMS) removes the students who shout about the same person.</p>
 <p class="tryit"><b>🖐 Try it now (2 min):</b> open <a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb">Lab 8B in Colab</a>, run the first three cells: <code>yolo predict model=yolo26n.pt source=bus.jpg</code>. You just ran YOLO26.</p>
+<aside class="notes">The whole lecture in one slide: grid, clean-up, deploy. Use the classroom analogy: each student watches one square; several shout about the same person, the teacher (NMS) keeps one shout. Ask: what goes wrong if two people are in one square? (answered in Level 2).</aside>
 </section>
 
 <section id="key-words" class="slide level2" data-menu-title="Key words in plain English">
@@ -630,12 +634,14 @@
 <tr><td>Export · NCNN</td><td>convert the model into a lean format; NCNN is fast on ARM CPUs like the Pi</td><td>compile a program for one machine</td></tr>
 <tr><td>Edge device</td><td>a small computer next to the camera, not in the cloud</td><td>the brain is inside the robot</td></tr>
 </table>
+<aside class="notes">Do not read the table. Point at IoU, NMS and mAP and say: by the end of today you will compute each one by hand. Students can come back to this slide as a glossary.</aside>
 </section>
 
 <section id="level-0" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 0 · Introduction to YOLO">
 <p class="sec-num">0</p>
 <p class="sec-title">Introduction to YOLO</p>
 <p class="sec-sub"><b>Level 0</b> · what YOLO is, classification, localisation, training a network, and why we need YOLO</p>
+<aside class="notes">Level 0: about 10 minutes. From classification to localisation, and why one output vector is not enough for detection.</aside>
 </section>
 
 <section id="objectives" class="slide level2" data-menu-title="Objectives">
@@ -663,6 +669,7 @@
 <li class="fragment" style="color:#9333ea;">YOLO outperforms previous object detection algorithms.</li>
 </ul>
 <p class="plain small fragment"><b>In plain words:</b> older detectors looked at an image thousands of times (one window or region at a time). YOLO looks at it <b>once</b>. Redmon et al., <a href="https://arxiv.org/abs/1506.02640">arXiv 1506.02640</a>.</p>
+<aside class="notes">Reveal line by line. Key contrast: sliding windows / R-CNN look at the image thousands of times; YOLO looks once. Mention Redmon 2015 (the paper is linked) and that the name is literally the idea.</aside>
 </section>
 
 <section id="image-classification" class="slide level2" data-menu-title="Image Classification">
@@ -676,6 +683,7 @@
 </div>
 <div><img class="fig" src="assets/08_yolo_edge/f_deer.jpg" alt="A deer on grass" style="max-height:560px;"></div>
 </div>
+<aside class="notes">Classification answers only 'what?'. The network outputs one score per class: Deer = 1, Person = 0. Ask: what if the photo had both?</aside>
 </section>
 
 <section id="object-localization-1" class="slide level2" data-menu-title="Object Localization">
@@ -687,6 +695,7 @@
 </div>
 <div><img class="fig" src="assets/08_yolo_edge/f_deer.jpg" alt="A deer on grass" style="max-height:560px;"></div>
 </div>
+<aside class="notes">Localisation adds 'where?': the same network must also output a box. Still one object per image at this stage.</aside>
 </section>
 
 <section id="object-localization-2" class="slide level2" data-menu-title="Object Localization: output">
@@ -704,6 +713,7 @@
 <img class="fig fragment" data-fragment-index="5" src="assets/08_yolo_edge/f_deer_box.jpg" alt="The deer with a red bounding box" style="max-height:560px;">
 </div>
 </div>
+<aside class="notes">The output is now class scores plus four box numbers. Next slide writes this as one vector.</aside>
 </section>
 
 <section id="localization-vector" class="slide level2" data-menu-title="Object Localization: vector size 7">
@@ -742,6 +752,7 @@
 <div class="fragment" style="flex:1.6;"><p class="lbl" style="color:#dc2626;">Convolutional Neural Network</p><svg viewBox="0 0 520 300" class="stack-svg" role="img" aria-label="A convolutional neural network drawn as layers of nodes"><rect x="2" y="2" width="516" height="296" rx="18" fill="#fff" stroke="#d8e0ea" stroke-width="2"/><g font-family="Source Sans Pro, sans-serif"><line x1="40" y1="59" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="392" y1="69" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="69" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="126" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="126" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="184" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="184" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="241" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="241" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><circle cx="40" cy="59" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="98" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="136" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="174" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="212" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="251" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="128" cy="69" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="126" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="184" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="241" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="63" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="109" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="155" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="201" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="247" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="63" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="109" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="155" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="201" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="247" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="69" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="126" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="184" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="241" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="480" cy="98" r="11" fill="#ef7f72" stroke="#fff" stroke-width="2"/><circle cx="480" cy="212" r="11" fill="#ef7f72" stroke="#fff" stroke-width="2"/><text x="40" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">input layer</text><text x="260" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">hidden layers</text><text x="480" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">output layer</text></g></svg></div>
 <div class="fragment"><p class="lbl">&nbsp;</p><p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}P_c\\B_x\\B_y\\B_w\\B_h\\C_1\\C_2\end{bmatrix}\]</p></div>
 </div>
+<aside class="notes">Each training image comes with its target vector y. The deer has C1 = 1, the person C2 = 1. The CNN learns to map X to y with an ordinary loss, nothing new yet.</aside>
 </section>
 
 <section id="training-nn-2" class="slide level2" data-menu-title="Training of a Neural Network: a new image">
@@ -756,6 +767,7 @@
 <div class="fragment"><p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}1\\40\\55\\39\\70\\0\\1\end{bmatrix}\]</p></div>
 <div class="fragment"><img class="fig" src="assets/08_yolo_edge/f_man_box.jpg" alt="The man with the predicted red box" style="max-height:300px;"></div>
 </div>
+<aside class="notes">After training, a new image goes in and a 7-number vector comes out: read it aloud (P_c = 1, box 40, 55, 39, 70, person). Ask: how would you draw this box?</aside>
 </section>
 
 <section id="why-need-yolo" class="slide level2" data-menu-title="Issue: why do we need YOLO?">
@@ -767,6 +779,7 @@
 <p class="fragment" style="color:#e11d48;">For example if we have 10 objects in an image then the size of the vector will be 10 x7 = 70</p>
 <p class="fragment" style="text-align:center;"><span style="background:#ffe600; color:#dc2626; font-weight:700; text-decoration:underline;">So we need to have some thing else</span></p>
 </div>
+<aside class="notes">The core problem: the number of objects changes from image to image, but a network has a fixed output size. 10 objects would need 70 outputs, 11 would not fit. That is why we need something else: the grid.</aside>
 </section>
 
 <section id="level-0-check" class="slide level2" data-menu-title="Level 0 check">
@@ -776,12 +789,14 @@
 <div class="qa"><button class="qa-q"><span class="qn">1</span><span>A photo is 640 × 480. A dog's box goes from (64, 48) to (320, 288). Write the 7-number vector (class order: person, dog).</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">Centre (192, 168) → b<sub>x</sub> = 192/640 = <b>0.3</b>, b<sub>y</sub> = 168/480 = <b>0.35</b>; size 256 × 240 → b<sub>w</sub> = <b>0.4</b>, b<sub>h</sub> = <b>0.5</b>. Vector: <b>[1, 0.3, 0.35, 0.4, 0.5, 0, 1]</b>.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">2</span><span>The image has no object. What is p<sub>c</sub>, and what should the loss do with the other six numbers?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">p<sub>c</sub> = 0, and the other numbers are <b>ignored</b> in the loss ("don't care"): there is no box to be right or wrong about.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">3</span><span>Why is classification + "one box" not enough for a traffic camera?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">A street has a <b>changing number</b> of cars and people. One vector can only describe one object; we need an output that can hold many objects with a fixed size: the YOLO grid.</div></div>
+<aside class="notes">Give 2 minutes for question 1 on paper before revealing. Common mistake: forgetting to divide by the image width and height, or using corners instead of the centre.</aside>
 </section>
 
 <section id="level-1" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 1 · YOLO Algorithm">
 <p class="sec-num">1</p>
 <p class="sec-title">YOLO Algorithm</p>
 <p class="sec-sub"><b>Level 1</b> · the grid, one vector per cell, training and prediction</p>
+<aside class="notes">Level 1: about 12 minutes. The YOLO grid: one vector per cell, so the output size is fixed no matter how many objects there are.</aside>
 </section>
 
 <section id="yolo-grid" class="slide level2" data-menu-title="YOLO Algorithm: grid cells">
@@ -790,7 +805,7 @@
 <div>
 <p class="srcwords fragment" style="color:#9333ea; font-size:0.78em;">YOLO Algorithm will divide the image into grid cells. I am using 4 x 4 grid here, there can be 19 x 19 or 3 x 3 grid.</p>
 <div class="grid2 fragment" style="grid-template-columns: 1.4fr 1fr; align-items:center;">
-<p class="redbox">As we have no bounding object in this grid cell, so probability of class Pc will be zero and the rest of the values doesnot matter</p>
+<p class="redbox">As we have no bounding object in this grid cell, so probability of class Pc will be zero and the rest of the values do not matter</p>
 <p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}P_c = 0\\B_x\\B_y\\B_w\\B_h\\C_1\\C_2\end{bmatrix}\]</p>
 </div>
 </div>
@@ -800,6 +815,7 @@
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8A in Colab</a>
+<aside class="notes">The image is cut into a 4 x 4 grid (real YOLO uses 13 x 13 up to 80 x 80). A cell with no object centre gets P_c = 0, and its other six numbers do not matter: the loss ignores them.</aside>
 </section>
 
 <section id="yolo-grid-cow" class="slide level2" data-menu-title="YOLO Algorithm: the centre cell">
@@ -837,6 +853,7 @@
 <div class="fragment" style="flex:1.6;"><svg viewBox="0 0 520 300" class="stack-svg" role="img" aria-label="A convolutional neural network drawn as layers of nodes"><rect x="2" y="2" width="516" height="296" rx="18" fill="#fff" stroke="#d8e0ea" stroke-width="2"/><g font-family="Source Sans Pro, sans-serif"><line x1="40" y1="59" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="59" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="98" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="136" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="174" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="212" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="40" y1="251" x2="128" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="69" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="126" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="184" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="128" y1="241" x2="216" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="63" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="109" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="155" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="201" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="63" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="109" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="155" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="201" stroke="#9db7e6" stroke-width="1"/><line x1="216" y1="247" x2="304" y2="247" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="63" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="109" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="155" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="201" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="69" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="126" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="184" stroke="#9db7e6" stroke-width="1"/><line x1="304" y1="247" x2="392" y2="241" stroke="#9db7e6" stroke-width="1"/><line x1="392" y1="69" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="69" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="126" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="126" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="184" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="184" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="241" x2="480" y2="98" stroke="#f4a4a4" stroke-width="1"/><line x1="392" y1="241" x2="480" y2="212" stroke="#f4a4a4" stroke-width="1"/><circle cx="40" cy="59" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="98" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="136" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="174" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="212" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="40" cy="251" r="11" fill="#b8b8b8" stroke="#fff" stroke-width="2"/><circle cx="128" cy="69" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="126" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="184" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="128" cy="241" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="63" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="109" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="155" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="201" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="216" cy="247" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="63" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="109" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="155" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="201" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="304" cy="247" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="69" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="126" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="184" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="392" cy="241" r="11" fill="#7fa2e0" stroke="#fff" stroke-width="2"/><circle cx="480" cy="98" r="11" fill="#ef7f72" stroke="#fff" stroke-width="2"/><circle cx="480" cy="212" r="11" fill="#ef7f72" stroke="#fff" stroke-width="2"/><text x="40" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">input layer</text><text x="260" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">hidden layers</text><text x="480" y="22" text-anchor="middle" font-size="15" fill="#5b6b7b">output layer</text></g></svg></div>
 </div>
 <p class="plain small fragment">Each training image becomes a <b>4 × 4 × 7 = 112</b>-number target: one 7-vector per cell, most with \(P_c = 0\). The network learns to output this whole tensor in <b>one</b> forward pass.</p>
+<aside class="notes">4 x 4 cells x 7 numbers = 112 numbers per image. Most cells have P_c = 0 and their other numbers are ignored in the loss. One forward pass produces the whole tensor.</aside>
 </section>
 
 <section id="yolo-prediction" class="slide level2" data-menu-title="Prediction: 16 such vectors">
@@ -849,6 +866,7 @@
 <div class="grid2 fragment" style="grid-template-columns: 1fr auto; align-items:center; width:60%; margin:0.4em 0 0 auto;">
 <p class="bluebox">16 such vectors</p><p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}P_c\\B_x\\B_y\\B_w\\B_h\\C_1\\C_2\end{bmatrix}\]</p>
 </div>
+<aside class="notes">At test time the network outputs 16 vectors; we keep cells with a high P_c and draw their boxes. Then show the problem on the next slide: several cells claim the same object.</aside>
 </section>
 
 <section id="grid-demo" class="slide level2" data-menu-title="Live demo: grid size">
@@ -872,6 +890,7 @@
 <p class="sec-num">2</p>
 <p class="sec-title">IoU, non-max suppression &amp; two objects in one cell</p>
 <p class="sec-sub"><b>Level 2</b> · one box per object, then the modern answers: anchors, anchor-free heads, three grids, no NMS</p>
+<aside class="notes">Level 2: about 20 minutes with the two demos. First the classic fix (IoU + NMS), then how modern YOLO changed it: anchors, anchor-free heads, three grids, and YOLO26 with no NMS.</aside>
 </section>
 
 <section id="issue-multiple-boxes" class="slide level2" data-menu-title="ISSUE: multiple boxes per object">
@@ -912,6 +931,7 @@
 <p class="bluebox fragment" data-fragment-index="4" style="font-size:0.75em; margin-top:0.5em;">\(IOU = \dfrac{\text{Intersect Area}}{\text{Union Area}}\)</p>
 </div>
 </div>
+<aside class="notes">IoU = overlap area / union area: 1 means identical boxes, 0 means no overlap. For one class, keep the most confident box and drop boxes overlapping it by more than 0.65.</aside>
 </section>
 
 <section id="nms-source" class="slide level2" data-menu-title="Non-Max Suppression">
@@ -924,6 +944,7 @@
 </div>
 </div>
 <p class="plain small fragment"><b>The steps:</b> ① sort the boxes of one class by confidence ② keep the best ③ delete every box with IoU &gt; 0.65 with it ④ repeat with what is left, then do the next class. Deer: 0.95 kept, 0.75 and 0.55 deleted.</p>
+<aside class="notes">This keep-the-best, drop-the-overlaps procedure is non-max suppression. Walk through the deer: 0.95 kept, 0.75 and 0.55 removed because they overlap it heavily. Repeat for each class.</aside>
 </section>
 
 <section id="two-centres" class="slide level2" data-menu-title="What if one grid cell has the centre of two objects">
@@ -935,6 +956,7 @@
 <div class="fragment"><p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}1\\0.05\\0.3\\2\\3\\1\\0\end{bmatrix}\]</p></div>
 </div>
 </div>
+<aside class="notes">New problem: the girl and the fox have their centres in the same cell, but one 7-vector can describe only one of them.</aside>
 </section>
 
 <section id="vector-14" class="slide level2" data-menu-title="A vector of size 14">
@@ -950,6 +972,7 @@
 </div>
 </div>
 <p class="plain small fragment"><b>Next:</b> this "two boxes per cell" idea became <b>anchor boxes</b> (YOLO v2–v7), and modern YOLO replaced it with <b>anchor-free</b> heads on three grids. The next slides go from here to YOLO26.</p>
+<aside class="notes">Fix from the source: give each cell two 7-number slots (14 numbers). Say that this idea grew into anchor boxes in YOLO v2-v7; the next slides go from here to YOLO26.</aside>
 </section>
 
 <section id="iou" class="slide level2" data-menu-title="Intersection over Union">
@@ -976,6 +999,7 @@
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8A in Colab</a>
+<aside class="notes">Do the worked example on the board: A and B overlap by half their width, intersection 50, union 150, IoU = 1/3. Stress the three uses of IoU: training loss, NMS and evaluation (mAP50).</aside>
 </section>
 
 <section id="iou-demo" class="slide level2" data-menu-title="Live demo: IoU">
@@ -988,6 +1012,7 @@
 <p class="tryit small"><b>🖐 Find:</b> (1) two boxes with IoU ≈ 0.5: how much do they <i>look</i> like they overlap? (2) a small box fully inside a big one: why is IoU low even though "they overlap completely"?</p>
 </div>
 </div>
+<aside class="notes">Let a student drive. Task 1: most people think IoU 0.5 looks like a small overlap; it is actually a lot. Task 2: a small box inside a big one has low IoU because the union is the big box.</aside>
 </section>
 
 <section id="nms-why" class="slide level2" data-menu-title="Why NMS? Real raw boxes">
@@ -1026,6 +1051,7 @@
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8A in Colab</a>
+<aside class="notes">Five steps; step 4 is the heart. Ask: what happens with IoU threshold 0.1 in a crowd? (neighbours merge). Then the hidden cost: NMS time grows with the number of boxes, so busy frames are slower, which hurts real-time systems.</aside>
 </section>
 
 <section id="nms-demo" class="slide level2" data-menu-title="Live demo: NMS on real boxes">
@@ -1042,6 +1068,7 @@
 <p class="small">Green = kept · grey = still a candidate · red dashed = just deleted. Set IoU to <b>0.05</b>: the man behind the left person disappears.</p>
 </div>
 </div>
+<aside class="notes">These are the real 35 raw boxes from YOLO11n on bus.jpg. Press one NMS step a few times, then run all: 5 boxes remain. Then set the IoU threshold to 0.05 and watch a real person disappear.</aside>
 </section>
 
 <section id="two-objects-one-cell" class="slide level2" data-menu-title="Two objects in one cell: anchors">
@@ -1064,6 +1091,7 @@
 </div>
 </div>
 <p class="plain fragment"><b>Next slide</b> answers "what is anchor-free?" (the question from the YOLOv8 document), the change that YOLOv8, YOLO11 and YOLO26 all use.</p>
+<aside class="notes">History in one slide: v1 gave each cell B boxes (7 x 7 x 30 = 1470 outputs); v2-v7 used anchors (preset shapes found by k-means). Ask which downside matters for potholes: anchors must be retuned for new shapes.</aside>
 </section>
 
 <section id="anchor-free" class="slide level2" data-menu-title="What is anchor-free?">
@@ -1096,6 +1124,7 @@
 <p class="note small fragment">YOLOv8 and YOLO11 predict each distance as a small probability distribution (<b>DFL</b>, distribution focal loss). <b>YOLO26 removes DFL</b> and regresses the four numbers directly: simpler to export to NCNN, TFLite and NPUs.</p>
 </div>
 </div>
+<aside class="notes">Modern heads predict four distances (l, t, r, b) from a grid point: no preset shapes to tune. v8 and 11 predict each distance as a small distribution (DFL); YOLO26 drops DFL, which makes export to NCNN and NPUs simpler.</aside>
 </section>
 
 <section id="multi-scale" class="slide level2" data-menu-title="Three grids: 8400 predictions">
@@ -1126,6 +1155,7 @@
 </ul>
 </div>
 </div>
+<aside class="notes">Three grids (stride 8, 16, 32) catch small, medium and large objects. 80^2 + 40^2 + 20^2 = 8400 predictions, each 84 numbers: students will print (1, 84, 8400) in Lab 8B. Backbone, neck, head in one sentence each.</aside>
 </section>
 
 <section id="train-vs-predict" class="slide level2" data-menu-title="Training vs prediction">
@@ -1153,6 +1183,7 @@
 </div>
 </div>
 <p class="plain fragment"><b>Remember the three times</b> Ultralytics prints for every image: <b>preprocess</b> (step 1) · <b>inference</b> (step 2) · <b>postprocess</b> (steps 3–5). On the Raspberry Pi all three count towards your FPS.</p>
+<aside class="notes">Left column is training, right is inference. Point at step 4 of prediction (NMS) and say: YOLO26 removes this step, next slide. Remind them that preprocess and postprocess also cost time on the Pi.</aside>
 </section>
 
 <section id="nms-free" class="slide level2" data-menu-title="YOLO26: NMS-free, end to end">
@@ -1185,6 +1216,7 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <p class="warn small fragment">Some exports (e.g. NCNN) still use the NMS path; check the export log.</p>
 </div>
 </div>
+<aside class="notes">YOLO26 trains two heads: one-to-many (rich signal, needs NMS) and one-to-one (one box per object). Inference uses only the one-to-one head: output (1, 1000, 6), no NMS. Benefit on the edge: steady latency and simpler export.</aside>
 </section>
 
 <section id="level-1-check" class="slide level2" data-menu-title="Level 1 check">
@@ -1193,6 +1225,7 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <div class="qa"><button class="qa-q"><span class="qn">2</span><span>How many predictions does YOLO26 make for a 320 × 320 image (strides 8, 16, 32)?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">40² + 20² + 10² = 1600 + 400 + 100 = <b>2100</b>: 4× fewer than at 640. This is one reason <code>imgsz=320</code> is faster on the Pi.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">3</span><span>In one sentence: what does an anchor-free head predict at each grid point?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">The class scores and the <b>four distances</b> from the point to the left, top, right and bottom sides of the box, with no preset anchor shapes.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">4</span><span>A box is much larger than its cell (the bus). Is that a problem?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">No. Only the <b>centre</b> must be in the cell; the size can be anything. The coarse 20 × 20 grid (stride 32) sees large objects best.</div></div>
+<aside class="notes">Questions 2 and 4 are the important ones: 2100 predictions at 320 explains why imgsz 320 is fast on the Pi; 4 checks they understood that only the centre must be in the cell.</aside>
 </section>
 
 <section id="level-2-quiz" class="slide level2" data-menu-title="Level 2 quiz">
@@ -1205,12 +1238,14 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <div class="mcq" data-answer="d"><p class="mq">4. The main edge advantage of YOLO26's NMS-free head is…</p><div class="opts"><button data-k="a">a) higher mAP</button><button data-k="b">b) more classes</button><button data-k="c">c) bigger images</button><button data-k="d">d) steady latency + simpler export</button></div><p class="why">✓ mAP is slightly lower; the win is deployment: no crowd-dependent loop, no NMS operator to port.</p></div>
 </div>
 <p class="mcq-score">Score: <b>0</b> / 4 <button class="mcq-reset">reset</button></p>
+<aside class="notes">One try each. Q2 surprises many: to keep two people standing close, raise the IoU threshold. Q4 links to Level 7: the NMS-free win is steady latency and simpler export.</aside>
 </section>
 
 <section id="level-3" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 3 · The YOLO family">
 <p class="sec-num">3</p>
 <p class="sec-title">Introduction to YOLOv8, YOLO11 and YOLO26</p>
 <p class="sec-sub"><b>Level 3</b> · what YOLOv8 is, its key features, anchor-free, YOLO11, and YOLO26 built for the edge</p>
+<aside class="notes">Level 3: about 20 minutes. The YOLO family, with real numbers, and how to pick a version and size for a device.</aside>
 </section>
 
 <section id="v8-objectives" class="slide level2" data-menu-title="YOLOv8: objectives">
@@ -1254,12 +1289,14 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <text x="750" y="370" fill="#28568a" font-size="22" font-weight="700">v1–v4: one research group's Darknet code → v5 onwards: Python packages → today: one API for many versions and tasks</text>
 </g></svg>
 <p class="plain fragment"><b>In plain words:</b> "YOLO" is now a <b>family name</b>, not one model. Ultralytics' package runs v3, v5, v8, 11 and 26 with the same commands, so switching versions is changing one file name.</p>
+<aside class="notes">Ten years in one line: Darknet (v1-v4), then Python packages; today one Ultralytics API runs v8, 11 and 26 with the same commands. Switching version = changing a file name.</aside>
 </section>
 
 <section id="yolov8" class="slide level2" data-menu-title="YOLOv8 (2023)">
 <h2>What is YOLOv8</h2>
 <ul class="bigbullets"><li class="fragment" style="color:#e11d48;">The latest version of YOLO, YOLOv8 was released on January 10, 2023, claiming advancements in structure and architectural changes with better results.</li><li class="fragment" style="color:#2563eb;">YOLOv8 is the newest state of the art YOLO model that can be used for object detection, image classification and instance segmentation tasks.</li><li class="fragment" style="color:#f2665a;">In YOLOv8 the issue of prolonged training is somewhat addressed.</li><li class="fragment" style="color:#9333ea;">The tradeoff between training time and precision is achieved more in YOLOv8.</li></ul><p class="bluebox fragment" style="font-size:0.55em; width:70%; margin:0.3em auto 0;">“Latest” in 2023. Since then: YOLO11 (2024) and YOLO26 (January 2026), later in this level.</p>
 
+<aside class="notes">Source slide: YOLOv8 was 'the latest' in January 2023. The blue bar updates it: YOLO11 came in 2024 and YOLO26 in January 2026.</aside>
 </section>
 
 <section id="yolov8-details" class="slide level2" data-menu-title="YOLOv8 under the hood">
@@ -1289,12 +1326,14 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <tr><td>COCO mAP50-95</td><td>37.3</td><td>44.9</td><td>50.2</td><td>52.9</td><td>53.9</td></tr>
 <tr><td>CPU ONNX ms · params M</td><td>80.4 · 3.2</td><td>128.4 · 11.2</td><td>234.7 · 25.9</td><td>375.2 · 43.7</td><td>479.1 · 68.2</td></tr>
 </table>
+<aside class="notes">What changed in v8 (anchor-free, decoupled head, C2f, DFL) and why it became the standard: pip install ultralytics and five tasks in one API. Table: n to x trade mAP for time.</aside>
 </section>
 
 <section id="v8-key-features" class="slide level2" data-menu-title="Key features of YOLOv8">
 <h2>Key Features of YOLOv8</h2>
 <ul class="bigbullets"><li class="fragment" style="color:#e11d48;">The key feature of YOLOv8 is its Extensibility, it is designed as a framework that supports all previous versions of YOLO, making it easier to switch between different versions and compare their performance.</li><li class="fragment" style="color:#2563eb;">YOLOv8 includes a new back bone network, a new anchor free detection head and a new loss function.</li><li class="fragment" style="color:#f2665a;">YOLOv8 is highly efficient and can run on variety of hardware platforms, from CPU’s to GPU’s.</li><li class="fragment" style="color:#9333ea;">Anchor free detections are faster and more accurate than previous versions.</li></ul>
 
+<aside class="notes">Extensibility is the key word: one framework for all versions. Anchor-free detection and the new head and loss were covered in Level 2.</aside>
 </section>
 
 <section id="v8-anchor-free" class="slide level2" data-menu-title="What is anchor free (YOLOv8)">
@@ -1318,7 +1357,7 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 
 <section id="v8-reasons" class="slide level2" data-menu-title="Reasons for using YOLOv8">
 <h2>What are the reasons for using YOLOv8</h2>
-<p class="srcwords fragment" style="color:#e11d48; font-size:0.78em; margin:0 0 0.3em;">Here are the few reasons why you should consider using YOLOv8 for your Computer Vision Project.</p><ul class="bigbullets tightb"><li class="fragment" style="color:#2563eb;">YOLOv8 has a high rate of accuracy measured by COCO and Roboflow<br><span style="font-size:0.85em;">(COCO is the bench mark that people usually use in object detection)</span></li><li class="fragment" style="color:#f2665a;">YOLOv8 outperforms other YOLO models in terms of speed and accuracy, the Mean Average Precision of 53.7 has been marked.</li><li class="fragment" style="color:#9333ea;">YOLOv8 can be installed in two ways from the source and via pip. This is because it is the first iteration of YOLO to have an official package.</li><li class="fragment" style="color:#3730a3;">New backbone network, new anchor free detection head and new loss function makes things much faster.</li><li class="fragment" style="color:#3730a3;">YOLOv8 doesnot predict based on bounding box anchors which is what the other models used to do.</li></ul>
+<p class="srcwords fragment" style="color:#e11d48; font-size:0.78em; margin:0 0 0.3em;">Here are the few reasons why you should consider using YOLOv8 for your Computer Vision Project.</p><ul class="bigbullets tightb"><li class="fragment" style="color:#2563eb;">YOLOv8 has a high rate of accuracy measured by COCO and Roboflow<br><span style="font-size:0.85em;">(COCO is the bench mark that people usually use in object detection)</span></li><li class="fragment" style="color:#f2665a;">YOLOv8 outperforms other YOLO models in terms of speed and accuracy, the Mean Average Precision of 53.7 has been marked.</li><li class="fragment" style="color:#9333ea;">YOLOv8 can be installed in two ways from the source and via pip. This is because it is the first iteration of YOLO to have an official package.</li><li class="fragment" style="color:#3730a3;">New backbone network, new anchor free detection head and new loss function makes things much faster.</li><li class="fragment" style="color:#3730a3;">YOLOv8 does not predict based on bounding box anchors which is what the other models used to do.</li></ul>
 
 <aside class="notes">53.7 is the mAP50-95 of the largest model, YOLOv8x (53.9 in today's docs). The table later in this level has every size.</aside>
 </section>
@@ -1327,6 +1366,7 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <h2 class="hl-title">YOLO11 Performance Comparison</h2>
 <div class="fragment" style="text-align:center;"><img class="fig" src="assets/08_yolo_edge/s_yolo11_chart.jpg" alt="COCO mAP50-95 against T4 TensorRT latency: YOLO11 above YOLOv5 to YOLOv10 and other detectors" style="max-height:470px;"></div><p class="small fragment" style="text-align:center;"><b>Up and left is better:</b> more accurate (mAP) <i>and</i> faster (ms per image). The dark blue YOLO11 line is above the older versions at every speed.</p>
 
+<aside class="notes">Read the chart: up and to the left is better. The YOLO11 curve sits above older versions at every latency.</aside>
 </section>
 
 <section id="yolo11" class="slide level2" data-menu-title="YOLO11 (2024)">
@@ -1353,6 +1393,7 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 </div>
 </div>
 <p class="plain fragment"><b>When to keep YOLO11:</b> an existing C++ pipeline that expects NMS-style outputs, or a paper that uses it as a 2024 baseline. Otherwise new projects start with YOLO26.</p>
+<aside class="notes">YOLO11 = efficiency: C3k2 blocks and a small attention block (C2PSA, Lecture 7). 11m beats v8m with 22 % fewer parameters. Keep 11 only as a 2024 baseline or for pipelines that expect NMS output.</aside>
 </section>
 
 <section id="yolo11-implementation" class="slide level2" data-menu-title="YOLO11: implementation">
@@ -1369,6 +1410,7 @@ yolo predict model=yolo11n.pt
 <p class="cap">Object Detection with YOLO11 (yolo11n, from the Level 4 notebook): 12 persons, 1 bus, 2 traffic lights, 3 backpacks, 1 handbag in 8.5 ms on a T4.</p></div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
+<aside class="notes">One line of code from the notebook; the result image is from Level 4. Point to docs.ultralytics.com/models for the full tables.</aside>
 </section>
 
 <section id="yolo26-intro" class="slide level2" data-menu-title="YOLO26 (2026)">
@@ -1377,6 +1419,7 @@ yolo predict model=yolo11n.pt
 <h3 class="fragment" style="margin-top:0.5em;">🚀 Key Innovations in YOLO26</h3>
 <p class="srcwords fragment" style="font-size:0.95em;">YOLO26 represents a major departure from previous versions by focusing on native <b>end-to-end</b> detection. It is designed specifically for high performance on <b>CPUs and edge devices</b> (like mobile phones and robotics) rather than just high-end GPUs.</p>
 <a class="absolute lab-link" href="assets/08_yolo_edge/YOLO26_whiteboard.excalidraw" title="Open in excalidraw.com: File → Open" style="right:24px; top:6px;">🧾 YOLO26 whiteboard</a>
+<aside class="notes">YOLO26 (January 2026) is built for CPUs and edge devices: end-to-end, no NMS. Open the whiteboard link if you want to draw the ideas live.</aside>
 </section>
 
 <section id="yolo26-ideas" class="slide level2" data-menu-title="YOLO26: NMS-free and no DFL">
@@ -1401,6 +1444,7 @@ yolo predict model=yolo11n.pt
 <p>YOLO26 addresses a classic weakness of YOLO models: detecting tiny objects. <b>How it works:</b> It uses ProgLoss (Progressive Loss Balancing) and STAL to give more weight to small or low-contrast objects during training. <b>The Benefit:</b> Significant accuracy boosts in aerial (drone) imagery and security surveillance.</p></div>
 <p class="warn small fragment"><b>Read numbers carefully:</b> "up to 43 %" is the best case (YOLO26n vs YOLO11n, CPU ONNX: 38.9 vs 56.1 ms = 31 % in the docs table). Always check the basis.</p>
 
+<aside class="notes">Innovations 3-5: MuSGD (an optimiser idea from LLM training), faster CPU inference, and STAL for small objects. Warn about marketing numbers: 'up to 43 %' is the best case; the docs table gives 31 % for the nano model.</aside>
 </section>
 
 <section id="yolo26-more" class="slide level2" data-menu-title="YOLO26: segmentation, pose, OBB">
@@ -1412,6 +1456,7 @@ yolo predict model=yolo11n.pt
 <div class="innov fragment" style="--c:#7c3aed;"><b>Refined OBB Decoding</b>
 <p>Introduces a specialized angle loss to improve detection accuracy for square-shaped objects and optimizes OBB decoding to resolve boundary discontinuity issues.</p></div>
 
+<aside class="notes">Task heads also improved: segmentation masks, pose (RLE) and OBB angle loss. Matters for the restaurant project (pose).</aside>
 </section>
 
 <section id="five-tasks" class="slide level2" data-menu-title="Five tasks, one API">
@@ -1429,6 +1474,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 </div>
 </div>
 
+<aside class="notes">One API, five tasks: change only the model file (-seg, -pose, -cls, -obb). Link to the projects: restaurant = detect + pose; padel = detect + a custom ball model.</aside>
 </section>
 
 <section id="yoloe" class="slide level2" data-menu-title="YOLOE-26: open vocabulary">
@@ -1442,12 +1488,14 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 </div>
 </div>
 
+<aside class="notes">YOLOE-26 finds classes you never trained, from a text or visual prompt. The 'glasses' miss in our run shows the limit: text prompts are not magic, check the output.</aside>
 </section>
 
 <section id="yolo26-vs-11" class="slide level2" data-menu-title="YOLO26 vs YOLO11">
 <h2 class="hl-title">Comparison between YOLO26 Vs YOLO11</h2>
 <p class="srcwords fragment" style="font-size:0.75em;">If you are currently using YOLO11, you might be wondering if it’s worth the switch. Here is the breakdown shown below.</p><table class="simple vs26 fragment"><tr><th>Feature</th><th>YOLO11 (The Reliable Workhorse)</th><th>YOLO26 (The Edge King)</th></tr><tr class="fragment"><td><b>Inference Style</b></td><td>Requires NMS Post-Processing</td><td>Native End-to-End (NMS-Free)</td></tr><tr class="fragment"><td><b>CPU Speed</b></td><td>Standard</td><td>Up to 43% Faster on CPUs</td></tr><tr class="fragment"><td><b>Exportability</b></td><td>Occasional DFL-related export lag</td><td>Seamless (DFL-Free architecture)</td></tr><tr class="fragment"><td><b>Training Stability</b></td><td>Good</td><td>Superior (MuSGD Optimizer)</td></tr><tr class="fragment"><td><b>Small Object Accuracy</b></td><td>Strong</td><td>Enhanced (ProgLoss + STAL)</td></tr><tr class="fragment"><td><b>Primary Focus</b></td><td>Accuracy &amp; GPU Efficiency</td><td>Edge Deployment &amp; Simplicity</td></tr></table>
 
+<aside class="notes">Source comparison table. Read the YOLO26 column as the edge story: no NMS, faster CPU, cleaner export, better small objects.</aside>
 </section>
 
 <section id="compare-table" class="slide level2" data-menu-title="v8 vs 11 vs 26: the numbers">
@@ -1462,6 +1510,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 </table>
 <p class="cap fragment">Source: Ultralytics docs, model comparison pages (YOLO26 vs YOLO11, YOLO26 vs YOLOv8). Speeds from Ultralytics' own hardware.</p>
 <p class="tryit small fragment"><b>🖐 Read the table (3 min):</b> (1) Which version is the best at every size for <b>accuracy</b>? (2) For a <b>CPU</b>, where does YOLO26 win clearly, and where does YOLO11 win? (3) Which row matters for a Raspberry Pi? <i>Answers: 26 everywhere; 26 at n and s, 11 at m–x; the n (and maybe s) row.</i></p>
+<aside class="notes">Give students 3 minutes with the three questions at the bottom. Answers: 26 wins accuracy at every size; on CPU 26 is fastest at n and s, 11 at m to x; for a Pi read the n row (and maybe s).</aside>
 </section>
 
 <section id="compare-chart" class="slide level2" data-menu-title="Live chart: accuracy vs speed">
@@ -1477,12 +1526,14 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <p class="small">Upper-left is best (accurate <i>and</i> fast). Move the budget line: which model gives the most mAP for your time?</p>
 </div>
 </div>
+<aside class="notes">Move the budget line live: at 100 ms on CPU ONNX, which model gives most mAP? Switch to T4 TensorRT to show the ranking depends on the hardware.</aside>
 </section>
 
 <section id="yolo26-takeaways" class="slide level2" data-menu-title="YOLO26: takeaways">
 <h2 class="hl-title">Takeaways for the developers</h2>
 <ul class="bigbullets"><li class="fragment" style="color:#e11d48;"><b>1. Speed on the Edge:</b> If you are deploying on a Raspberry Pi, a mobile phone, or a standard laptop CPU, YOLO26 is a massive upgrade. The 43% boost in CPU speed means real-time performance is now possible on devices that previously struggled.</li><li class="fragment" style="color:#2563eb;"><b>2. Small Object Detection:</b> Thanks to new loss functions like ProgLoss and STAL, YOLO26 is significantly better at “seeing” tiny objects in high-resolution frames — a game-changer for drone surveillance and satellite imagery.</li><li class="fragment" style="color:#9333ea;"><b>3. Versatility:</b> Like its predecessors, it supports a full suite of tasks: Detection, Segmentation, Pose Estimation, Classification, and Oriented Bounding Boxes (OBB).</li></ul>
 
+<aside class="notes">Three takeaways from the source: edge speed, small objects, all tasks. Ask who has a project where small objects matter (drones, a ball, far potholes).</aside>
 </section>
 
 <section id="yolo26-conclusion" class="slide level2" data-menu-title="YOLO26: is it time to upgrade?">
@@ -1491,6 +1542,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <p class="srcwords fragment" style="font-size:0.8em; color:#9333ea;">Whether you are building the next generation of surgical robots or a smart sorting system for a warehouse, YOLO26 is the tool that will get you there faster.</p>
 <p class="bluebox fragment" style="font-size:0.6em; width:70%; margin:0.6em auto 0;">But test on <b>your own data</b>: COCO is not your restaurant. The next slide gives a rule for each situation.</p>
 
+<aside class="notes">Conclusion of the source: YOLO26 is the default for new projects. The blue bar is the engineering caveat: always test on your own data.</aside>
 </section>
 
 <section id="which-to-use" class="slide level2" data-menu-title="Which YOLO should you use?">
@@ -1514,6 +1566,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
+<aside class="notes">Decision table: new edge project -&gt; YOLO26n or s; keep a working v8 app unless tests show a gain; YOLO11 as a paper baseline; YOLOE when you cannot label. The images show the same photo with three nano models.</aside>
 </section>
 
 <section id="level-3-quiz" class="slide level2" data-menu-title="Level 3 quiz">
@@ -1526,12 +1579,14 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <div class="mcq" data-answer="d"><p class="mq">4. You need to find "hard hats" tomorrow, no time to label. Use…</p><div class="opts"><button data-k="a">a) yolo26n.pt</button><button data-k="b">b) yolo26n-cls.pt</button><button data-k="c">c) yolo26n-obb.pt</button><button data-k="d">d) YOLOE-26 with a text prompt</button></div><p class="why">✓ COCO has no hard-hat class; YOLOE-26 accepts it as text. Later, train a custom model for speed.</p></div>
 </div>
 <p class="mcq-score">Score: <b>0</b> / 4 <button class="mcq-reset">reset</button></p>
+<aside class="notes">Q3 needs the table from two slides back: within 60 ms on CPU only 26n fits, so 26n is the most accurate choice. Q4: YOLOE for a class you cannot label tomorrow.</aside>
 </section>
 
 <section id="level-4" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 4 · Ultralytics in practice">
 <p class="sec-num">4</p>
 <p class="sec-title">Ultralytics YOLO26 · YOLO11 · YOLOv8</p>
 <p class="sec-sub"><b>Level 4</b> · the notebook step by step: detection, segmentation, pose, classification, OBB and YOLOE-26, then the Results object and your own drawing</p>
+<aside class="notes">Level 4: about 25 minutes, follows the notebook step by step. Students can run Lab 8B in parallel on Colab.</aside>
 </section>
 
 <section id="nb4-intro" class="slide level2" data-menu-title="YOLOv8, YOLO11, YOLO26 in one slide">
@@ -1541,6 +1596,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <div class="vline fragment" style="--c:#ea580c;"><b>YOLO11 (2024)</b> – Refines YOLOv8's architecture with more efficient blocks (C3k2, C2PSA) for better accuracy-to-speed ratio and fewer parameters, but keeps the same core design: still DFL-based, still needs NMS.</div>
 <div class="vline fragment" style="--c:#1d4ed8;"><b>YOLO26 (Jan 2026)</b> – A bigger architectural shift: it removes NMS entirely with a native end-to-end detection head that predicts final boxes directly, and removes DFL, simplifying the detection head while keeping an unconstrained regression range. It also introduces a new training recipe combining a MuSGD optimizer, Progressive Loss, and Small-Target-Aware Label assignment (STAL) to improve small-object detection.</div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
+<aside class="notes">The notebook's summary of three generations: v8 (anchor-free, DFL, NMS), 11 (more efficient, same pipeline), 26 (no NMS, no DFL, edge-first).</aside>
 </section>
 
 <section id="nb4-core" class="slide level2" data-menu-title="YOLO26: the core difference">
@@ -1548,6 +1604,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <p class="srcwords fragment" style="font-size:0.74em;">YOLOv8 → YOLO11 is mostly incremental efficiency tuning within the same NMS + DFL pipeline. <b>YOLO26 is the real leap</b> — it drops NMS and DFL altogether, making inference simpler, faster (especially on CPU), and more deployment-friendly, while adding small-object accuracy improvements. YOLO26 reaches 40.9-57.5 mAP on COCO with up to 43% faster CPU ONNX inference compared to YOLO11n.</p>
 <div class="fragment" style="text-align:center;"><img class="fig" src="assets/08_yolo_edge/s_yolo26_chart.jpg" alt="COCO mAP50-95 against T4 TensorRT latency: the YOLO26 line is above YOLO11, YOLOv10, YOLOv8 and the others" style="max-height:400px;"></div>
 
+<aside class="notes">One sentence to remember: v8 -&gt; 11 is tuning, 11 -&gt; 26 is the real leap (NMS and DFL removed).</aside>
 </section>
 
 <section id="nb4-setup" class="slide level2" data-menu-title="Notebook steps 01-03">
@@ -1569,6 +1626,7 @@ from IPython.display import Image</code></pre></div>
 </div>
 <p class="note small fragment">In Colab, <code>!</code> runs a shell command. <code>ultralytics.checks()</code> tells you which GPU you got: run it first, every time.</p>
 
+<aside class="notes">Steps 1-3. In Colab, ! runs a shell command. Always run ultralytics.checks() first: it prints the version and the GPU you got (here a T4).</aside>
 </section>
 
 <section id="ultralytics-cli" class="slide level2" data-menu-title="The command line">
@@ -1589,6 +1647,7 @@ yolo  benchmark         model=yolo26n.pt imgsz=320          # every format, spee
 <div class="card fragment" style="border-left-color:#1f7a4d;"><h3>Output</h3><p class="small">saved under <code>runs/detect/predict</code>, <code>predict2</code>, … (a new folder every run)</p></div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
+<aside class="notes">One line = one job: task, mode, model, source. Every run makes a new folder (predict, predict2, ...): students often look at the wrong one.</aside>
 </section>
 
 <section id="nb4-detect" class="slide level2" data-menu-title="Step 04: detection on images">
@@ -1605,6 +1664,7 @@ yolo  benchmark         model=yolo26n.pt imgsz=320          # every format, spee
       model=yolo26n.pt source='video.mp4'</code></pre>
 <p class="cap">458 frames, e.g. frame 1: 11 persons, 7 bicycles, 1 traffic light, 9.6 ms → saved as <code>runs/detect/predict-6/video.avi</code>; the notebook converts it with ffmpeg to show it.</p></div></div>
 
+<aside class="notes">Same step on more images and on a video. The video is saved as .avi; the notebook converts it with ffmpeg to play it in Colab.</aside>
 </section>
 
 <section id="nb4-segment" class="slide level2" data-menu-title="Step 05: instance segmentation">
@@ -1613,6 +1673,7 @@ yolo  benchmark         model=yolo26n.pt imgsz=320          # every format, spee
 <pre class="fragment"><code class="bash">!yolo task=segment mode=predict model=yolo26n-seg.pt source='https://ultralytics.com/images/bus.jpg'</code></pre>
 <p class="small fragment">A mask per object, not just a box. Same image, same people: the <b>-seg</b> models cost more time (17.5 vs 10.3 ms for n on bus.jpg).</p>
 
+<aside class="notes">Segmentation gives a mask per object. Cost: about 1.7 x the detection time for the same model size (17.5 vs 10.3 ms).</aside>
 </section>
 
 <section id="nb4-pose" class="slide level2" data-menu-title="Step 06: pose estimation">
@@ -1621,6 +1682,7 @@ yolo  benchmark         model=yolo26n.pt imgsz=320          # every format, spee
 <pre class="fragment"><code class="bash">!yolo task=pose mode=predict model=yolo26n-pose.pt source='/content/video.mp4'</code></pre>
 <p class="small fragment">Restaurant project: knees and hips tell <b>sitting</b> guests from <b>standing</b> staff.</p>
 
+<aside class="notes">17 keypoints per person. For the restaurant project, hips and knees tell sitting guests from standing staff.</aside>
 </section>
 
 <section id="nb4-cls-obb" class="slide level2" data-menu-title="Steps 07-08: classification and OBB">
@@ -1637,6 +1699,7 @@ yolo  benchmark         model=yolo26n.pt imgsz=320          # every format, spee
 <p class="cap">576×1024 · 170 ships, 3 harbors · 11.0 ms</p></div>
 </div>
 
+<aside class="notes">Classification: one label for the whole image, no box. OBB adds an angle: ships in a harbour are tilted, a normal box would cover water too.</aside>
 </section>
 
 <section id="nb4-yoloe" class="slide level2" data-menu-title="Step 09: YOLOE-26 prompts">
@@ -1652,6 +1715,7 @@ model.predict("bus.jpg", visual_prompts=visual_prompts,
               predictor=YOLOEVPSegPredictor)</code></pre></div><div class="fragment"><p class="lbl" style="color:#9333ea;">Prompt free</p><img class="fig" src="assets/08_yolo_edge/s4_yoloe_free.jpg" alt="YOLOE-26 prompt-free mode names everything it sees" style="max-height:330px;"><pre><code class="python">model = YOLO("yoloe-26l-seg-pf.pt")
 results = model.predict("/content/image.jpg")</code></pre><p class="cap">12 persons, 4 traffic lights, 1 moped, 1 helmet, 2 flags… and "1 autumn leave", "1 doodle": check its guesses.</p></div></div>
 
+<aside class="notes">Text prompt, visual prompt and prompt-free. Point out the funny guesses ('autumn leave', 'doodle'): open-vocabulary output must be checked.</aside>
 </section>
 
 <section id="predict-options" class="slide level2" data-menu-title="Predict options">
@@ -1669,6 +1733,7 @@ results = model.predict("/content/image.jpg")</code></pre><p class="cap">12 pers
 <tr><td><code>device</code></td><td><code>device=0</code> / <code>cpu</code></td><td>GPU number or CPU</td><td>Colab GPU</td></tr>
 </table>
 <p class="warn small fragment">Old tutorials (2023) use <code>hide_labels=True hide_conf=True</code> and pin <code>ultralytics==8.0.0</code>. Today: <code>show_labels=False show_conf=False</code> and the latest version (YOLO26 needs ≥ 8.4).</p>
+<aside class="notes">The options used every day: conf, iou, classes, imgsz, save_txt, save_crop. Warn about old tutorials: hide_labels became show_labels=False.</aside>
 </section>
 
 <section id="imgsz-tradeoff" class="slide level2" data-menu-title="imgsz: speed vs accuracy">
@@ -1679,6 +1744,7 @@ results = model.predict("/content/image.jpg")</code></pre><p class="cap">12 pers
 <p class="small"><b>320</b>: 14 ms, all 5 objects, lower confidences. <b>The usual Pi choice.</b></p>
 <p class="small"><b>640</b>: 30 ms, all 5, best confidences. Time ≈ pixels: 2× the side = 4× the work.</p>
 </div>
+<aside class="notes">Same image at 160, 320 and 640. Time grows with pixels: double the side, four times the work. 320 is the usual Pi choice; 160 starts to misclassify.</aside>
 </section>
 
 <section id="python-api" class="slide level2" data-menu-title="The Python API">
@@ -1705,6 +1771,7 @@ model.export(format="onnx")          # export in one line</code></pre>
 <p class="note small fragment"><b>Old vs new syntax:</b> <code>model(img)</code> is the same as <code>model.predict(img)</code>. <code>results[0].show()</code> opens a window; in Colab use <code>display</code> or matplotlib.</p>
 </div>
 </div>
+<aside class="notes">The Python API has the same options plus full control over the loop. Biggest bug: creating YOLO(...) inside the camera loop reloads the weights every frame (1 FPS).</aside>
 </section>
 
 <section id="results-object" class="slide level2" data-menu-title="Master the Results object">
@@ -1739,6 +1806,7 @@ print("people:", int(people.sum()))</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/03-results-and-custom-drawing.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8C in Colab</a>
+<aside class="notes">This table is the reference for every application. xyxy for drawing, xywhn is the label format, cls is a float (use int). Tensors may be on the GPU: call .cpu() or .tolist() first.</aside>
 </section>
 
 <section id="custom-drawing" class="slide level2" data-menu-title="Draw your own boxes">
@@ -1772,6 +1840,7 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/03-results-and-custom-drawing.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8C in Colab</a>
+<aside class="notes">Why draw yourself: products need their own look. The feet point (bottom-centre of the box) is where a person stands: both projects use it for tables and the court. OpenCV colours are BGR.</aside>
 </section>
 
 <section id="level-4-check" class="slide level2" data-menu-title="Level 4 check">
@@ -1780,12 +1849,14 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 <div class="qa"><button class="qa-q"><span class="qn">2</span><span><code>r.boxes.cls</code> is <code>tensor([5., 0., 0.])</code>. Print the names.</span><span class="qa-tag">answer ▾</span></button><div class="qa-a"><code>[r.names[int(c)] for c in r.boxes.cls]</code> → ['bus', 'person', 'person']. The indices are floats, so <code>int()</code> them.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">3</span><span>Your camera loop runs at 1 FPS on a fast laptop. The first line inside the loop is <code>model = YOLO("yolo26n.pt")</code>. Fix?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">Move it <b>before</b> the loop: load once, predict many times.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">4</span><span>Which field gives you a box in the format of a YOLO label file?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a"><code>r.boxes.xywhn</code>: centre and size divided by the image width and height (next level).</div></div>
+<aside class="notes">Q3 is the 1-FPS bug from two slides back. Q4: xywhn is exactly the YOLO label format of the next level.</aside>
 </section>
 
 <section id="level-5" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 5 · Your own data">
 <p class="sec-num">5</p>
 <p class="sec-title">How to annotate datasets using Roboflow</p>
 <p class="sec-sub"><b>Level 5</b> · a pothole dataset from Kaggle, labelled in Roboflow; the YOLO label format and the labelling rules</p>
+<aside class="notes">Level 5: about 15 minutes. Data is where most projects fail: the label format, conversion and the rules for good labels.</aside>
 </section>
 
 <section id="data-source" class="slide level2" data-menu-title="Kaggle → Roboflow">
@@ -1802,6 +1873,7 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 </div>
 <p class="small fragment" style="margin-top:0.5em;">Why? COCO's 80 classes have no <b>pothole</b>. To detect a new object, you need images of it with a box around every one.</p>
 
+<aside class="notes">Source steps: download the Kaggle pothole set (618 images), then label in Roboflow. Why: COCO's 80 classes contain no pothole.</aside>
 </section>
 
 <section id="data-workflow" class="slide level2" data-menu-title="The custom-model workflow">
@@ -1829,6 +1901,7 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 </ul>
 </div>
 </div>
+<aside class="notes">Seven steps from photos to the Pi; this running example (potholes, YOLO26n, 100 epochs, mAP50 0.78) is the source of every Level 6 plot. 100-200 varied images per class is a good start; include background images.</aside>
 </section>
 
 <section id="yolo-label-format" class="slide level2" data-menu-title="The YOLO label format">
@@ -1866,6 +1939,7 @@ road_001.txt:
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/04-labels-and-datasets.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8D in Colab</a>
+<aside class="notes">Use the live converter: type a box and watch the label line. Numbers are divided by width and height so labels survive resizing. An image with no objects gets an empty .txt file.</aside>
 </section>
 
 <section id="voc-to-yolo" class="slide level2" data-menu-title="VOC XML to YOLO and data.yaml">
@@ -1898,6 +1972,7 @@ names:
 </div>
 </div>
 <p class="tryit small fragment"><b>🖐 Lab 8D:</b> write <code>voc_to_yolo(xml_path)</code> with <code>xml.etree</code>, convert 60 generated road images, split 70/20/10, write <code>data.yaml</code>, and <b>look at your labels</b> before training.</p>
+<aside class="notes">Kaggle ships Pascal VOC XML (pixel corners); COCO JSON uses top-left + size. Roboflow converts all of them. data.yaml tells YOLO where the images are and the class names.</aside>
 </section>
 
 <section id="roboflow-steps" class="slide level2" data-menu-title="Labelling with Roboflow">
@@ -1912,6 +1987,7 @@ names:
 <div class="row fragment" style="--c:#7c3aed"><span class="num">7</span><span class="name"><b>Download in Colab, safely</b><small>key in Colab 🔑 Secrets as <code>ROBOFLOW_API_KEY</code> → <code>userdata.get(...)</code> → <code>.download("yolo26")</code>. Never paste a key into a shared notebook; leaked → revoke it.</small></span></div>
 </div>
 
+<aside class="notes">Seven steps in Roboflow. Stress step 7: keep the API key in Colab Secrets; never paste it into a shared notebook.</aside>
 </section>
 
 <section id="labelling-rules" class="slide level2" data-menu-title="Labelling rules">
@@ -1933,6 +2009,7 @@ names:
 </div>
 </div>
 <p class="plain fragment"><b>Rule of thumb:</b> 1 hour spent fixing labels beats 10 hours of hyper-parameter tuning.</p>
+<aside class="notes">Six rules; the model copies your mistakes. Ask: if half the potholes are unlabelled, what does the model learn? (that potholes are background). Rule of thumb at the bottom.</aside>
 </section>
 
 <section id="level-5-check" class="slide level2" data-menu-title="Level 5 check">
@@ -1940,12 +2017,14 @@ names:
 <div class="qa"><button class="qa-q"><span class="qn">1</span><span>Image 1280 × 720, box (320, 180) → (640, 540), class 0. The label line?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">Centre (480, 360) → 480/1280 = 0.375, 360/720 = 0.5; size 320 × 360 → 0.25, 0.5. <b>0 0.375 0.5 0.25 0.5</b>.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">2</span><span>A line says <code>0 0.5 0.5 1.2 0.3</code>. What is wrong?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">Width 1.2 &gt; 1: wider than the image. Probably not divided by W, or W and H swapped.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">3</span><span>All images were resized from 1280 × 720 to 640 × 360 after labelling. Do YOLO labels change? VOC labels?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">YOLO: <b>no</b> (normalised). VOC: <b>yes</b>, pixel corners must be halved.</div></div>
+<aside class="notes">Q1 on paper: centre (480, 360) -&gt; 0.375, 0.5; size -&gt; 0.25, 0.5. Q3: YOLO labels do not change when the image is resized; VOC pixel labels do.</aside>
 </section>
 
 <section id="level-6" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 6 · Training &amp; evaluation">
 <p class="sec-num">6</p>
 <p class="sec-title">Potholes Detection using Ultralytics YOLO26</p>
 <p class="sec-sub"><b>Level 6</b> · the training notebook cell by cell: train, then read every result: F1, precision, recall, PR curve, confusion matrix, losses</p>
+<aside class="notes">Level 6: about 25 minutes. The training notebook cell by cell, then how to read every result file.</aside>
 </section>
 
 <section id="nb6-setup" class="slide level2" data-menu-title="Training setup: Drive, install, dataset">
@@ -1977,6 +2056,7 @@ dataset = project.version(1).download("yolo26")</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8E in Colab</a>
+<aside class="notes">Mount Drive so results survive a Colab disconnect, install Ultralytics, download the Roboflow dataset. The API key comes from Colab Secrets.</aside>
 </section>
 
 <section id="train-command" class="slide level2" data-menu-title="Train: transfer learning">
@@ -2004,6 +2084,7 @@ best = YOLO("runs/detect/train/weights/best.pt")</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8E in Colab</a>
+<aside class="notes">Transfer learning: start from COCO weights, so 400 images and 23 minutes are enough. Walk through the arguments; patience stops training when validation mAP stops improving.</aside>
 </section>
 
 <section id="nb6-results-files" class="slide level2" data-menu-title="Examine the training results">
@@ -2032,6 +2113,7 @@ labels.jpg</code></pre>
 </div>
 </div>
 
+<aside class="notes">The run folder: best.pt is the model you keep. The next slides go through the curves, the confusion matrix and results.png.</aside>
 </section>
 
 <section id="nb6-f1" class="slide level2" data-menu-title="F1-confidence curve">
@@ -2050,6 +2132,7 @@ labels.jpg</code></pre>
 <p class="cap">Our pothole model: F1 peaks at <b>0.74</b> at confidence <b>0.36</b>.</p></div>
 </div>
 
+<aside class="notes">F1 combines precision and recall; it is high only if both are high (0.8 and 0.2 give 0.32, not 0.5). Our model's F1 peaks at 0.74 at confidence 0.36: a good default threshold.</aside>
 </section>
 
 <section id="nb6-precision" class="slide level2" data-menu-title="Precision-confidence curve">
@@ -2068,6 +2151,7 @@ labels.jpg</code></pre>
 <p class="cap">Raise the confidence threshold → fewer false alarms → precision goes up.</p></div>
 </div>
 
+<aside class="notes">Precision = TP / (TP + FP): when the model says 'pothole', how often is it right? Raising the threshold raises precision.</aside>
 </section>
 
 <section id="nb6-recall" class="slide level2" data-menu-title="Recall-confidence curve">
@@ -2084,6 +2168,7 @@ labels.jpg</code></pre>
 <p class="cap">Raise the confidence threshold → more potholes missed → recall goes down.</p></div>
 </div>
 
+<aside class="notes">Recall = TP / (TP + FN): of all real potholes, how many were found? Raising the threshold lowers recall. Road survey wants recall; a driver alarm wants precision.</aside>
 </section>
 
 <section id="f1-threshold" class="slide level2" data-menu-title="F1 and the confidence threshold">
@@ -2097,6 +2182,7 @@ labels.jpg</code></pre>
 <p class="small">\[F_1 = \frac{2PR}{P+R}\qquad P=0.8,\ R=0.2 \Rightarrow F_1 = \frac{0.32}{1.0} = 0.32\] The harmonic mean is high only when <b>both</b> are high (the plain average would say 0.5).</p>
 <p class="small"><b>Choose by the use case:</b> a road-survey app (a human checks later) → lower conf, higher recall. An alarm for drivers (false alarms annoy) → higher conf. No preference → the F1 peak (0.36 here) = <code>conf=0.36</code> on the Pi.</p>
 </div>
+<aside class="notes">The three curves side by side: one threshold trades two kinds of error. Choose by the use case; with no preference, use the F1 peak (0.36).</aside>
 </section>
 
 <section id="pr-demo" class="slide level2" data-menu-title="Live demo: threshold, P, R, F1">
@@ -2111,6 +2197,7 @@ labels.jpg</code></pre>
 <p class="small">60 simulated detections on 40 real potholes: green dots = true potholes, red = false alarms, placed by confidence. Everything right of the line is "detected". Right panel: the PR curve and your point.</p>
 </div>
 </div>
+<aside class="notes">Drag the threshold: dots right of the line count as detections. Watch precision and recall move in opposite directions and the point travel along the PR curve.</aside>
 </section>
 
 <section id="map" class="slide level2" data-menu-title="mAP50 and mAP50-95">
@@ -2133,6 +2220,7 @@ labels.jpg</code></pre>
 </table>
 </div>
 </div>
+<aside class="notes">AP = area under the PR curve (all thresholds at once); mAP = mean over classes. mAP50 counts a box as correct at IoU 0.5; mAP50-95 also demands tight boxes, so it is lower (0.78 vs 0.52).</aside>
 </section>
 
 <section id="precision-recall" class="slide level2" data-menu-title="Precision, recall, confusion matrix">
@@ -2155,6 +2243,7 @@ labels.jpg</code></pre>
 <p class="note small fragment">Ultralytics' summary line printed P = 0.789, R = 0.691: the same model at the confidence where F1 is highest. Every P/R pair belongs to <b>one threshold</b>.</p>
 </div>
 </div>
+<aside class="notes">Do the arithmetic from the confusion matrix: P = 240/320 = 0.75, R = 240/330 = 0.73. Ultralytics prints P and R at the confidence where F1 is highest.</aside>
 </section>
 
 <section id="training-curves" class="slide level2" data-menu-title="Reading results.png">
@@ -2165,6 +2254,7 @@ labels.jpg</code></pre>
 <p class="small"><b>Healthy:</b> train and val losses both fall and flatten; mAP rises and plateaus (mAP50 ≈ 0.78, mAP50-95 ≈ 0.51 from epoch ~70).</p>
 <p class="small"><b>Overfitting would look like:</b> train loss still falling, <b>val</b> loss going up, mAP dropping. Fix: more data, augmentation, fewer epochs.</p>
 </div>
+<aside class="notes">Healthy run: train and validation losses fall and flatten, mAP rises and plateaus. Show what overfitting would look like (validation loss rising). dfl_loss is about 0 because YOLO26 has no DFL.</aside>
 </section>
 
 <section id="nb6-validate" class="slide level2" data-menu-title="Validating the fine-tuned model">
@@ -2181,6 +2271,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <li class="fragment" style="color:#dc2626;">6.0 ms inference on a T4 GPU: the Pi will be much slower (Level 7)</li>
 </ul>
 
+<aside class="notes">yolo val on the best weights: P 0.79, R 0.70, mAP50 0.78. 6 ms on a T4 GPU; Level 7 shows how different the Pi is.</aside>
 </section>
 
 <section id="pothole-predictions" class="slide level2" data-menu-title="Pothole predictions">
@@ -2197,6 +2288,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <p class="tryit small fragment"><b>🖐 Find two kinds of error</b> on these images: a <b>low-confidence duplicate</b> (a big pothole split into two boxes) and a <b>miss</b>. Which threshold change fixes which?</p>
 </div>
 </div>
+<aside class="notes">Ask students to find a duplicate box and a missed pothole. Duplicates: raise conf; misses: lower conf or add data.</aside>
 </section>
 
 <section id="nb6-inference" class="slide level2" data-menu-title="Inference on test images and video">
@@ -2215,6 +2307,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <div class="grid2 fragment" style="gap:0.3em;"><img class="fig" src="assets/08_yolo_edge/s6_test_cone.jpg" alt="A pothole next to a traffic cone, found with 0.85" style="max-height:330px;"><img class="fig" src="assets/08_yolo_edge/s6_test_far.jpg" alt="Far-away potholes found with low confidence 0.27 and 0.34" style="max-height:330px;"><img class="fig" src="assets/08_yolo_edge/s6_test_miss.jpg" alt="A deep broken pothole that the model missed: no box" style="max-height:330px;"><img class="fig" src="assets/08_yolo_edge/s6_test_puddle.jpg" alt="A water-filled pothole reflecting a house, found with 0.78" style="max-height:330px;"></div>
 </div>
 
+<aside class="notes">Predict on unseen test images and a video. Same exercise: find a miss, a low-confidence far pothole and a possible false alarm.</aside>
 </section>
 
 <section id="improve-model" class="slide level2" data-menu-title="How to improve a detector">
@@ -2239,6 +2332,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 </ol>
 </div>
 </div>
+<aside class="notes">Fix data first (labels, varied images, hard negatives), then the model (longer, bigger, augmentation). Change one thing at a time and repeat with seeds, as in Lecture 7.</aside>
 </section>
 
 <section id="level-6-quiz" class="slide level2" data-menu-title="Level 6 quiz">
@@ -2248,15 +2342,17 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <div class="mcq" data-answer="b"><p class="mq">1. TP = 8, FP = 2, FN = 8. Precision and recall?</p><div class="opts"><button data-k="a">a) 0.5, 0.8</button><button data-k="b">b) 0.8, 0.5</button><button data-k="c">c) 0.8, 0.8</button><button data-k="d">d) 0.5, 0.5</button></div><p class="why">✓ P = 8/10 = 0.8 (few false alarms), R = 8/16 = 0.5 (half the objects missed).</p></div>
 <div class="mcq" data-answer="c"><p class="mq">2. Train loss ↓, val loss ↑ after epoch 40. This is…</p><div class="opts"><button data-k="a">a) underfitting</button><button data-k="b">b) a bad learning rate</button><button data-k="c">c) overfitting</button><button data-k="d">d) normal</button></div><p class="why">✓ The model memorises the training images. Use best.pt (early stopping), more data or augmentation.</p></div>
 <div class="mcq" data-answer="a"><p class="mq">3. mAP50 = 0.78 but mAP50-95 = 0.52. Meaning?</p><div class="opts"><button data-k="a">a) finds potholes, boxes not very tight</button><button data-k="b">b) misses most potholes</button><button data-k="c">c) wrong class names</button><button data-k="d">d) a bug</button></div><p class="why">✓ At IoU 0.5 most are correct; at stricter IoU (0.75–0.95) many boxes are too loose. Normal for fuzzy objects like potholes.</p></div>
-<div class="mcq" data-answer="d"><p class="mq">4. A city app must find <i>every</i> pothole; workers check each one. Threshold?</p><div class="opts"><button data-k="a">a) 0.9</button><button data-k="b">b) the F1 peak exactly</b></button><button data-k="c">c) 0.5 always</button><button data-k="d">d) below the F1 peak (higher recall)</button></div><p class="why">✓ Misses are expensive, false alarms are cheap (a human checks): favour recall.</p></div>
+<div class="mcq" data-answer="d"><p class="mq">4. A city app must find <i>every</i> pothole; workers check each one. Threshold?</p><div class="opts"><button data-k="a">a) 0.9</button><button data-k="b">b) the F1 peak exactly</button><button data-k="c">c) 0.5 always</button><button data-k="d">d) below the F1 peak (higher recall)</button></div><p class="why">✓ Misses are expensive, false alarms are cheap (a human checks): favour recall.</p></div>
 </div>
 <p class="mcq-score">Score: <b>0</b> / 4 <button class="mcq-reset">reset</button></p>
+<aside class="notes">Q1: P = 0.8, R = 0.5. Q2: overfitting, use best.pt. Q3: mAP50 high but mAP50-95 low means boxes are not tight. Q4: when workers check every alarm, false alarms are cheap and misses are expensive, so go below the F1 peak for higher recall.</aside>
 </section>
 
 <section id="level-7" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 7 · YOLO on the Raspberry Pi 5">
 <p class="sec-num">7</p>
 <p class="sec-title">YOLO on Raspberry Pi: real-time object detection and edge AI</p>
 <p class="sec-sub"><b>Level 7</b> · why YOLO on the edge, the hardware, YOLO optimised for the Pi 5, an IP security camera, and a camera that follows you</p>
+<aside class="notes">Level 7: about 25 minutes. YOLO on the Raspberry Pi 5 with the Fusion HAT+; bring the kit to class and run script 02 live if possible.</aside>
 </section>
 
 <section id="edge-why-yolo" class="slide level2 blue-src" data-background-color="#0b16e6" data-menu-title="Why YOLO for Edge AI Object Detection?">
@@ -2270,18 +2366,21 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <h2>What Makes YOLO Different?</h2>
 <ul class="ybullets"><li class="fragment">You Only Look Once: single-pass deep learning</li><li class="fragment">Before YOLO (Joseph Redmon/2015), computer vision handled object detection using a two-stage / multi-pass approach</li><li class="fragment">Detects, locates, and classifies in one forward pass</li><li class="fragment">Recognizes 80 common object categories out of the box</li><li class="fragment">Runs Very Well on the Raspberry Pi 5</li></ul>
 
+<aside class="notes">Recap of Level 0 in the source's words: one pass, 80 classes, and it runs well on the Pi 5.</aside>
 </section>
 
 <section id="edge-why-pi" class="slide level2 blue-src" data-background-color="#0b16e6" data-menu-title="Why YOLO on the Raspberry Pi 5?">
 <h2>Why YOLO on the Raspberry Pi 5?</h2>
 <ul class="ybullets"><li class="fragment">Modern YOLO models run locally on edge hardware</li><li class="fragment">Zero cloud dependency: fast, private, and portable</li><li class="fragment">No Internet, No Problem!</li><li class="fragment">SunFounder OS v0.2 provides a pre-configured environment</li><li class="fragment">First live detection running in today's lesson</li></ul>
 <p class="small fragment" style="color:#dbe4ff; margin-top:0.4em;">Edge hardware theory (NPUs, quantisation, Hailo): <a href="14_edge_opencv5.html" style="color:#fff;">Lecture 14</a>.</p>
+<aside class="notes">Local inference: no cloud, private, portable, works without Internet. SunFounder's OS image comes pre-configured. NPUs and quantisation come in Lecture 14.</aside>
 </section>
 
 <section id="edge-hardware" class="slide level2 blue-src" data-background-color="#0b16e6" data-menu-title="Hardware">
 <h2>HARDWARE?</h2>
 <ul class="ybullets"><li class="fragment">SunFounder Fusion AI Kit (<a href="https://docs.sunfounder.com/projects/ai-lab-kit/en/latest/" target="_blank" style="color:#fff;">kit documentation</a>)</li><li class="fragment">Raspberry Pi 5</li><li class="fragment">Raspberry Pi Camera (CSI ribbon cable to the Pi's camera port)</li><li class="fragment">Keyboard, Monitor, Mouse etc.</li></ul>
 
+<aside class="notes">The kit list. Check before the lab that every group has a camera cable that works.</aside>
 </section>
 
 <section id="hardware-kit" class="slide level2" data-menu-title="The hardware: Pi 5 + Fusion HAT+">
@@ -2300,6 +2399,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <text x="750" y="380" fill="#28568a" font-weight="700">Also: microSD 32 GB+ (Raspberry Pi OS Bookworm 64-bit) · keyboard, mouse, monitor or VNC · the AI Fusion Lab Kit's sensors</text>
 </g></svg>
 <p class="small">Setting up the Pi itself (flashing, first boot, camera interface): <a href="../tutorials/01_raspberry_pi.html">Tutorial 01</a>. Kit documentation: <a href="https://docs.sunfounder.com/projects/ai-lab-kit/en/latest/">SunFounder AI Lab Kit</a>.</p>
+<aside class="notes">Block diagram: camera into the Pi, Fusion HAT+ on the header powers the Pi and drives the two pan-tilt servos. Tutorial 01 covers flashing and first boot.</aside>
 </section>
 
 <section id="assembly" class="slide level2" data-menu-title="Assembling the Fusion HAT+">
@@ -2313,6 +2413,7 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <div class="row fragment" style="--c:#1f7a4d"><span class="num">6</span><span class="name"><b>Power on and test</b><small>short press of the HAT's power button → the Pi boots; <code>rpicam-hello -t 5000</code> shows the camera</small></span></div>
 </div>
 <p class="warn small" style="margin-top:0.4em;">Centre the servos (angle 0 in software) <b>before</b> screwing on the servo horns, or the pan-tilt hits its limits and the servos strain.</p>
+<aside class="notes">Order matters: the camera cable before the HAT covers the port. Charge the battery fully first. Centre the servos at angle 0 before fitting the horns, or the pan-tilt hits its limits.</aside>
 </section>
 
 <section id="pi-software" class="slide level2" data-menu-title="Software on the Pi">
@@ -2350,6 +2451,7 @@ python 01_camera_test.py</code></pre>
 </table>
 </div>
 </div>
+<aside class="notes">One virtual environment with --system-site-packages, because picamera2 comes from apt. The error table covers the four problems students hit most.</aside>
 </section>
 
 <section id="pi-first-detection" class="slide level2" data-menu-title="First detection on the Pi">
@@ -2386,6 +2488,7 @@ cam.stop()</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_8/pi" style="right:24px; top:6px;">📁 Lab 8H Pi scripts</a>
+<aside class="notes">The smallest working program. Then the lab sequence: note the PyTorch FPS, export to NCNN, run 04 and compare. Every script also runs on a laptop with --source 0.</aside>
 </section>
 
 <section id="export-formats" class="slide level2" data-menu-title="Export formats and the Pi 5 benchmark">
@@ -2416,6 +2519,7 @@ r = model.predict(frame, imgsz=320)[0]</code></pre>
 </div>
 </div>
 <a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8F in Colab</a>
+<aside class="notes">Bar chart from the Ultralytics Pi guide: NCNN is the fastest CPU format on ARM. Export at the imgsz you will run, because the exported input size is fixed.</aside>
 </section>
 
 <section id="benchmark-honesty" class="slide level2" data-menu-title="Benchmark on the target device">
@@ -2441,6 +2545,7 @@ r = model.predict(frame, imgsz=320)[0]</code></pre>
 </ul>
 </div>
 </div>
+<aside class="notes">Key surprise: on the laptop NCNN is slowest; on the Pi it is fastest. Never trust Colab or laptop numbers for the Pi. Warm up, take the median, time the whole loop.</aside>
 </section>
 
 <section id="fps-budget" class="slide level2" data-menu-title="Live demo: FPS budget on the Pi 5">
@@ -2460,6 +2565,7 @@ r = model.predict(frame, imgsz=320)[0]</code></pre>
 <p class="tryit small"><b>🖐 Plan:</b> the restaurant counter needs ≥ 5 FPS; a padel-ball tracker ≥ 25 FPS. Which settings reach each? What is left for the ball (Lecture 14: an NPU)?</p>
 </div>
 </div>
+<aside class="notes">Choose settings live and read the FPS the demo computes: inference plus camera, pre/post and drawing. Ask which settings reach 5 FPS (restaurant) and 25 FPS (padel ball), and what is left for the ball (Lecture 14: an NPU). Then measure for real with Pi script 04.</aside>
 </section>
 
 <section id="pi-ip-camera" class="slide level2" data-menu-title="IP security camera">
@@ -2490,6 +2596,7 @@ cam = LatestFrame("rtsp://USER:PASS@192.168.1.64:554/stream1")</code></pre>
 <p class="warn small fragment">Never commit a camera URL that contains a password. Pass it on the command line or in an environment variable.</p>
 </div>
 </div>
+<aside class="notes">RTSP or a phone as a camera. The lag problem: the stream is faster than YOLO, so OpenCV's buffer fills with old frames. Fix: a reader thread that keeps only the newest frame. Never commit a camera password.</aside>
 </section>
 
 <section id="pi-threading" class="slide level2" data-menu-title="Smooth video: threads and frame skipping">
@@ -2525,6 +2632,7 @@ while True:                         # thread 1 (main)
 <p class="small"><b>Simpler:</b> run YOLO on every 3rd frame only (<code>--every 3</code>). Both are in <code>08_threaded_fps.py</code>; it shows two FPS counters: video and YOLO.</p>
 </div>
 </div>
+<aside class="notes">Single loop: the video runs at YOLO speed. Threaded: the video runs at camera speed and the boxes update when YOLO finishes. The simpler option is running YOLO on every 3rd frame.</aside>
 </section>
 
 <section id="pan-tilt" class="slide level2" data-menu-title="Pan-tilt tracker with the Fusion HAT+">
@@ -2555,6 +2663,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="small">Click in the scene to move the person. Dead zone 0 → the camera shakes; KP too high → it overshoots.</p>
 </div>
 </div>
+<aside class="notes">Proportional control: the error is the distance from the image centre, the servo moves KP x error. In the demo set the dead zone to 0 (shaking) and KP high (overshoot).</aside>
 </section>
 
 <section id="pi-scripts" class="slide level2" data-menu-title="The eleven Pi scripts">
@@ -2574,6 +2683,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/pi/README.md"><b>README</b>assembly, install, troubleshooting, hand-in</a>
 </div>
 <p class="small" style="margin-top:0.4em;"><b>Hand in (Lab 8H):</b> an FPS table (PyTorch 320 · NCNN 320 · NCNN 640 · threaded), a 20-second video of script 07 or 09, the output of script 06 with every field explained, and your deployment choice for the final project.</p>
+<aside class="notes">Eleven scripts, one new idea each. The hand-in is an FPS table and a short decision on the deployment settings.</aside>
 </section>
 
 <section id="level-7-quiz" class="slide level2" data-menu-title="Level 7 quiz">
@@ -2583,9 +2693,10 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <div class="mcq" data-answer="c"><p class="mq">1. Fastest CPU format for YOLO26n on the Raspberry Pi 5?</p><div class="opts"><button data-k="a">a) PyTorch</button><button data-k="b">b) ONNX</button><button data-k="c">c) NCNN</button><button data-k="d">d) TorchScript</button></div><p class="why">✓ 67 ms vs 126 (ONNX) and 299 (PyTorch) in the Ultralytics Pi 5 benchmark.</p></div>
 <div class="mcq" data-answer="b"><p class="mq">2. Inference 60 ms + everything else 15 ms. Loop FPS?</p><div class="opts"><button data-k="a">a) 16.7</button><button data-k="b">b) 13.3</button><button data-k="c">c) 66.7</button><button data-k="d">d) 75</button></div><p class="why">✓ 1000 / (60 + 15) = 13.3. Counting only inference (16.7) is Lab 8G bug 5.</p></div>
 <div class="mcq" data-answer="a"><p class="mq">3. The IP-camera picture is 4 s behind reality. Cause?</p><div class="opts"><button data-k="a">a) buffered old frames</button><button data-k="b">b) Wi-Fi too fast</button><button data-k="c">c) conf too low</button><button data-k="d">d) NCNN</button></div><p class="why">✓ YOLO is slower than the stream; read frames in a thread and keep only the newest.</p></div>
-<div class="mcq" data-answer="d"><p class="mq">4. The pan-tilt camera shakes when you stand still in the centre. Fix?</p><div class="opts"><button data-k="a">a) higher KP</button><button data-k="b">b) imgsz 640</b></button><button data-k="c">c) flip PAN_DIR</button><button data-k="d">d) a dead zone around the centre</button></div><p class="why">✓ Small box jitter keeps producing small errors; the dead zone ignores them.</p></div>
+<div class="mcq" data-answer="d"><p class="mq">4. The pan-tilt camera shakes when you stand still in the centre. Fix?</p><div class="opts"><button data-k="a">a) higher KP</button><button data-k="b">b) imgsz 640</button><button data-k="c">c) flip PAN_DIR</button><button data-k="d">d) a dead zone around the centre</button></div><p class="why">✓ Small box jitter keeps producing small errors; the dead zone ignores them.</p></div>
 </div>
 <p class="mcq-score">Score: <b>0</b> / 4 <button class="mcq-reset">reset</button></p>
+<aside class="notes">Q2: count the whole loop, 1000 / 75 = 13.3 FPS. Q3: stale buffered frames. Q4: a dead zone stops the shaking.</aside>
 </section>
 
 <!-- ============================ LEVEL 8 ============================ -->
@@ -2593,6 +2704,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="sec-num">8</p>
 <p class="sec-title">Your final project</p>
 <p class="sec-sub"><b>Level 8</b> · restaurant analytics or padel analytics: YOLO from a video to a dashboard</p>
+<aside class="notes">Level 8: the final project. Two options with step-by-step guides; students may also propose their own YOLO idea.</aside>
 </section>
 
 <section id="proj-a-overview" class="slide level2 guide-slide" data-menu-title="Project A: Restaurant analytics (guide)">
@@ -2605,6 +2717,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 </div>
 <a class="guide-open" href="Lecture_8/project_guides/restaurant/index.html" target="_blank">open in a new tab ↗</a>
 </div>
+<aside class="notes">Restaurant analytics: count guests, table occupancy, visit times from CCTV. Open the guide in a new tab from the laptop.</aside>
 </section>
 
 <section id="proj-b-overview" class="slide level2 guide-slide" data-menu-title="Project B: Padel analytics (guide)">
@@ -2617,6 +2730,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 </div>
 <a class="guide-open" href="Lecture_8/project_guides/padel/index.html" target="_blank">open in a new tab ↗</a>
 </div>
+<aside class="notes">Padel analytics: players, court positions, ball and rallies from a TV broadcast. Harder: the ball needs a custom model.</aside>
 </section>
 
 <section id="proj-a-video" class="slide level2" data-menu-title="Project A: result video (the result (table timer))">
@@ -2626,6 +2740,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="vmissing">▶ Shown in class: this video is played from the lecturer's laptop (<code>Lecture_8/project_videos/restaurant_full.mp4</code>) and is not published online.</p>
 </div>
 <p class="small">The finished Phase 2 result (<code>phase_2/07_table_timer.py</code>) on the whole CCTV video: tables turn red when guests sit, with a locked guest count and a visit timer on every table.</p>
+<aside class="notes">Play the finished Phase 2 result: tables turn red when guests sit, with a guest count and visit timer.</aside>
 </section>
 
 <section id="proj-a-video-2" class="slide level2" data-menu-title="Project A: result video (step by step)">
@@ -2635,6 +2750,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="vmissing">▶ Shown in class: this video is played from the lecturer's laptop (<code>Lecture_8/project_videos/restaurant_result.mp4</code>) and is not published online.</p>
 </div>
 <p class="small">How it gets there, one step at a time: people only (<code>classes=[0]</code>), a capacity readout (people / 24 seats), table occupancy with a 3&nbsp;s timer, sitting guests per table (the pose filter drops standing staff), then a locked guest count and a visit timer on each table.</p>
+<aside class="notes">Play the step-by-step video: each step adds one idea, the same order as the guide.</aside>
 </section>
 
 <section id="proj-b-video" class="slide level2" data-menu-title="Project B: result video (the result (broadcast view))">
@@ -2644,6 +2760,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="vmissing">▶ Shown in class: this video is played from the lecturer's laptop (<code>Lecture_8/project_videos/padel_broadcast.mp4</code>) and is not published online.</p>
 </div>
 <p class="small">The finished Phase 4 broadcast view (<code>tools/record_demo.py</code>): team panels, player cards with heatmaps and a defend–attack slider, the ball, hits and rallies, with the match sound.</p>
+<aside class="notes">Play the broadcast view: team panels, player cards with heatmaps, ball, hits and rallies.</aside>
 </section>
 
 <section id="proj-b-video-2" class="slide level2" data-menu-title="Project B: result video (the result (video overlay))">
@@ -2653,6 +2770,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <p class="vmissing">▶ Shown in class: this video is played from the lecturer's laptop (<code>Lecture_8/project_videos/padel_overlay.mp4</code>) and is not published online.</p>
 </div>
 <p class="small">The same stats drawn on the full-screen video (<code>tools/record_demo.py overlay</code>): a ring at each player's feet, a tag above the head, the ball path.</p>
+<aside class="notes">Same stats drawn on the video: rings at the players' feet, tags and the ball path.</aside>
 </section>
 
 <section id="project-handin" class="slide level2" data-menu-title="Final project: milestones and marks">
@@ -2682,6 +2800,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 </div>
 </div>
 <p class="small">Briefs, milestones and examples: <a href="../labs.html#lab-8-final-projects">labs page → Final projects</a>.</p>
+<aside class="notes">Milestones every two weeks; the live demo is on the Pi. Integrity rule: libraries are fine, but the logic must be their own and explainable line by line.</aside>
 </section>
 
 <section id="lab-8-overview" class="slide level2" data-menu-title="Lab 8 overview">
@@ -2697,6 +2816,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_8/pi"><b>8H · Raspberry Pi 5</b>11 scripts + Fusion HAT+</a>
 </div>
 <p class="small" style="margin-top:0.4em;">Built-in ✅ checks in 8A, 8C–8G. 8A, 8D, 8F, 8G run on a CPU; 8E wants a free Colab T4 (or the synthetic option on a CPU). All links: <a href="../labs.html#lab-8-yolo">labs page → Lab 8</a>.</p>
+<aside class="notes">Lab plan: 8A-8G in Colab (8E wants a T4), 8H on the Pi. Built-in checks tell students when they are right.</aside>
 </section>
 
 <section id="pitfalls" class="slide level2" data-menu-title="Common pitfalls">
@@ -2712,6 +2832,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <tr><td>Great val mAP, poor in the real world</td><td>val photos too similar to train; different camera</td><td>test set from the deployment camera</td></tr>
 <tr><td>API key or RTSP password on GitHub</td><td>pasted into the notebook / script</td><td>Colab Secrets / environment variables; revoke the key</td></tr>
 </table>
+<aside class="notes">Each row has cost a student a day. Go through two or three; the rest is a checklist for the lab and the project (Lab 8G bug hunt practises them).</aside>
 </section>
 
 <section id="key-takeaways" class="slide level2" data-menu-title="Key takeaways">
@@ -2730,6 +2851,7 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 <li>On the Pi 5: <b>YOLO26n + NCNN + imgsz 320</b>, measure the whole loop, keep it cool.</li>
 </ol>
 </div>
+<aside class="notes">Eight sentences to remember. Ask students to cover the right column and recall points 5-8.</aside>
 </section>
 
 <section id="further-reading" class="slide level2" data-menu-title="Further reading">
@@ -2751,11 +2873,13 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 </ul>
 </div>
 <p class="small muted">Sample photos (bus, zidane, boats) are Ultralytics test images; pothole figures come from the instructor's YOLO26n training run; the illustrations in Levels 0–2 are drawn with <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> artwork (Apache 2.0); all other figures were generated for this lecture.</p>
+<aside class="notes">The two papers (YOLO v1 and YOLOv10) plus the Ultralytics docs and the Pi guide are enough for the project.</aside>
 </section>
 
 <section id="questions" class="slide level2 center" data-background-color="#28568a" data-menu-title="Questions">
 <p class="sec-title" style="text-align:center;">Questions?</p>
 <p class="sec-sub" style="text-align:center;">Next: Lab 8. Start with 8A in Colab, train your pothole model in 8E, then make the Pi see.</p>
+<aside class="notes">Open the floor. Remind them: start with 8A, train in 8E, then the Pi in 8H.</aside>
 </section>
 
     </div>
