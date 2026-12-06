@@ -672,22 +672,6 @@
 <aside class="notes">Level 0: about 10 minutes. From classification to localisation, and why one output vector is not enough for detection.</aside>
 </section>
 
-<section id="objectives" class="slide level2" data-menu-title="Objectives">
-<h2>Objectives</h2>
-<div class="grid2 wide-left">
-<ul class="objlist">
-<li class="fragment" style="color:#e11d48;">What is YOLO</li>
-<li class="fragment" style="color:#9333ea;">Image Classification</li>
-<li class="fragment" style="color:#3b5bdb;">Object Localization</li>
-<li class="fragment" style="color:#d946ef;">Training of a Neural Network</li>
-<li class="fragment" style="color:#1d4ed8;">Why we need YOLO</li>
-<li class="fragment" style="color:#dc2626;">YOLO Algorithm</li>
-</ul>
-<div class="yolo-logo"><span>YOLO</span><small>You Only Look Once</small></div>
-</div>
-<aside class="notes">Same six objectives as the source slides. Reveal one at a time (→).</aside>
-</section>
-
 <section id="what-is-yolo" class="slide level2" data-menu-title="What is YOLO">
 <h2>What is YOLO</h2>
 <ul class="bigbullets">
@@ -900,7 +884,7 @@
 <div class="grid2 fragment" style="grid-template-columns: 1fr auto; align-items:center; width:60%; margin:0.4em 0 0 auto;">
 <p class="bluebox">16 such vectors</p><p style="font-size:0.6em; margin:0;">\[\begin{bmatrix}P_c\\B_x\\B_y\\B_w\\B_h\\C_1\\C_2\end{bmatrix}\]</p>
 </div>
-<aside class="notes">At test time the network outputs 16 vectors; we keep cells with a high P_c and draw their boxes. Then show the problem on the next slide: several cells claim the same object.</aside>
+<aside class="notes">At test time the network outputs 16 vectors; we keep cells with a high P_c and draw their boxes. After the demo and the recap, Level 2 opens with the problem: several cells claim the same object.</aside>
 </section>
 
 <section id="grid-demo" class="slide level2" data-menu-title="Live demo: grid size">
@@ -983,7 +967,7 @@
 <img class="fig fragment" src="assets/08_yolo_edge/f_park_nms.jpg" alt="After non-max suppression: one box per object" style="max-height:400px;">
 </div>
 </div>
-<p class="plain small fragment"><b>The steps:</b> ① sort the boxes of one class by confidence ② keep the best ③ delete every box with IoU &gt; 0.65 with it ④ repeat with what is left, then do the next class. Deer: 0.95 kept, 0.75 and 0.55 deleted.</p>
+
 <aside class="notes">This keep-the-best, drop-the-overlaps procedure is non-max suppression. Walk through the deer: 0.95 kept, 0.75 and 0.55 removed because they overlap it heavily. Repeat for each class.</aside>
 </section>
 
@@ -1016,7 +1000,7 @@
 </section>
 
 <section id="iou" class="slide level2" data-menu-title="Intersection over Union">
-<h2 class="hl-title" style="font-size:1.3em;">IoU: the formula and a worked example</h2>
+<h2 class="hl-title" style="font-size:1.3em;">IoU by hand: the formula and a worked example</h2>
 <div class="grid2">
 <div>
 <svg viewBox="0 0 560 340" class="stack-svg" role="img" aria-label="Two overlapping boxes; the overlap is the intersection">
@@ -1053,15 +1037,6 @@
 </div>
 </div>
 <aside class="notes">Let a student drive. Task 1: most people think IoU 0.5 looks like a small overlap; it is actually a lot. Task 2: a small box inside a big one has low IoU because the union is the big box.</aside>
-</section>
-
-<section id="nms-why" class="slide level2" data-menu-title="Why NMS? Real raw boxes">
-<h2 class="hl-title" style="font-size:1.15em;">Many cells see the same person: 35 boxes for 5 objects</h2>
-<div class="grid2">
-<div><img class="fig" src="assets/08_yolo_edge/g_nms_before.jpg" alt="YOLO11n raw boxes with NMS switched off: 35 boxes" style="max-height:560px;"><p class="cap">YOLO11n, conf ≥ 0.25, NMS effectively off (IoU threshold 0.99): <b>35 boxes</b></p></div>
-<div><img class="fig" src="assets/08_yolo_edge/g_nms_after.jpg" alt="The same after NMS: 5 boxes" style="max-height:560px;"><p class="cap">Default NMS (IoU 0.7 in this run): <b>5 boxes</b>, one per object</p></div>
-</div>
-<aside class="notes">Real numbers from a laptop run (make_figs.py). Neighbouring grid points and neighbouring scales all fire on the same person. Ask: which of the 9 boxes on the man on the left should we keep?</aside>
 </section>
 
 <section id="nms-algorithm" class="slide level2" data-menu-title="The NMS algorithm">
@@ -1115,10 +1090,8 @@
 <h2 class="hl-title" style="font-size:1.3em;">From two boxes per cell to anchor boxes</h2>
 <div class="grid2">
 <div class="card">
-<h3>The problem</h3>
-<p>A girl holding a fox: both centres land in the <b>same</b> cell. One 7-vector can only describe one of them.</p>
-<h3 style="margin-top:0.5em;">YOLO v1: B boxes per cell</h3>
-<p class="small">Each cell predicts B = 2 boxes → the vector becomes 2 × 5 + C. For our 2 classes with one class block per box: 2 × 7 = <b>14 numbers</b>. YOLO v1 (7 × 7, B = 2, 20 classes): 7 · 7 · 30 = <b>1470</b> outputs.</p>
+<h3>YOLO v1: B boxes per cell</h3>
+<p class="small">Each cell predicts B = 2 boxes → the vector becomes 2 × 5 + C. YOLO v1 (7 × 7, B = 2, 20 classes): 7 · 7 · 30 = <b>1470</b> outputs.</p>
 </div>
 <div class="card fragment" style="border-left-color:#ea580c;">
 <h3>YOLO v2–v7: anchor boxes</h3>
@@ -1130,7 +1103,7 @@
 </ul>
 </div>
 </div>
-<p class="plain fragment"><b>Next slide</b> answers "what is anchor-free?" (the question from the YOLOv8 document), the change that YOLOv8, YOLO11 and YOLO26 all use.</p>
+<p class="plain fragment"><b>Next slide</b> answers "what is anchor-free?", the change that YOLOv8, YOLO11 and YOLO26 all use.</p>
 <aside class="notes">History in one slide: v1 gave each cell B boxes (7 x 7 x 30 = 1470 outputs); v2-v7 used anchors (preset shapes found by k-means). Ask which downside matters for potholes: anchors must be retuned for new shapes.</aside>
 </section>
 
@@ -1296,30 +1269,8 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <section id="level-3" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 3 · The YOLO family">
 <p class="sec-num">3</p>
 <p class="sec-title">Introduction to YOLOv8, YOLO11 and YOLO26</p>
-<p class="sec-sub"><b>Level 3</b> · what YOLOv8 is, its key features, anchor-free, YOLO11, and YOLO26 built for the edge</p>
+<p class="sec-sub"><b>Level 3</b> · what YOLOv8 is and why it became the standard, YOLO11, and YOLO26 built for the edge</p>
 <aside class="notes">Level 3: about 20 minutes. The YOLO family, with real numbers, and how to pick a version and size for a device.</aside>
-</section>
-
-<section id="v8-objectives" class="slide level2" data-menu-title="YOLOv8: objectives">
-<h2>Objectives</h2>
-<div class="grid2 wide-left">
-<ul class="objlist">
-<li class="fragment" style="color:#e11d48;">What is YOLO</li>
-<li class="fragment" style="color:#9333ea;">What is YOLOv8</li>
-<li class="fragment" style="color:#3b5bdb;">Key Features of YOLOv8</li>
-<li class="fragment" style="color:#d946ef;">What are the reasons for using YOLOv8</li>
-</ul>
-<div class="ultra-badge"><span class="u-name">ultralytics</span><span class="u-model">YOLOv8</span></div>
-</div>
-
-<aside class="notes">The four objectives of the YOLOv8 source slides. Then the same story for YOLO11 and YOLO26.</aside>
-</section>
-
-<section id="v8-what-is-yolo" class="slide level2" data-menu-title="What is YOLO (history)">
-<h2>What is YOLO</h2>
-<ul class="bigbullets"><li class="fragment" style="color:#e11d48;">Joseph Redmon, Santosh Divvala, Ross Girshick, and Ali Farhadi introduced YOLO (You Only Look Once).</li><li class="fragment" style="color:#2563eb;">YOLO gained popularity because of its accuracy while maintaining a small model size.</li><li class="fragment" style="color:#9333ea;">From versions 1-4 YOLO was maintained in a C code in a custom deep learning framework written by Redmon called Darknet.</li><li class="fragment" style="color:#dc2626;">In the last two years YOLOR, YOLOX, YOLOv6 and YOLOv7 emerged around the world, out of their own PyTorch based implementations. Each model has brought new SOTA techniques that continue to push model accuracy and efficiency.</li></ul>
-
-<aside class="notes">'The last two years' = 2021-2022, written when YOLOv8 came out. The timeline on the next slide brings it to 2026.</aside>
 </section>
 
 <section id="yolo-timeline" class="slide level2" data-menu-title="YOLO timeline 2015–2026">
@@ -1351,36 +1302,6 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <aside class="notes">Source slide: YOLOv8 was 'the latest' in January 2023. The blue bar updates it: YOLO11 came in 2024 and YOLO26 in January 2026.</aside>
 </section>
 
-<section id="yolov8-details" class="slide level2" data-menu-title="YOLOv8 under the hood">
-<h2 class="hl-title">YOLOv8 under the hood</h2>
-<div class="grid2">
-<div class="card">
-<h3>What changed</h3>
-<ul class="tight">
-<li><b>Anchor-free</b>, <b>decoupled head</b> (separate box and class branches)</li>
-<li><b>C2f</b> blocks in the backbone (richer gradient flow than v5's C3)</li>
-<li>Loss: CIoU box loss + <b>DFL</b> + BCE classification</li>
-<li>Still needs <b>NMS</b></li>
-</ul>
-</div>
-<div class="card fragment" style="border-left-color:#ea580c;">
-<h3>Why it became the standard</h3>
-<ul class="tight">
-<li>The first YOLO shipped as an official <b>pip package</b>: <code>pip install ultralytics</code></li>
-<li><b>Five tasks</b> with one API: detect, segment, classify, pose (and OBB later)</li>
-<li>Runs on CPUs and GPUs; exports to ~15 formats</li>
-<li>Huge community: most tutorials you find online use v8</li>
-</ul>
-</div>
-</div>
-<table class="simple small" style="margin-top:0.4em;">
-<tr><th>YOLOv8</th><th>n</th><th>s</th><th>m</th><th>l</th><th>x</th></tr>
-<tr><td>COCO mAP50-95</td><td>37.3</td><td>44.9</td><td>50.2</td><td>52.9</td><td>53.9</td></tr>
-<tr><td>CPU ONNX ms · params M</td><td>80.4 · 3.2</td><td>128.4 · 11.2</td><td>234.7 · 25.9</td><td>375.2 · 43.7</td><td>479.1 · 68.2</td></tr>
-</table>
-<aside class="notes">What changed in v8 (anchor-free, decoupled head, C2f, DFL) and why it became the standard: pip install ultralytics and five tasks in one API. Table: n to x trade mAP for time.</aside>
-</section>
-
 <section id="v8-key-features" class="slide level2" data-menu-title="Key features of YOLOv8">
 <h2>Key Features of YOLOv8</h2>
 <ul class="bigbullets"><li class="fragment" style="color:#e11d48;">The key feature of YOLOv8 is its Extensibility, it is designed as a framework that supports all previous versions of YOLO, making it easier to switch between different versions and compare their performance.</li><li class="fragment" style="color:#2563eb;">YOLOv8 includes a new back bone network, a new anchor free detection head and a new loss function.</li><li class="fragment" style="color:#f2665a;">YOLOv8 is highly efficient and can run on variety of hardware platforms, from CPU’s to GPU’s.</li><li class="fragment" style="color:#9333ea;">Anchor free detections are faster and more accurate than previous versions.</li></ul>
@@ -1388,28 +1309,9 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 <aside class="notes">Extensibility is the key word: one framework for all versions. Anchor-free detection and the new head and loss were covered in Level 2.</aside>
 </section>
 
-<section id="v8-anchor-free" class="slide level2" data-menu-title="What is anchor free (YOLOv8)">
-<h2>What is anchor free?</h2>
-<div class="grid2">
-<div class="fragment">
-<p class="redbox" style="font-size:0.62em;"><b>Anchor-based (YOLOv2 – YOLOv7)</b><br>Every grid cell starts from a few <b>preset box shapes</b> (anchors: tall-thin for people, wide for cars) and predicts small corrections to them. The anchor sizes must be chosen for each dataset.</p>
-</div>
-<div class="fragment">
-<p class="bluebox" style="font-size:0.62em; text-align:left;"><b>Anchor-free (YOLOv8, YOLO11, YOLO26)</b><br>No preset shapes. Every grid point predicts the <b>four distances</b> from itself to the left, top, right and bottom sides of the box, plus the class scores.</p>
-</div>
-</div>
-<ul class="bigbullets" style="margin-top:0.3em;">
-<li class="fragment" style="color:#e11d48;">Nothing to tune: works on new objects (potholes, a padel ball) out of the box</li>
-<li class="fragment" style="color:#2563eb;">Fewer predictions per cell, so less to filter: faster</li>
-<li class="fragment" style="color:#9333ea;">Better on odd shapes: very thin or very wide objects</li>
-</ul>
-
-<aside class="notes">The source asks: 'What is anchor free, please mention it'. The full picture with the l, t, r, b drawing is the Level 2 slide 'What is anchor-free?'.</aside>
-</section>
-
 <section id="v8-reasons" class="slide level2" data-menu-title="Reasons for using YOLOv8">
 <h2>What are the reasons for using YOLOv8</h2>
-<p class="srcwords fragment" style="color:#e11d48; font-size:0.78em; margin:0 0 0.3em;">Here are the few reasons why you should consider using YOLOv8 for your Computer Vision Project.</p><ul class="bigbullets tightb"><li class="fragment" style="color:#2563eb;">YOLOv8 has a high rate of accuracy measured by COCO and Roboflow<br><span style="font-size:0.85em;">(COCO is the bench mark that people usually use in object detection)</span></li><li class="fragment" style="color:#f2665a;">YOLOv8 outperforms other YOLO models in terms of speed and accuracy, the Mean Average Precision of 53.7 has been marked.</li><li class="fragment" style="color:#9333ea;">YOLOv8 can be installed in two ways from the source and via pip. This is because it is the first iteration of YOLO to have an official package.</li><li class="fragment" style="color:#3730a3;">New backbone network, new anchor free detection head and new loss function makes things much faster.</li><li class="fragment" style="color:#3730a3;">YOLOv8 does not predict based on bounding box anchors which is what the other models used to do.</li></ul>
+<p class="srcwords fragment" style="color:#e11d48; font-size:0.78em; margin:0 0 0.3em;">Here are the few reasons why you should consider using YOLOv8 for your Computer Vision Project.</p><ul class="bigbullets tightb"><li class="fragment" style="color:#2563eb;">YOLOv8 has a high rate of accuracy measured by COCO and Roboflow<br><span style="font-size:0.85em;">(COCO is the bench mark that people usually use in object detection)</span></li><li class="fragment" style="color:#f2665a;">YOLOv8 outperforms other YOLO models in terms of speed and accuracy, the Mean Average Precision of 53.7 has been marked.</li><li class="fragment" style="color:#9333ea;">YOLOv8 can be installed in two ways from the source and via pip. This is because it is the first iteration of YOLO to have an official package.</li></ul>
 
 <aside class="notes">53.7 is the mAP50-95 of the largest model, YOLOv8x (53.9 in today's docs). The table later in this level has every size.</aside>
 </section>
@@ -1446,23 +1348,6 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 </div>
 <p class="plain fragment"><b>When to keep YOLO11:</b> an existing C++ pipeline that expects NMS-style outputs, or a paper that uses it as a 2024 baseline. Otherwise new projects start with YOLO26.</p>
 <aside class="notes">YOLO11 = efficiency: C3k2 blocks and a small attention block (C2PSA, Lecture 7). 11m beats v8m with 22 % fewer parameters. Keep 11 only as a 2024 baseline or for pipelines that expect NMS output.</aside>
-</section>
-
-<section id="yolo11-implementation" class="slide level2" data-menu-title="YOLO11: implementation">
-<h2 class="hl-title">Implementation</h2>
-<div class="grid2" style="grid-template-columns: 0.8fr 1.2fr;">
-<div>
-<pre class="fragment"><code class="bash">pip install ultralytics
-
-yolo predict model=yolo11n.pt 
-     source='https://ultralytics.com/images/bus.jpg'</code></pre>
-<p class="small fragment">All details and comparative analysis are here: <a href="https://docs.ultralytics.com/models" target="_blank">docs.ultralytics.com/models</a></p>
-</div>
-<div class="fragment"><img class="fig" src="assets/08_yolo_edge/s4_det_11n_street.jpg" alt="YOLO11n detections on a street photo: people, a bus, traffic lights and backpacks" style="max-height:560px;">
-<p class="cap">Object Detection with YOLO11 (yolo11n, from the Level 4 notebook): 12 persons, 1 bus, 2 traffic lights, 3 backpacks, 1 handbag in 8.5 ms on a T4.</p></div>
-</div>
-<a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
-<aside class="notes">One line of code from the notebook; the result image is from Level 4. Point to docs.ultralytics.com/models for the full tables.</aside>
 </section>
 
 <section id="yolo26-intro" class="slide level2" data-menu-title="YOLO26 (2026)">
@@ -1581,22 +1466,6 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <aside class="notes">Move the budget line live: at 100 ms on CPU ONNX, which model gives most mAP? Switch to T4 TensorRT to show the ranking depends on the hardware.</aside>
 </section>
 
-<section id="yolo26-takeaways" class="slide level2" data-menu-title="YOLO26: takeaways">
-<h2 class="hl-title">Takeaways for the developers</h2>
-<ul class="bigbullets"><li class="fragment" style="color:#e11d48;"><b>1. Speed on the Edge:</b> If you are deploying on a Raspberry Pi, a mobile phone, or a standard laptop CPU, YOLO26 is a massive upgrade. The 43% boost in CPU speed means real-time performance is now possible on devices that previously struggled.</li><li class="fragment" style="color:#2563eb;"><b>2. Small Object Detection:</b> Thanks to new loss functions like ProgLoss and STAL, YOLO26 is significantly better at “seeing” tiny objects in high-resolution frames — a game-changer for drone surveillance and satellite imagery.</li><li class="fragment" style="color:#9333ea;"><b>3. Versatility:</b> Like its predecessors, it supports a full suite of tasks: Detection, Segmentation, Pose Estimation, Classification, and Oriented Bounding Boxes (OBB).</li></ul>
-
-<aside class="notes">Three takeaways from the source: edge speed, small objects, all tasks. Ask who has a project where small objects matter (drones, a ball, far potholes).</aside>
-</section>
-
-<section id="yolo26-conclusion" class="slide level2" data-menu-title="YOLO26: is it time to upgrade?">
-<h2 class="hl-title">Conclusion: Is it time to upgrade?</h2>
-<p class="srcwords fragment" style="font-size:0.8em; color:#1d4ed8;">YOLO26 represents a pivotal milestone in the YOLO lineage. It moves away from the “bigger is better” philosophy and focuses on making AI practical, deployable, and incredibly fast. While YOLO11 remains a powerful and stable model for many, the architectural simplifications and edge-performance gains of YOLO26 make it the clear choice for any new project in 2026.</p>
-<p class="srcwords fragment" style="font-size:0.8em; color:#9333ea;">Whether you are building the next generation of surgical robots or a smart sorting system for a warehouse, YOLO26 is the tool that will get you there faster.</p>
-<p class="bluebox fragment" style="font-size:0.6em; width:70%; margin:0.6em auto 0;">But test on <b>your own data</b>: COCO is not your restaurant. The next slide gives a rule for each situation.</p>
-
-<aside class="notes">Conclusion of the source: YOLO26 is the default for new projects. The blue bar is the engineering caveat: always test on your own data.</aside>
-</section>
-
 <section id="which-to-use" class="slide level2" data-menu-title="Which YOLO should you use?">
 <h2 class="hl-title">Which one should you use?</h2>
 <div class="grid2">
@@ -1643,7 +1512,7 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <div class="mcq" data-answer="d"><p class="mq">4. You need to find "hard hats" tomorrow, no time to label. Use…</p><div class="opts"><button data-k="a">a) yolo26n.pt</button><button data-k="b">b) yolo26n-cls.pt</button><button data-k="c">c) yolo26n-obb.pt</button><button data-k="d">d) YOLOE-26 with a text prompt</button></div><p class="why">✓ COCO has no hard-hat class; YOLOE-26 accepts it as text. Later, train a custom model for speed.</p></div>
 </div>
 <p class="mcq-score">Score: <b>0</b> / 4 <button class="mcq-reset">reset</button></p>
-<aside class="notes">Q3 needs the table from two slides back: within 60 ms on CPU only 26n fits, so 26n is the most accurate choice. Q4: YOLOE for a class you cannot label tomorrow.</aside>
+<aside class="notes">Q3 needs the comparison table ('The numbers'): within 60 ms on CPU, 26n (38.9 ms, mAP 40.9) and 11n (56.1 ms, 39.5) fit; the s models do not, so 26n is the most accurate choice. Q4: YOLOE for a class you cannot label tomorrow.</aside>
 </section>
 
 <section id="level-4" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 4 · Ultralytics in practice">
@@ -1651,24 +1520,6 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <p class="sec-title">Ultralytics YOLO26 · YOLO11 · YOLOv8</p>
 <p class="sec-sub"><b>Level 4</b> · the notebook step by step: detection, segmentation, pose, classification, OBB and YOLOE-26, then the Results object and your own drawing</p>
 <aside class="notes">Level 4: about 25 minutes, follows the notebook step by step. Students can run Lab 8B in parallel on Colab.</aside>
-</section>
-
-<section id="nb4-intro" class="slide level2" data-menu-title="YOLOv8, YOLO11, YOLO26 in one slide">
-<h2 class="hl-title">Ultralytics YOLO26 - YOLO11 - YOLOv8</h2>
-<p class="srcwords fragment" style="font-size:0.72em;">Ultralytics YOLO26 is the latest evolution in the YOLO series of real-time object detectors, engineered from the ground up for edge and low-power devices. It introduces a streamlined design that removes unnecessary complexity while integrating targeted innovations to deliver faster, lighter, and more accessible deployment.</p>
-<div class="vline fragment" style="--c:#9333ea;"><b>YOLOv8 (2023)</b> – Anchor-free detector, uses Distribution Focal Loss (DFL) for box regression, and still relies on NMS (Non-Maximum Suppression) to clean up duplicate detections. Solid all-rounder for detection, segmentation, pose, classification.</div>
-<div class="vline fragment" style="--c:#ea580c;"><b>YOLO11 (2024)</b> – Refines YOLOv8's architecture with more efficient blocks (C3k2, C2PSA) for better accuracy-to-speed ratio and fewer parameters, but keeps the same core design: still DFL-based, still needs NMS.</div>
-<div class="vline fragment" style="--c:#1d4ed8;"><b>YOLO26 (Jan 2026)</b> – A bigger architectural shift: it removes NMS entirely with a native end-to-end detection head that predicts final boxes directly, and removes DFL, simplifying the detection head while keeping an unconstrained regression range. It also introduces a new training recipe combining a MuSGD optimizer, Progressive Loss, and Small-Target-Aware Label assignment (STAL) to improve small-object detection.</div>
-<a class="absolute lab-link" href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" style="right:24px; top:6px;">&#9654;&#xFE0E; Lab 8B in Colab</a>
-<aside class="notes">The notebook's summary of three generations: v8 (anchor-free, DFL, NMS), 11 (more efficient, same pipeline), 26 (no NMS, no DFL, edge-first).</aside>
-</section>
-
-<section id="nb4-core" class="slide level2" data-menu-title="YOLO26: the core difference">
-<h2 class="hl-title">Core difference</h2>
-<p class="srcwords fragment" style="font-size:0.74em;">YOLOv8 → YOLO11 is mostly incremental efficiency tuning within the same NMS + DFL pipeline. <b>YOLO26 is the real leap</b> — it drops NMS and DFL altogether, making inference simpler, faster (especially on CPU), and more deployment-friendly, while adding small-object accuracy improvements. YOLO26 reaches 40.9-57.5 mAP on COCO with up to 43% faster CPU ONNX inference compared to YOLO11n.</p>
-<div class="fragment" style="text-align:center;"><img class="fig" src="assets/08_yolo_edge/s_yolo26_chart.jpg" alt="COCO mAP50-95 against T4 TensorRT latency: the YOLO26 line is above YOLO11, YOLOv10, YOLOv8 and the others" style="max-height:400px;"></div>
-
-<aside class="notes">One sentence to remember: v8 -&gt; 11 is tuning, 11 -&gt; 26 is the real leap (NMS and DFL removed).</aside>
 </section>
 
 <section id="nb4-setup" class="slide level2" data-menu-title="Notebook steps 01-03">
@@ -1927,7 +1778,7 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 <div class="qa"><button class="qa-q"><span class="qn">2</span><span><code>r.boxes.cls</code> is <code>tensor([5., 0., 0.])</code>. Print the names.</span><span class="qa-tag">answer ▾</span></button><div class="qa-a"><code>[r.names[int(c)] for c in r.boxes.cls]</code> → ['bus', 'person', 'person']. The indices are floats, so <code>int()</code> them.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">3</span><span>Your camera loop runs at 1 FPS on a fast laptop. The first line inside the loop is <code>model = YOLO("yolo26n.pt")</code>. Fix?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a">Move it <b>before</b> the loop: load once, predict many times.</div></div>
 <div class="qa"><button class="qa-q"><span class="qn">4</span><span>Which field gives you a box in the format of a YOLO label file?</span><span class="qa-tag">answer ▾</span></button><div class="qa-a"><code>r.boxes.xywhn</code>: centre and size divided by the image width and height (next level).</div></div>
-<aside class="notes">Q3 is the 1-FPS bug from two slides back. Q4: xywhn is exactly the YOLO label format of the next level.</aside>
+<aside class="notes">Q3 is the 1-FPS bug from the Python slide. Q4: xywhn is exactly the YOLO label format of the next level.</aside>
 </section>
 
 <section id="level-5" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 5 · Your own data">
@@ -1935,23 +1786,6 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 <p class="sec-title">How to annotate datasets using Roboflow</p>
 <p class="sec-sub"><b>Level 5</b> · a pothole dataset from Kaggle, labelled in Roboflow; the YOLO label format and the labelling rules</p>
 <aside class="notes">Level 5: about 15 minutes. Data is where most projects fail: the label format, conversion and the rules for good labels.</aside>
-</section>
-
-<section id="data-source" class="slide level2" data-menu-title="Kaggle → Roboflow">
-<h2 class="hl-title">How to annotate datasets using Roboflow</h2>
-<ul class="bigbullets" style="font-size:1em;">
-<li class="fragment" style="color:#e11d48;">Download pothole image dataset from Kaggle (618 images)</li>
-<li class="fragment" style="color:#2563eb;">Then go to roboflow</li>
-</ul>
-<div class="pipe fragment" style="margin-top:0.6em;">
-<div class="st">Kaggle<small>618 road photos</small></div><div class="ar">→</div>
-<div class="st on">Roboflow<small>label + split</small></div><div class="ar">→</div>
-<div class="st">Export<small>YOLO26 format</small></div><div class="ar">→</div>
-<div class="st on">Colab<small>train (Level 6)</small></div>
-</div>
-<p class="small fragment" style="margin-top:0.5em;">Why? COCO's 80 classes have no <b>pothole</b>. To detect a new object, you need images of it with a box around every one.</p>
-
-<aside class="notes">Source steps: download the Kaggle pothole set (618 images), then label in Roboflow. Why: COCO's 80 classes contain no pothole.</aside>
 </section>
 
 <section id="data-workflow" class="slide level2" data-menu-title="The custom-model workflow">
@@ -2268,10 +2102,7 @@ labels.jpg</code></pre>
 <div><img class="fig" src="assets/08_yolo_edge/u_pothole_r.jpg" alt="Recall vs confidence" style="max-height:250px;"><p class="cap">Recall ↓ as conf ↑ (more misses)</p></div>
 <div><img class="fig" src="assets/08_yolo_edge/u_pothole_f1.jpg" alt="F1 vs confidence, peak 0.74 at 0.36" style="max-height:250px;"><p class="cap"><b>F1 peaks at 0.74 at conf 0.36</b></p></div>
 </div>
-<div class="grid2" style="margin-top:0.3em;">
-<p class="small">\[F_1 = \frac{2PR}{P+R}\qquad P=0.8,\ R=0.2 \Rightarrow F_1 = \frac{0.32}{1.0} = 0.32\] The harmonic mean is high only when <b>both</b> are high (the plain average would say 0.5).</p>
-<p class="small"><b>Choose by the use case:</b> a road-survey app (a human checks later) → lower conf, higher recall. An alarm for drivers (false alarms annoy) → higher conf. No preference → the F1 peak (0.36 here) = <code>conf=0.36</code> on the Pi.</p>
-</div>
+<div style="margin-top:0.3em;"><p class="small"><b>Choose by the use case:</b> a road-survey app (a human checks later) → lower conf, higher recall. An alarm for drivers (false alarms annoy) → higher conf. No preference → the F1 peak (0.36 here) = <code>conf=0.36</code> on the Pi.</p></div>
 <aside class="notes">The three curves side by side: one threshold trades two kinds of error. Choose by the use case; with no preference, use the F1 peak (0.36).</aside>
 </section>
 
@@ -2301,13 +2132,7 @@ labels.jpg</code></pre>
 <li class="fragment" style="color:#9333ea;"><b>mAP50</b>: a detection is correct if IoU ≥ 0.5 → <b>0.779</b></li>
 <li class="fragment" style="color:#dc2626;"><b>mAP50-95</b>: average over IoU 0.50, 0.55 … 0.95: boxes must also be <b>tight</b> → <b>0.518</b> (the COCO number of Level 3)</li>
 </ul>
-<table class="simple small" style="margin-top:0.4em;">
-<tr><th colspan="2">Our pothole YOLO26n (133 val images, 330 potholes)</th></tr>
-<tr><td>mAP50 · mAP50-95</td><td>0.779 · 0.518</td></tr>
-<tr><td>Precision · Recall</td><td>0.789 · 0.691</td></tr>
-<tr><td>Model</td><td>2.38 M params, 5.4 MB, 5.2 GFLOPs</td></tr>
-<tr><td>Training · inference</td><td>0.39 h on a T4 · 3.6 ms per image</td></tr>
-</table>
+
 </div>
 </div>
 <aside class="notes">AP = area under the PR curve (all thresholds at once); mAP = mean over classes. mAP50 counts a box as correct at IoU 0.5; mAP50-95 also demands tight boxes, so it is lower (0.78 vs 0.52).</aside>
@@ -2326,8 +2151,7 @@ labels.jpg</code></pre>
 <p style="font-size:0.72em; margin:0.2em 0;">\[P = \frac{TP}{TP+FP} = \frac{240}{320} = 0.75\]</p>
 <p style="font-size:0.72em; margin:0.2em 0;">\[R = \frac{TP}{TP+FN} = \frac{240}{330} = 0.73\]</p>
 <ul class="tight small">
-<li class="fragment" style="color:#e11d48;"><b>Precision</b>: when it says "pothole", how often is it right? (false alarms)</li>
-<li class="fragment" style="color:#2563eb;"><b>Recall</b>: of all potholes on the road, how many did it find? (misses)</li>
+
 <li class="fragment" style="color:#9333ea;">330 = all labelled potholes in the 133 validation images</li>
 </ul>
 <p class="note small fragment">Ultralytics' summary line printed P = 0.789, R = 0.691: the same model at the confidence where F1 is highest. Every P/R pair belongs to <b>one threshold</b>.</p>
@@ -2462,13 +2286,6 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 <ul class="ybullets"><li class="fragment">MediaPipe excelled at human tracking (face, hands, pose)</li><li class="fragment">MediaPipe is Very Poor at Object Detection</li><li class="fragment">Real-world robotics demands true multi-object recognition</li><li class="fragment">Today we upgrade our vision toolkit with YOLO</li></ul>
 
 <aside class="notes">Lecture 4 used MediaPipe for hands and faces. Use both: MediaPipe for people's landmarks, YOLO for objects.</aside>
-</section>
-
-<section id="edge-different" class="slide level2 blue-src" data-background-color="#0b16e6" data-menu-title="What Makes YOLO Different?">
-<h2>What Makes YOLO Different?</h2>
-<ul class="ybullets"><li class="fragment">You Only Look Once: single-pass deep learning</li><li class="fragment">Before YOLO (Joseph Redmon/2015), computer vision handled object detection using a two-stage / multi-pass approach</li><li class="fragment">Detects, locates, and classifies in one forward pass</li><li class="fragment">Recognizes 80 common object categories out of the box</li><li class="fragment">Runs Very Well on the Raspberry Pi 5</li></ul>
-
-<aside class="notes">Recap of Level 0 in the source's words: one pass, 80 classes, and it runs well on the Pi 5.</aside>
 </section>
 
 <section id="edge-why-pi" class="slide level2 blue-src" data-background-color="#0b16e6" data-menu-title="Why YOLO on the Raspberry Pi 5?">
