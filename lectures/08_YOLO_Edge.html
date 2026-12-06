@@ -511,6 +511,22 @@
   .reveal section.blue-src ul.ybullets { color: #ffef00; font-weight: 700; font-size: 1.0em; line-height: 1.35; }
   .reveal section.blue-src ul.ybullets li { margin-bottom: 0.45em; }
   .reveal section.blue-src ul.ybullets a { color: #fff; }
+
+  /* professional headings: one style on every content slide (no highlight) */
+  .reveal .slides section:not(.blue-src) > h2, .reveal h2.hl-title {
+    display: block; background: none !important; color: var(--navy) !important; text-align: left !important;
+    margin: 0 0 0.5em 0 !important; padding: 0 0 0.18em 0 !important; font-size: 1.3em !important; line-height: 1.15;
+    font-weight: 700; letter-spacing: -0.005em; border-bottom: 3px solid #dbe5f1; }
+  .reveal .slides section:not(.blue-src) > h2::after {
+    content: ""; display: block; width: 2.2em; height: 3px; background: #2563eb; margin-bottom: -3px; position: relative; top: 0.18em; }
+  .reveal h2 .xbadge { display: inline-block; font-size: 0.42em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #fff; background: #7c3aed; border-radius: 4px; padding: 0.18em 0.5em; vertical-align: middle; margin-right: 0.35em; position: relative; top: -0.15em; }
+  .reveal ul.bigbullets.recapb { font-size: 0.78em; }
+  .reveal ul.bigbullets.recapb li { margin-bottom: 0.42em; }
+  .reveal .recap-can { text-align: left; font-size: 0.66em; padding: 0.5em 0.9em; margin-top: 0.6em; }
+  .reveal section.expert .small { font-size: 0.68em; }
+  .reveal section.expert ul.small { font-size: 0.68em; }
+  .reveal section.expert pre code { font-size: 0.62em !important; }
   </style>
 </head>
 <body class="quarto-light">
@@ -782,6 +798,12 @@
 <aside class="notes">The core problem: the number of objects changes from image to image, but a network has a fixed output size. 10 objects would need 70 outputs, 11 would not fit. That is why we need something else: the grid.</aside>
 </section>
 
+<section id="recap-0" class="slide level2" data-menu-title="Level 0 recap">
+<h2>Level 0 recap: what detection is</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;"><b>Classification</b> says <i>what</i> is in the image: one score per class.</li><li class="fragment" style="color:#2563eb;"><b>Localisation</b> also says <i>where</i>: four box numbers b<sub>x</sub>, b<sub>y</sub>, b<sub>w</sub>, b<sub>h</sub>.</li><li class="fragment" style="color:#9333ea;">One object = one vector: [P<sub>c</sub>, b<sub>x</sub>, b<sub>y</sub>, b<sub>w</sub>, b<sub>h</sub>, C<sub>1</sub>, C<sub>2</sub>].</li><li class="fragment" style="color:#dc2626;"><b>Detection</b> = many objects, and the number changes from photo to photo: one fixed vector cannot hold them.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> write the target vector for one object, and explain why detection needs a new idea.</p>
+<aside class="notes">Two minutes. Ask a student to say each line in their own words before revealing it. Then the check questions.</aside>
+</section>
+
 <section id="level-0-check" class="slide level2" data-menu-title="Level 0 check">
 <p class="kicker">Level 0 · check yourself</p>
 <h2>Quick check: the detection problem</h2>
@@ -884,6 +906,12 @@
 </div>
 </div>
 <aside class="notes">Set S = 2: the two left people share a cell → red. Raise B to 2. Then S = 7: YOLO v1's 7×7×30 (B=2, C=20) can be computed: 7·7·(2·5+20)=1470.</aside>
+</section>
+
+<section id="recap-1" class="slide level2" data-menu-title="Level 1 recap">
+<h2>Level 1 recap: the YOLO grid</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;">Cut the image into an S × S <b>grid</b>.</li><li class="fragment" style="color:#2563eb;">The cell that holds an object's <b>centre</b> is responsible for it.</li><li class="fragment" style="color:#9333ea;">Every cell outputs the same vector, so the output size is fixed: S × S × 7 (4 × 4 × 7 = 112 numbers).</li><li class="fragment" style="color:#dc2626;">Cells with no object have P<sub>c</sub> = 0; the loss ignores their other numbers.</li><li class="fragment" style="color:#3730a3;">The whole grid comes out of <b>one forward pass</b>: You Only Look Once.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> turn a labelled photo into the grid target, and read a grid output back into boxes.</p>
+<aside class="notes">The problem to carry into Level 2: several cells claim the same object, and one cell can hold two centres.</aside>
 </section>
 
 <section id="level-2" class="slide level2 center" data-background-color="#28568a" data-menu-title="Level 2 · IoU, NMS and two objects in one cell">
@@ -1217,6 +1245,18 @@ r = model.predict(img, nms=False)  # NMS-free head</code></pre>
 </div>
 </div>
 <aside class="notes">YOLO26 trains two heads: one-to-many (rich signal, needs NMS) and one-to-one (one box per object). Inference uses only the one-to-one head: output (1, 1000, 6), no NMS. Benefit on the edge: steady latency and simpler export.</aside>
+</section>
+
+<section id="expert-box-loss" class="slide level2 expert" data-menu-title="Expert corner: How YOLO learns a box">
+<h2><span class="xbadge">Expert corner</span> How YOLO learns a box</h2>
+<div class="grid2"><div><p class="small"><b>Box loss (CIoU).</b> Plain 1 − IoU gives no signal when boxes do not overlap, so YOLO adds a centre-distance and a shape term:</p><p style="font-size:0.62em;">\[\mathcal{L}_{CIoU} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v\]</p><p class="small">ρ = distance between the two centres, c = diagonal of the smallest box that covers both, v = how different the aspect ratios are, α = v / ((1 − IoU) + v).</p></div><div class="fragment"><p class="small"><b>DFL (v8, YOLO11).</b> Each side distance is predicted as a probability over 16 bins; the distance is the expected value</p><p style="font-size:0.62em;">\[\hat d = \sum_{i=0}^{15} i\,p_i\]</p><p class="small">Training pushes probability onto the two bins next to the true distance. This handles blurry edges, but the softmax is awkward to export: <b>YOLO26 drops DFL</b> and predicts the four distances directly.</p><p class="small muted">Ultralytics' default loss weights: box 7.5 · cls 0.5 · dfl 1.5.</p></div></div>
+<aside class="notes">For strong students. CIoU (Zheng et al., 2020) and DFL (Generalized Focal Loss, Li et al., 2020). The point to remember: the box loss is IoU-based, which is why IoU appears in training, NMS and evaluation. YOLO26 keeps the IoU loss but removes DFL for export.</aside>
+</section>
+
+<section id="recap-2" class="slide level2" data-menu-title="Level 2 recap">
+<h2>Level 2 recap: one box per object</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;"><b>IoU</b> = overlap ÷ union: 1 = the same box, 0 = no overlap.</li><li class="fragment" style="color:#2563eb;"><b>NMS</b>: keep the most confident box, delete boxes that overlap it too much, repeat.</li><li class="fragment" style="color:#9333ea;">Two centres in one cell led to <b>anchor boxes</b> (v2–v7); modern YOLO is <b>anchor-free</b>: four distances from a point.</li><li class="fragment" style="color:#dc2626;"><b>Three grids</b> (80, 40, 20) see small, medium and large objects: 8400 predictions at 640.</li><li class="fragment" style="color:#3730a3;"><b>YOLO26</b> learns to output one box per object, so it needs no NMS.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> compute IoU by hand, run NMS on paper, and explain why YOLO26 is NMS-free.</p>
+<aside class="notes">Ask: where is IoU used? (training, NMS, evaluation). Then the check and the quiz.</aside>
 </section>
 
 <section id="level-1-check" class="slide level2" data-menu-title="Level 1 check">
@@ -1569,6 +1609,18 @@ yolo pose     predict model=yolo26n-pose.pt</code></pre>
 <aside class="notes">Decision table: new edge project -&gt; YOLO26n or s; keep a working v8 app unless tests show a gain; YOLO11 as a paper baseline; YOLOE when you cannot label. The images show the same photo with three nano models.</aside>
 </section>
 
+<section id="expert-assignment" class="slide level2 expert" data-menu-title="Expert corner: Which prediction learns which object?">
+<h2><span class="xbadge">Expert corner</span> Which prediction learns which object?</h2>
+<div class="grid2"><div><p class="small"><b>Label assignment</b> decides, for every labelled box, which grid points are trained to predict it. YOLOv8, YOLO11 and YOLO26 use a <b>task-aligned assigner</b> (TOOD): every candidate point gets a score</p><p style="font-size:0.62em;">\[t = s^{\alpha} \cdot \text{IoU}^{\beta}\]</p><p class="small">s = its class score, IoU = how well its box fits. Ultralytics uses α = 0.5, β = 6 and keeps the top 10 points per object. Points must be good at <i>both</i> tasks to be chosen.</p></div><div class="fragment"><p class="small"><b>One-to-many vs one-to-one.</b> With 10 positives per object the model learns fast but outputs duplicates, so NMS is needed.</p><p class="small">The NMS-free head (YOLOv10, used by YOLO26) is trained with the <b>top-1</b> point only: one prediction per object. Both heads train together with the same score, so they agree; at inference only the one-to-one head runs.</p><p class="small">YOLO26's <b>STAL</b> makes sure tiny objects still get assigned points, which is why small objects improve.</p></div></div>
+<aside class="notes">Optional depth. Link back to the NMS-free slide: the difference between the two heads is only how many points are assigned per object (10 vs 1).</aside>
+</section>
+
+<section id="recap-3" class="slide level2" data-menu-title="Level 3 recap">
+<h2>Level 3 recap: the YOLO family</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;"><b>YOLOv8</b> (2023): anchor-free, five tasks, one pip package; still NMS + DFL.</li><li class="fragment" style="color:#2563eb;"><b>YOLO11</b> (2024): same pipeline, fewer parameters, higher mAP.</li><li class="fragment" style="color:#9333ea;"><b>YOLO26</b> (2026): no NMS, no DFL, faster on CPUs, better on small objects.</li><li class="fragment" style="color:#dc2626;">Sizes n · s · m · l · x trade speed for accuracy: read mAP <i>and</i> ms in the table.</li><li class="fragment" style="color:#3730a3;">Default for a new or edge project: <b>YOLO26n</b> (or s); test on your own data.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> choose a version and a size for a device and a time budget, and justify it with numbers.</p>
+<aside class="notes">Ask one student which model they would put on a Pi for 10 FPS, and why.</aside>
+</section>
+
 <section id="level-3-quiz" class="slide level2" data-menu-title="Level 3 quiz">
 <h2 class="hl-title">Quick quiz: the YOLO family</h2>
 <p class="quiz-intro">One try per question!</p>
@@ -1843,6 +1895,20 @@ for (x1, y1, x2, y2), c, p in zip(b.xyxy.int().tolist(),
 <aside class="notes">Why draw yourself: products need their own look. The feet point (bottom-centre of the box) is where a person stands: both projects use it for tables and the court. OpenCV colours are BGR.</aside>
 </section>
 
+<section id="expert-letterbox" class="slide level2 expert" data-menu-title="Expert corner: From the camera frame to the network and back">
+<h2><span class="xbadge">Expert corner</span> From the camera frame to the network and back</h2>
+<div class="grid2"><div><p class="small"><b>Letterbox.</b> An exported model has a fixed 640 × 640 input. A 1280 × 720 frame is scaled without stretching and padded with grey:</p><p style="font-size:0.58em;">\[r = \min\!\left(\tfrac{640}{1280}, \tfrac{640}{720}\right) = 0.5 \;\Rightarrow\; 640 \times 360,\ \text{pad } 140 \text{ px top and bottom}\]</p><p class="small">Boxes come back to the frame with x = (x′ − pad<sub>x</sub>) / r and y = (y′ − pad<sub>y</sub>) / r. Ultralytics does this for you; you need it when you run an exported model yourself (NCNN, ONNX).</p></div><div class="fragment"><p class="small"><b>Tracking.</b> Detection gives boxes per frame; tracking keeps the same <b>id</b> across frames:</p><pre><code class="python">for r in model.track("cctv.mp4", stream=True, persist=True,
+                     tracker="bytetrack.yaml"):
+    ids = r.boxes.id  # None until a track is confirmed</code></pre><p class="small">Default tracker: BoT-SORT; ByteTrack is lighter for the Pi. Both final projects need ids (guests per table, players). The theory (Kalman filter, matching) is Lecture 11.</p></div></div>
+<aside class="notes">Two ideas that bite in projects: coordinates after letterbox, and stable ids. Work the 1280 × 720 example on the board.</aside>
+</section>
+
+<section id="recap-4" class="slide level2" data-menu-title="Level 4 recap">
+<h2>Level 4 recap: Ultralytics in practice</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;">One line = one job: <code>yolo TASK MODE model=… source=…</code>.</li><li class="fragment" style="color:#2563eb;">Five tasks with the same API: change only the model file.</li><li class="fragment" style="color:#9333ea;">Options you will use: <code>conf</code>, <code>iou</code>, <code>classes</code>, <code>imgsz</code>.</li><li class="fragment" style="color:#dc2626;">In Python, load the model <b>once</b>, then predict many times.</li><li class="fragment" style="color:#3730a3;">Read results from <code>r.boxes</code>: xyxy to draw, xywhn = label format, cls as int.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> run any task from the CLI or Python and build your own overlay from the Results object.</p>
+<aside class="notes">Recap before the check. Remind them that Lab 8B and 8C practise exactly these lines.</aside>
+</section>
+
 <section id="level-4-check" class="slide level2" data-menu-title="Level 4 check">
 <h2 class="hl-title">Quick check: Ultralytics</h2>
 <div class="qa"><button class="qa-q"><span class="qn">1</span><span>Write the one-line command that detects only people and cars in <code>street.mp4</code> with confidence ≥ 0.5.</span><span class="qa-tag">answer ▾</span></button><div class="qa-a"><code>yolo predict model=yolo26n.pt source=street.mp4 classes=[0,2] conf=0.5</code></div></div>
@@ -2010,6 +2076,18 @@ names:
 </div>
 <p class="plain fragment"><b>Rule of thumb:</b> 1 hour spent fixing labels beats 10 hours of hyper-parameter tuning.</p>
 <aside class="notes">Six rules; the model copies your mistakes. Ask: if half the potholes are unlabelled, what does the model learn? (that potholes are background). Rule of thumb at the bottom.</aside>
+</section>
+
+<section id="expert-augment" class="slide level2 expert" data-menu-title="Expert corner: How training makes 400 photos look like 40 000">
+<h2><span class="xbadge">Expert corner</span> How training makes 400 photos look like 40 000</h2>
+<div class="grid2"><div><p class="small">Ultralytics changes every training image on the fly (<b>augmentation</b>), so the model never sees the same picture twice:</p><ul class="small tightb"><li style="color:#e11d48;"><b>Mosaic</b>: four images in one, at random scales: more objects and small objects per image; switched off for the last 10 epochs (<code>close_mosaic=10</code>).</li><li style="color:#2563eb;"><b>HSV</b> changes in colour and brightness: day, dusk, shadow.</li><li style="color:#9333ea;"><b>Flip</b> left-right (<code>fliplr=0.5</code>), <b>scale</b> and <b>translate</b>.</li></ul></div><div class="fragment"><p class="small"><b>Rules for your data:</b></p><ul class="small tightb"><li style="color:#e11d48;">Only use changes that can happen at test time: no upside-down roads (<code>flipud=0</code>).</li><li style="color:#2563eb;">Text, arrows and left/right classes must not be flipped.</li><li style="color:#9333ea;">Augmentation does not replace real variety: photos from the deployment camera still win.</li></ul></div></div>
+<aside class="notes">Show the train_batch0.jpg image from a training run: students see the mosaics and understand why labels must be exact.</aside>
+</section>
+
+<section id="recap-5" class="slide level2" data-menu-title="Level 5 recap">
+<h2>Level 5 recap: your own dataset</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;">COCO has 80 classes; for anything else you need <b>your own labelled images</b>.</li><li class="fragment" style="color:#2563eb;"><b>YOLO label</b>: one line per object, <code>class xc yc w h</code>, all divided by the image size.</li><li class="fragment" style="color:#9333ea;">Roboflow labels, splits (70 / 20 / 10) and exports; <b>data.yaml</b> tells YOLO where everything is.</li><li class="fragment" style="color:#dc2626;">Labelling rules: tight boxes, every instance, consistent, hard negatives, no leakage.</li><li class="fragment" style="color:#3730a3;">Look at 20 labels before training: most training failures are label mistakes.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> label a dataset, convert other formats to YOLO, and check it before training.</p>
+<aside class="notes">Ask: what does the model learn if half the potholes are unlabelled? (that potholes are background).</aside>
 </section>
 
 <section id="level-5-check" class="slide level2" data-menu-title="Level 5 check">
@@ -2333,6 +2411,18 @@ Speed: 3.8ms preprocess, 6.0ms inference, 0.0ms loss, 0.8ms postprocess per imag
 </div>
 </div>
 <aside class="notes">Fix data first (labels, varied images, hard negatives), then the model (longer, bigger, augmentation). Change one thing at a time and repeat with seeds, as in Lecture 7.</aside>
+</section>
+
+<section id="expert-map" class="slide level2 expert" data-menu-title="Expert corner: How mAP is actually computed">
+<h2><span class="xbadge">Expert corner</span> How mAP is actually computed</h2>
+<div class="grid2"><div><ul class="small tightb"><li style="color:#e11d48;">Sort all detections of a class by confidence, from high to low.</li><li style="color:#2563eb;">Walk down the list: a detection is a TP if its IoU with an unmatched label ≥ the threshold, otherwise an FP. Each label can be matched once.</li><li style="color:#9333ea;">After each step compute P and R: this traces the PR curve.</li><li style="color:#dc2626;">AP = area under the curve, sampled at 101 recall points (COCO method).</li><li style="color:#3730a3;">mAP50 uses IoU 0.5; mAP50-95 averages AP over 10 thresholds 0.50, 0.55 … 0.95.</li></ul></div><div class="fragment"><p class="small"><b>Why it is fair:</b> AP uses every threshold at once, so no one can pick a lucky confidence.</p><p class="small"><b>Why it can mislead:</b> it ignores speed, and one class with few labels can swing the mean. Also report P and R at the threshold you deploy (the F1 peak), and the FPS on the Pi.</p><p class="small">Our pothole model: mAP50 0.78, mAP50-95 0.52, so it finds potholes well but the boxes are not always tight.</p></div></div>
+<aside class="notes">This is the algorithm in Ultralytics' metrics code and in pycocotools. If time allows, do 5 detections by hand on the board.</aside>
+</section>
+
+<section id="recap-6" class="slide level2" data-menu-title="Level 6 recap">
+<h2>Level 6 recap: training and reading the results</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;">Fine-tune from COCO weights: a few hundred images and ~20 minutes on a T4 are enough.</li><li class="fragment" style="color:#2563eb;"><b>Precision</b> = how many alarms are right; <b>recall</b> = how many objects were found.</li><li class="fragment" style="color:#9333ea;">One confidence threshold trades the two; <b>F1</b> peaks where both are good (0.36 here).</li><li class="fragment" style="color:#dc2626;"><b>mAP50</b> = finds them; <b>mAP50-95</b> = finds them with tight boxes.</li><li class="fragment" style="color:#3730a3;">Healthy curves fall and flatten; if validation loss rises, it is overfitting: fix the data first.</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> train YOLO26 on your data, read every result file, and choose a threshold for the job.</p>
+<aside class="notes">Ask which threshold a road-survey app should use, and why (below the F1 peak, for recall).</aside>
 </section>
 
 <section id="level-6-quiz" class="slide level2" data-menu-title="Level 6 quiz">
@@ -2684,6 +2774,18 @@ pan.angle(pan_angle)                    # same for tilt with cy</code></pre>
 </div>
 <p class="small" style="margin-top:0.4em;"><b>Hand in (Lab 8H):</b> an FPS table (PyTorch 320 · NCNN 320 · NCNN 640 · threaded), a 20-second video of script 07 or 09, the output of script 06 with every field explained, and your deployment choice for the final project.</p>
 <aside class="notes">Eleven scripts, one new idea each. The hand-in is an FPS table and a short decision on the deployment settings.</aside>
+</section>
+
+<section id="expert-pipeline" class="slide level2 expert" data-menu-title="Expert corner: The FPS you will really get">
+<h2><span class="xbadge">Expert corner</span> The FPS you will really get</h2>
+<div class="grid2"><div><p class="small">A camera loop has stages; in one thread they add up:</p><p style="font-size:0.6em;">\[\text{FPS} = \frac{1000}{t_{cam} + t_{pre} + t_{infer} + t_{post} + t_{draw}}\ \ (\text{ms})\]</p><p class="small">Example: 5 + 3 + 60 + 2 + 5 = 75 ms → <b>13 FPS</b>, not the 17 FPS that inference alone suggests.</p></div><div class="fragment"><p class="small">With a reader thread and a YOLO thread the stages run at the same time, so speed is set by the <b>slowest stage</b>:</p><p style="font-size:0.6em;">\[\text{FPS}_{video} \approx \frac{1000}{t_{cam}},\qquad \text{FPS}_{YOLO} \approx \frac{1000}{t_{infer}}\]</p><p class="small">Ways to cut t<sub>infer</sub>, in order: smaller <code>imgsz</code> (time ∝ pixels), NCNN, a smaller model, run every N-th frame, then INT8 or an NPU (Lecture 14). Always measure on the Pi: script 04 prints every stage.</p></div></div>
+<aside class="notes">Connect to the FPS demo and to quiz question 2. Students should report the whole-loop FPS in Lab 8H, not inference only.</aside>
+</section>
+
+<section id="recap-7" class="slide level2" data-menu-title="Level 7 recap">
+<h2>Level 7 recap: YOLO on the Raspberry Pi 5</h2>
+<ul class="bigbullets recapb"><li class="fragment" style="color:#e11d48;">Running on the device: no cloud, private, works offline.</li><li class="fragment" style="color:#2563eb;">Export to <b>NCNN</b> at the <code>imgsz</code> you will run: the fastest CPU format on ARM.</li><li class="fragment" style="color:#9333ea;"><code>imgsz 320</code> is about four times less work than 640.</li><li class="fragment" style="color:#dc2626;">Measure on the Pi, the whole loop, median of many runs.</li><li class="fragment" style="color:#3730a3;">Threads keep the video smooth; the pan-tilt follows a target with a dead zone and a gain (KP).</li></ul><p class="fragment bluebox recap-can"><b>You can now:</b> deploy your model on the Pi 5, measure honest FPS, and make the camera follow an object.</p>
+<aside class="notes">Last recap before the projects. Ask each group which FPS target their project needs.</aside>
 </section>
 
 <section id="level-7-quiz" class="slide level2" data-menu-title="Level 7 quiz">
