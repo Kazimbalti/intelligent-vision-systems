@@ -41,3 +41,20 @@ LAB/Lab_6/charuco_7x5.png
 LAB/Lab_7/*.pt
 LAB/Lab_7/*.pth
 LAB/Lab_7/data/
+lectures/Lecture_8/_build/
+lectures/Lecture_8/Lab_8_solutions/
+# Lecture 8 source bundle and final-project material stay local (only the deck PDF copy is published)
+lectures/Lecture_8/Projects/
+lectures/Lecture_8/1.1 Yolov8/
+lectures/Lecture_8/*.docx
+lectures/Lecture_8/*.ipynb
+lectures/Lecture_8/*.excalidraw
+# Outputs produced when students run Lab 8 (weights, exports, runs, datasets, videos)
+LAB/Lab_8/**/*.pt
+LAB/Lab_8/**/*.onnx
+LAB/Lab_8/**/*_ncnn_model/
+LAB/Lab_8/**/runs/
+LAB/Lab_8/**/datasets/
+LAB/Lab_8/**/*.mp4
+LAB/Lab_8/**/*.jsonl
+LAB/Lab_8/**/*.csv

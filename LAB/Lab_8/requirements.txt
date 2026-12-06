@@ -1,0 +1,10 @@
+# Lab 8 — YOLO & Object Detection on the Edge (companion to Lecture 8)
+# Python 3.10–3.12.  Install:  pip install -r requirements.txt   (Google Colab: the notebooks install what they need)
+ultralytics          # YOLOv8 / YOLO11 / YOLO26 / YOLOE-26 (tested with 8.4.x); pulls torch, opencv, numpy
+onnx
+onnxruntime          # Lab 8F: ONNX benchmark
+ncnn                 # Lab 8F + Raspberry Pi: NCNN runtime
+pandas               # Lab 8F: results table
+roboflow             # Lab 8E option A: download your labelled dataset
+jupyter
+ipykernel

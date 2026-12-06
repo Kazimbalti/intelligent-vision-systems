@@ -174,6 +174,8 @@ window.Quarto = {
   <li><a href="#lab-6-calibration" id="toc-lab-6-calibration" class="nav-link" data-scroll-target="#lab-6-calibration">Lab 6 Camera Calibration</a></li>
   <li><a href="#lab-7-papers" id="toc-lab-7-papers" class="nav-link" data-scroll-target="#lab-7-papers">Lab 7 Paper Implementation</a></li>
   <li><a href="#lab-7-project-1" id="toc-lab-7-project-1" class="nav-link" data-scroll-target="#lab-7-project-1">Project 1: implement one new paper</a></li>
+  <li><a href="#lab-8-yolo" id="toc-lab-8-yolo" class="nav-link" data-scroll-target="#lab-8-yolo">Lab 8 YOLO on the Edge</a></li>
+  <li><a href="#lab-8-final-projects" id="toc-lab-8-final-projects" class="nav-link" data-scroll-target="#lab-8-final-projects">Final projects: restaurant &amp; padel</a></li>
   <li><a href="#research-papers" id="toc-research-papers" class="nav-link" data-scroll-target="#research-papers">Reading &amp; Implementing Research Papers</a></li>
   <li><a href="#opencv5-deep-dive" id="toc-opencv5-deep-dive" class="nav-link" data-scroll-target="#opencv5-deep-dive">OpenCV 5.0 Deep Dive</a></li>
   <li><a href="#capstone-project" id="toc-capstone-project" class="nav-link" data-scroll-target="#capstone-project">Capstone Project</a>
@@ -266,9 +268,9 @@ window.Quarto = {
 <tr class="even">
 <td style="text-align:center;">8</td>
 <td><strong>Lab 8</strong></td>
-<td><strong>Geometry &mdash; Homography, Panorama &amp; Calibration.</strong></td>
-<td>Estimate a homography with RANSAC; stitch a panorama; calibrate the Pi camera and undistort frames.</td>
-<td>A stitched panorama + a saved camera-intrinsics file.</td>
+<td><strong>YOLO &amp; Object Detection on the Edge.</strong> Hands-on companion to <a href="lectures/08_YOLO_Edge.html">Lecture&nbsp;8</a>.</td>
+<td>Seven notebooks: (8A) the YOLO ideas from scratch &mdash; target vector, grid, IoU, NMS; (8B) Ultralytics tour, YOLOv8 vs YOLO11 vs YOLO26, five tasks, YOLOE-26; (8C) the Results object and your own drawing; (8D) YOLO labels, VOC&nbsp;&rarr;&nbsp;YOLO, Roboflow, <code>data.yaml</code>; (8E) train YOLO26 on potholes and read P/R/F1/mAP; (8F) export to ONNX/NCNN and benchmark; (8G) a pair bug hunt; plus (8H) eleven Raspberry&nbsp;Pi&nbsp;5 + Fusion&nbsp;HAT+ scripts.</td>
+<td>8A&ndash;8G with every check passing; the 8H FPS table + demo video; a choice of <a href="#lab-8-final-projects">final project</a>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align:center;">9</td>
@@ -705,6 +707,119 @@ window.Quarto = {
 <p><strong>Viva:</strong> 3 minutes; you must be able to explain any line of your code (code you cannot explain scores 0). <strong>Academic integrity:</strong> AI assistants may explain and review (tutor mode), not write your model; copying code from GitHub scores 0. An honest &ldquo;it did not reproduce&rdquo; with a good explanation earns full marks.</p>
 </section>
 <p><small>Paper figures in the lecture are reproduced from the arXiv versions for teaching; datasets are generated in the notebooks or bundled with scikit-learn (digits; sample photos CC BY 2.0); pretrained weights in 7E come from torchvision.</small></p>
+</section>
+
+<section id="lab-8-yolo" class="level2">
+<style>#lab-8-yolo tr[id]{scroll-margin-top:90px}#lab-8-yolo tr:target td{background:#fff4cc;transition:background .6s}</style>
+<h2 class="anchored" data-anchor-id="lab-8-yolo">Lab 8 &mdash; YOLO &amp; Object Detection on the Edge</h2>
+<p>Lab 8 is the hands-on half of <a href="lectures/08_YOLO_Edge.html"><strong>Lecture 8 &mdash; YOLO &amp; Object Detection on the Edge</strong></a> (<a href="lectures/pdf/08_YOLO_Edge.pdf">PDF</a>). You first build the YOLO ideas yourself (grid, IoU, NMS), then use Ultralytics to compare YOLOv8, YOLO11 and YOLO26, label a dataset, train YOLO26 on potholes, export it, and finally run it live on a Raspberry&nbsp;Pi&nbsp;5 with the SunFounder Fusion&nbsp;HAT+.</p>
+<div class="d-flex gap-4 flex-wrap align-items-start mb-3">
+<img src="lectures/assets/08_yolo_edge/u_pothole_test2.jpg" alt="Potholes detected by the YOLO26n model trained in Lab 8E" style="width:320px; max-width:100%; border-radius:6px;">
+<div style="flex:1; min-width:260px;">
+<p class="mb-2"><strong>How to run:</strong> click <em>Colab</em>, then <em>File &rarr; Save a copy in Drive</em> and run the cells from the top. 8A, 8C, 8D, 8F and 8G run on the free <strong>CPU</strong>; 8B is faster and 8E needs a free <strong>T4 GPU</strong> (<em>Runtime &rarr; Change runtime type</em>) unless you pick its small synthetic option. Locally: <code>pip install -r <a href="LAB/Lab_8/requirements.txt">requirements.txt</a></code>.</p>
+<p class="mb-2"><strong>Auto-checks:</strong> after each exercise a &#x2705; check tests your code on hand-computed cases (the slide examples) or gives a &#x1F4A1; hint, never the answer. <strong>AI tutor mode:</strong> <a href="LAB/Lab_8/AGENTS.md"><code>AGENTS.md</code></a> asks AI tools to explain and hint instead of writing your TODOs.</p>
+<p class="mb-2"><strong>Keys and passwords:</strong> put your Roboflow key in Colab&rsquo;s &#x1F511; <em>Secrets</em> as <code>ROBOFLOW_API_KEY</code>; never type a key or a camera password into a notebook you share or hand in.</p>
+<p class="mb-2"><strong>Raspberry Pi 5:</strong> the <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/pi/README.md">8H README</a> covers the Fusion&nbsp;HAT+ assembly (charge the battery first), the install (one virtual environment), troubleshooting and the hand-in. Pi basics: <a href="tutorials/01_raspberry_pi.html">Tutorial&nbsp;01</a>.</p>
+<p class="mb-0"><strong>Deliverable:</strong> notebooks 8A&ndash;8F with every check passing and the <em>&ldquo;Your turn&rdquo;</em> questions answered; the 8G scoreboard shown in class; the 8H FPS table, a 20-second video and your deployment choice; then your <a href="#lab-8-final-projects">final project</a> proposal.</p>
+</div>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup><col style="width: 6%"><col style="width: 50%"><col style="width: 22%"><col style="width: 22%"></colgroup>
+<thead><tr class="header"><th style="text-align:center;">Part</th><th>What you do</th><th>Lecture 8 section</th><th>Notebook</th></tr></thead>
+<tbody>
+<tr id="lab-8a" class="odd">
+<td style="text-align:center;"><strong>8A</strong></td>
+<td><strong>YOLO ideas from scratch</strong><br><small>The 7-number target vector, the S&times;S grid target (cow &amp; girl), why 8400 predictions, IoU on six cases, NMS on noisy boxes, a threshold sweep, and YOLO26 without NMS. NumPy only.</small></td>
+<td>1&ndash;2 &middot; grid, IoU, NMS<br><a href="lectures/08_YOLO_Edge.html#/yolo-grid">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb">View</a> &middot; <a href="LAB/Lab_8/01-yolo-ideas-from-scratch.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8b" class="even">
+<td style="text-align:center;"><strong>8B</strong></td>
+<td><strong>Ultralytics tour: v8 vs 11 vs 26</strong><br><small>The CLI and the options you really use; YOLOv8n, YOLO11n and YOLO26n on the same image (parameters, boxes, ms); raw outputs (1,&nbsp;84,&nbsp;8400) vs NMS-free; five tasks; YOLOE-26 text prompts; streaming a video.</small></td>
+<td>3&ndash;4 &middot; family, CLI<br><a href="lectures/08_YOLO_Edge.html#/ultralytics-cli">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb">View</a> &middot; <a href="LAB/Lab_8/02-ultralytics-tour-v8-v11-v26.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8c" class="odd">
+<td style="text-align:center;"><strong>8C</strong></td>
+<td><strong>The Results object &amp; your own drawing</strong><br><small>Every field of <code>r.boxes</code>; count and filter by class; your own boxes, labels and feet points in OpenCV; a people counter on video with FPS; image size vs speed; a first look at <code>model.track</code>.</small></td>
+<td>4 &middot; data structure<br><a href="lectures/08_YOLO_Edge.html#/results-object">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/03-results-and-custom-drawing.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/03-results-and-custom-drawing.ipynb">View</a> &middot; <a href="LAB/Lab_8/03-results-and-custom-drawing.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8d" class="even">
+<td style="text-align:center;"><strong>8D</strong></td>
+<td><strong>Labels &amp; datasets</strong><br><small>xyxy &harr; YOLO conversions, Pascal VOC XML &rarr; YOLO, a 70/20/10 split, <code>data.yaml</code>, drawing labels to check them, <code>check_det_dataset</code>, and downloading a Roboflow export with Colab Secrets.</small></td>
+<td>5 &middot; your own data<br><a href="lectures/08_YOLO_Edge.html#/yolo-label-format">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/04-labels-and-datasets.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/04-labels-and-datasets.ipynb">View</a> &middot; <a href="LAB/Lab_8/04-labels-and-datasets.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8e" class="odd">
+<td style="text-align:center;"><strong>8E</strong></td>
+<td><strong>Train YOLO26 on potholes</strong><br><small>Fine-tune YOLO26n (Roboflow, your own zip, or a synthetic set on a CPU); read <code>results.png</code>; P, R and F1 from the confusion matrix; choose a threshold; validate, predict, and a small ablation. Best on a free Colab T4.</small></td>
+<td>6 &middot; training &amp; metrics<br><a href="lectures/08_YOLO_Edge.html#/train-command">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb">View</a> &middot; <a href="LAB/Lab_8/05-train-yolo26-potholes.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8f" class="even">
+<td style="text-align:center;"><strong>8F</strong></td>
+<td><strong>Export &amp; benchmark for the Pi</strong><br><small>Export to ONNX and NCNN at 640 and 320, an honest benchmark (warm-up, median, whole loop), file sizes, why x86 and ARM rank formats differently, the Pi&nbsp;5 numbers, and checking that NCNN gives the same boxes.</small></td>
+<td>7 &middot; export<br><a href="lectures/08_YOLO_Edge.html#/export-formats">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb">View</a> &middot; <a href="LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8g" class="odd">
+<td style="text-align:center;"><strong>8G</strong></td>
+<td><strong>Bug hunt &#x1F41E; (pairs)</strong><br><small>Eight real YOLO mistakes: xywh drawn as corners, swapped W/H in labels, RGB vs BGR, off-by-one class ids, a lying FPS counter, a negative IoU, missing label folders and a pan-tilt controller that runs away.</small></td>
+<td>pitfalls<br><a href="lectures/08_YOLO_Edge.html#/pitfalls">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/07-yolo-bug-hunt.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/07-yolo-bug-hunt.ipynb">View</a> &middot; <a href="LAB/Lab_8/07-yolo-bug-hunt.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-8h" class="even">
+<td style="text-align:center;"><strong>8H</strong></td>
+<td><strong>YOLO on the Raspberry Pi 5 + Fusion HAT+</strong><br><small>Eleven short scripts, one idea each: camera test, first detection, NCNN export, the optimised loop, an IP security camera (RTSP), the data structure, custom boxes and a people counter, threads for smooth video, a <strong>pan-tilt tracker</strong> on the Fusion HAT+ servos, your own pothole model, and YOLOE text prompts. Each also runs on a laptop with <code>--source video.mp4</code>.</small></td>
+<td>7 &middot; Pi 5<br><a href="lectures/08_YOLO_Edge.html#/pi-scripts">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_8/pi">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/pi/README.md">README</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<section id="lab-8-final-projects" class="level3">
+<h3 class="anchored" data-anchor-id="lab-8-final-projects">Final projects &mdash; restaurant analytics or padel analytics</h3>
+<p>The final project is the course <a href="#capstone-project">Capstone / Lab Project (30&nbsp;marks)</a>: one real-time YOLO system, built step by step, measured honestly and demonstrated live on the Raspberry&nbsp;Pi&nbsp;5. Choose <strong>A</strong> or <strong>B</strong> (or propose your own YOLO system with the same depth). Lecture slides: <a href="lectures/08_YOLO_Edge.html#/project-restaurant">Project A</a>, <a href="lectures/08_YOLO_Edge.html#/project-padel">Project B</a>, <a href="lectures/08_YOLO_Edge.html#/project-handin">milestones &amp; marks</a>.</p>
+<p><strong>The design rule.</strong> Build in small steps. Each step gives a result you can <em>see</em> on the video; that result has one problem; the next step fixes it. Keep one script per step (<code>step01_people.py</code>, <code>step02_count.py</code>, &hellip;) so you can show the progression, and write your report the same way: <em>result &rarr; problem &rarr; fix &rarr; measured improvement</em>.</p>
+
+<h4>Project A &mdash; Restaurant analytics from a CCTV camera</h4>
+<p><strong>Goal:</strong> from one ceiling camera, know live which tables are taken, by how many guests and for how long, and show it on a web dashboard. <strong>Data:</strong> record your own video (with permission) or use a public CCTV-style restaurant clip; draw the table areas yourself.</p>
+<div class="table-responsive"><table class="caption-top table">
+<thead><tr class="header"><th style="width:18%">Phase</th><th>Steps (each one a visible result)</th><th style="width:28%">Done when</th></tr></thead>
+<tbody>
+<tr class="odd"><td><strong>1 &middot; People</strong><br><small>Lecture 8, Levels 3&ndash;4</small></td><td>Run YOLO26 on the video; keep only people; draw your own boxes; count people per frame; show &ldquo;<em>N</em> / seats, % full&rdquo;.</td><td>a clean overlay with a live count at &ge;&nbsp;5&nbsp;FPS on the Pi</td></tr>
+<tr class="even"><td><strong>2 &middot; Tables</strong><br><small>IoU (Level 2), zones, timers, pose</small></td><td>Remove duplicate person boxes; click the corners of each table area; decide &ldquo;at table <em>k</em>&rdquo; from a seat/feet point; add an occupancy timer so a table does not flicker free/taken; use the pose model to ignore standing staff; guests per table with a count that locks once a party has settled; how long each visit lasts.</td><td>a per-table state (free / taken, guests, minutes) that matches a hand check</td></tr>
+<tr class="odd"><td><strong>3 &middot; Dashboard</strong><br><small>web + database</small></td><td>Stream the processed video to a browser page (e.g. FastAPI); live numbers and a floor plan; store each visit in SQLite; change settings (thresholds, zones) while it runs.</td><td>a dashboard someone else can use, with a history of visits</td></tr>
+</tbody></table></div>
+<p><strong>Measure:</strong> people-count error on 20 hand-checked moments; table-state accuracy; false &ldquo;table free&rdquo; flickers per minute; FPS on the Pi.</p>
+
+<h4>Project B &mdash; Padel match analytics from TV footage</h4>
+<p><strong>Goal:</strong> four named players and the ball, followed through camera cuts, with distance, speed, heatmaps, court positions, hits and rallies on a broadcast-style screen. <strong>Data:</strong> a padel match video you are allowed to use; label your own ball images for phase&nbsp;4.</p>
+<div class="table-responsive"><table class="caption-top table">
+<thead><tr class="header"><th style="width:18%">Phase</th><th>Steps (each one a visible result)</th><th style="width:28%">Done when</th></tr></thead>
+<tbody>
+<tr class="odd"><td><strong>1 &middot; Court</strong><br><small>Lecture 8 + homography (Lecture 6)</small></td><td>Detect people at a larger image size (far players are small); mark the four court corners; keep only feet inside the court; remove duplicates; skip frames that are not the main camera; map feet to a top-down court in metres.</td><td>four dots moving on a top-down court</td></tr>
+<tr class="even"><td><strong>2 &middot; Who is who</strong><br><small>tracking (Lecture 11)</small></td><td>Track with BoT-SORT/ByteTrack; keep exactly four player IDs; teams by side of the net; handle the change of ends (shirt colour); re-identify players after cuts with an appearance fingerprint.</td><td>the same name on the same player for a whole set</td></tr>
+<tr class="odd"><td><strong>3 &middot; Player stats</strong><br><small>metres, not pixels</small></td><td>Distance, speed, heatmaps, net vs back-court time, court regions, the distance between team-mates (&ldquo;the rope&rdquo;), and a stats panel.</td><td>stats that pass a sanity check (no 40&nbsp;km/h sprints)</td></tr>
+<tr class="even"><td><strong>4 &middot; Ball</strong><br><small>Lecture 8, Levels 5&ndash;6</small></td><td>Label and train a one-class ball detector (YOLO26 handles small objects better); fill gaps with a Kalman filter; detect hits (sound peak + nearest player); find rally start and end; a broadcast view.</td><td>rally count and length that match a hand count</td></tr>
+</tbody></table></div>
+<p><strong>Measure:</strong> ID switches per minute; ball recall on 200 labelled frames; rally-count error; FPS. Player tracking should run on the Pi; the ball model may need a GPU or an NPU for real time (explain your budget, see Lecture&nbsp;14).</p>
+
+<h4>Milestones, hand-in and marks</h4>
+<div class="table-responsive"><table class="caption-top table">
+<thead><tr class="header"><th>When</th><th>Milestone</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Week 9</td><td>Proposal: A, B or your own (approved); data plan; target FPS; success metrics</td></tr>
+<tr class="even"><td>Week 11</td><td>Phase 1 demo on the Pi: detection with your own overlay</td></tr>
+<tr class="odd"><td>Week 13</td><td>Phase 2 demo: the core logic (tables / identities), measured</td></tr>
+<tr class="even"><td>Week 15</td><td>Report (6&ndash;8 pages): method, results vs a simple baseline, FPS on the Pi, limitations</td></tr>
+<tr class="odd"><td>Week 16</td><td>Live demo on the Raspberry Pi 5 + 5-minute talk + Q&amp;A</td></tr>
+</tbody></table></div>
+<p><strong>Hand in:</strong> a GitHub repository (one script per step, a README that says how to run it), the report, a 2-minute demo video and an AI-use declaration. Marked with the <a href="#grading-rubric">capstone rubric</a> (technical 30&nbsp;% &middot; real time on the Pi 25&nbsp;% &middot; rigour 20&nbsp;% &middot; report 15&nbsp;% &middot; demo 10&nbsp;%). You may use Ultralytics, OpenCV and any library; the <strong>logic</strong> (zones, timers, identities, statistics) must be your own code that you can explain line by line.</p>
+</section>
 </section>
 
 <section id="research-papers" class="level2">
