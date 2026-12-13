@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif">
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="500.0" y="34" font-size="26" text-anchor="middle" font-weight="700" fill="#28568a">Raspberry Pi 5 (top view)</text>
+<rect x="300" y="150" width="400" height="264" rx="14" fill="#1f7a55" stroke="#0f4d34" stroke-width="3"/>
+<circle cx="314" cy="164" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="686" cy="164" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="314" cy="400" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="686" cy="400" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<rect x="347" y="157" width="224" height="26" fill="#111827" rx="2"/>
+<rect x="350" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="350" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="361" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="361" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="372" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="372" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="383" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="383" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="394" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="394" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="405" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="405" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="416" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="416" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="427" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="427" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="438" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="438" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="449" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="449" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="460" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="460" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="471" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="471" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="482" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="482" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="493" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="493" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="504" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="504" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="515" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="515" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="526" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="526" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="537" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="537" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="548" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="548" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="559" y="160" width="6" height="6" fill="#facc15"/>
+<rect x="559" y="171" width="6" height="6" fill="#facc15"/>
+<rect x="426" y="241" width="4" height="4" fill="#9ca3af"/><rect x="426" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="436" y="241" width="4" height="4" fill="#9ca3af"/><rect x="436" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="446" y="241" width="4" height="4" fill="#9ca3af"/><rect x="446" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="241" width="4" height="4" fill="#9ca3af"/><rect x="456" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="466" y="241" width="4" height="4" fill="#9ca3af"/><rect x="466" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="476" y="241" width="4" height="4" fill="#9ca3af"/><rect x="476" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="486" y="241" width="4" height="4" fill="#9ca3af"/><rect x="486" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="496" y="241" width="4" height="4" fill="#9ca3af"/><rect x="496" y="337" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="251" width="4" height="4" fill="#9ca3af"/><rect x="512" y="251" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="261" width="4" height="4" fill="#9ca3af"/><rect x="512" y="261" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="271" width="4" height="4" fill="#9ca3af"/><rect x="512" y="271" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="281" width="4" height="4" fill="#9ca3af"/><rect x="512" y="281" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="291" width="4" height="4" fill="#9ca3af"/><rect x="512" y="291" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="301" width="4" height="4" fill="#9ca3af"/><rect x="512" y="301" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="311" width="4" height="4" fill="#9ca3af"/><rect x="512" y="311" width="4" height="4" fill="#9ca3af"/>
+<rect x="416" y="321" width="4" height="4" fill="#9ca3af"/><rect x="512" y="321" width="4" height="4" fill="#9ca3af"/>
+<rect x="420" y="245" width="92" height="92" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="466.0" y="280.5" font-size="14" text-anchor="middle" fill="#e5e7eb" font-weight="700">BCM2712</text>
+<text x="466.0" y="295.9" font-size="14" text-anchor="middle" fill="#e5e7eb" font-weight="700">4× A76</text>
+<text x="466.0" y="311.3" font-size="14" text-anchor="middle" fill="#e5e7eb" font-weight="700">2.4 GHz</text>
+<rect x="536" y="251" width="4" height="4" fill="#9ca3af"/><rect x="536" y="325" width="4" height="4" fill="#9ca3af"/>
+<rect x="546" y="251" width="4" height="4" fill="#9ca3af"/><rect x="546" y="325" width="4" height="4" fill="#9ca3af"/>
+<rect x="556" y="251" width="4" height="4" fill="#9ca3af"/><rect x="556" y="325" width="4" height="4" fill="#9ca3af"/>
+<rect x="566" y="251" width="4" height="4" fill="#9ca3af"/><rect x="566" y="325" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="251" width="4" height="4" fill="#9ca3af"/><rect x="576" y="325" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="261" width="4" height="4" fill="#9ca3af"/><rect x="590" y="261" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="271" width="4" height="4" fill="#9ca3af"/><rect x="590" y="271" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="281" width="4" height="4" fill="#9ca3af"/><rect x="590" y="281" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="291" width="4" height="4" fill="#9ca3af"/><rect x="590" y="291" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="301" width="4" height="4" fill="#9ca3af"/><rect x="590" y="301" width="4" height="4" fill="#9ca3af"/>
+<rect x="526" y="311" width="4" height="4" fill="#9ca3af"/><rect x="590" y="311" width="4" height="4" fill="#9ca3af"/>
+<rect x="530" y="255" width="60" height="70" rx="3" fill="#1f2937" stroke="#000" stroke-width="2"/>
+<text x="560.0" y="281.0" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">RAM</text>
+<text x="560.0" y="294.2" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">4/8/16</text>
+<text x="560.0" y="307.4" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">GB</text>
+<rect x="606" y="296" width="4" height="4" fill="#9ca3af"/><rect x="606" y="346" width="4" height="4" fill="#9ca3af"/>
+<rect x="616" y="296" width="4" height="4" fill="#9ca3af"/><rect x="616" y="346" width="4" height="4" fill="#9ca3af"/>
+<rect x="626" y="296" width="4" height="4" fill="#9ca3af"/><rect x="626" y="346" width="4" height="4" fill="#9ca3af"/>
+<rect x="596" y="306" width="4" height="4" fill="#9ca3af"/><rect x="646" y="306" width="4" height="4" fill="#9ca3af"/>
+<rect x="596" y="316" width="4" height="4" fill="#9ca3af"/><rect x="646" y="316" width="4" height="4" fill="#9ca3af"/>
+<rect x="596" y="326" width="4" height="4" fill="#9ca3af"/><rect x="646" y="326" width="4" height="4" fill="#9ca3af"/>
+<rect x="600" y="300" width="46" height="46" rx="3" fill="#1f2937" stroke="#000" stroke-width="2"/>
+<text x="623.0" y="327.55" font-size="13" text-anchor="middle" fill="#e5e7eb" font-weight="700">RP1</text>
+<rect x="638" y="168" width="74" height="56" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<text x="675.0" y="200.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">USB 2</text>
+<rect x="638" y="236" width="74" height="56" rx="3" fill="#bfdbfe" stroke="#6b7280" stroke-width="2"/>
+<text x="675.0" y="268.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">USB 3</text>
+<rect x="638" y="310" width="74" height="78" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<text x="675.0" y="353.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">Ethernet</text>
+<rect x="340" y="388" width="40" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<text x="360.0" y="409.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<rect x="400" y="392" width="34" height="30" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<rect x="450" y="392" width="34" height="30" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<rect x="515" y="384" width="58" height="16" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="580" y="384" width="58" height="16" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="292" y="240" width="18" height="70" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="318" y="325" width="46" height="40" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="582" y="199" width="48" height="15" fill="#111827" rx="2"/>
+<rect x="585" y="202" width="6" height="6" fill="#e5e7eb"/>
+<rect x="596" y="202" width="6" height="6" fill="#e5e7eb"/>
+<rect x="607" y="202" width="6" height="6" fill="#e5e7eb"/>
+<rect x="618" y="202" width="6" height="6" fill="#e5e7eb"/>
+<polyline points="268,171 359.0,171 450,171" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="450" cy="171" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="176" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">40-pin GPIO header</text>
+<text x="18" y="193" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">HATs plug in here (Fusion HAT+, AI HAT+)</text>
+<polyline points="268,270 344.0,270 420,270" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="420" cy="270" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="275" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">BCM2712 processor</text>
+<text x="18" y="292" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">4 cores, 2.4 GHz, VideoCore GPU</text>
+<polyline points="268,319 268,319 301,275" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="301" cy="275" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="324" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">PCIe 2.0 x1 connector</text>
+<text x="18" y="341" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">ribbon to the Hailo AI HAT+ / M.2</text>
+<polyline points="268,368 268,368 318,355" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="318" cy="355" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="373" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">microSD slot (underneath)</text>
+<text x="18" y="390" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">the OS lives here</text>
+<polyline points="268,422 309.0,422 350,422" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="350" cy="422" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="427" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">USB-C power: 5 V 5 A</text>
+<text x="18" y="444" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">use the 27 W official supply</text>
+<polyline points="268,471 349.0,471 430,422" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="430" cy="422" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="476" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">2× micro-HDMI</text>
+<text x="18" y="493" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">4K monitors</text>
+<polyline points="732,206 666.0,206 600,206" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="600" cy="206" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="211" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">fan header</text>
+<text x="982" y="228" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">for the active cooler (needed!)</text>
+<polyline points="732,260 661.0,260 590,260" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="590" cy="260" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="265" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">RAM 4 / 8 / 16 GB</text>
+<text x="982" y="282" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">LPDDR4X, shared with the GPU</text>
+<polyline points="732,309 732,309 710,264" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="710" cy="264" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="314" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">2× USB 3 + 2× USB 2</text>
+<text x="982" y="331" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">webcam, Coral, OAK-D</text>
+<polyline points="732,358 689.0,358 646,335" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="646" cy="335" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="363" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">RP1 I/O chip</text>
+<text x="982" y="380" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">USB, Ethernet, GPIO, camera</text>
+<polyline points="732,407 732,407 710,349" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="710" cy="349" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="412" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">Gigabit Ethernet</text>
+<text x="982" y="429" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">SSH, IP cameras</text>
+<polyline points="732,456 666.0,456 600,400" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="600" cy="400" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="461" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">2× MIPI CSI/DSI (22-pin)</text>
+<text x="982" y="478" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">cameras: Camera Module 3, AI Camera</text>
+<text x="990" y="594" font-size="11" text-anchor="end" fill="#94a3b8">simplified drawing, not to scale</text>
+</svg>

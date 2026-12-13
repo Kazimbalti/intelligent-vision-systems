@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif">
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="500.0" y="34" font-size="26" text-anchor="middle" font-weight="700" fill="#28568a">NVIDIA Jetson Orin Nano Super Developer Kit</text>
+<rect x="300" y="140" width="400" height="300" rx="14" fill="#1f2937" stroke="#000" stroke-width="3"/>
+<circle cx="314" cy="154" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="686" cy="154" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="314" cy="426" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="686" cy="426" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<rect x="380" y="185" width="230" height="175" rx="8" fill="#334155" stroke="#111827" stroke-width="2"/>
+<circle cx="495" cy="272" r="70" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+<path d="M495 272 l 60.0 0.0" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l 46.0 38.6" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l 10.4 59.1" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l -30.0 52.0" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l -56.4 20.5" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l -56.4 -20.5" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l -30.0 -52.0" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l 10.4 -59.1" stroke="#475569" stroke-width="10"/>
+<path d="M495 272 l 45.9 -38.6" stroke="#475569" stroke-width="10"/>
+<circle cx="495" cy="272" r="16" fill="#76b900"/>
+<rect x="357" y="149" width="224" height="26" fill="#111827" rx="2"/>
+<rect x="360" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="360" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="371" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="371" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="382" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="382" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="393" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="393" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="404" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="404" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="415" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="415" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="426" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="426" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="437" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="437" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="448" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="448" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="459" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="459" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="470" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="470" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="481" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="481" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="492" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="492" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="503" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="503" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="514" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="514" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="525" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="525" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="536" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="536" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="547" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="547" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="558" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="558" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="569" y="152" width="6" height="6" fill="#facc15"/>
+<rect x="569" y="163" width="6" height="6" fill="#facc15"/>
+<rect x="302" y="400" width="48" height="40" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="326.0" y="424.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">DC</text>
+<rect x="360" y="406" width="44" height="34" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="382.0" y="426.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">DP</text>
+<rect x="412" y="390" width="100" height="50" rx="3" fill="#bfdbfe" stroke="#6b7280" stroke-width="2"/>
+<text x="462.0" y="418.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">USB 3 ×4</text>
+<rect x="522" y="386" width="62" height="54" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="553.0" y="417.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">LAN</text>
+<rect x="594" y="414" width="40" height="26" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="614.0" y="430.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<rect x="680" y="210" width="26" height="50" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="680" y="280" width="26" height="50" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="620" y="360" width="60" height="28" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="650.0" y="377.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">M.2 M</text>
+<polyline points="268,163 364.0,163 460,163" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="460" cy="163" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="168" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">40-pin header</text>
+<polyline points="268,272 346.5,272 425,272" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="425" cy="272" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="277" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">Orin Nano 8 GB module + fan</text>
+<text x="18" y="294" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">1024 CUDA + 32 Tensor cores</text>
+<polyline points="268,420 268,420 302,420" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="302" cy="420" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="425" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">DC jack 19 V</text>
+<text x="18" y="442" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">7 / 15 / 25 W power modes</text>
+<polyline points="268,469 325.0,469 382,442" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="382" cy="442" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="474" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">DisplayPort</text>
+<polyline points="268,501 365.0,501 462,442" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="462" cy="442" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="506" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">4× USB 3.2</text>
+<polyline points="732,200 556.0,200 380,200" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="380" cy="200" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="205" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">microSD on the module</text>
+<text x="982" y="222" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">JetPack 6.2+, 'Super' = 67 TOPS sparse</text>
+<polyline points="732,270 732,270 706,270" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="706" cy="270" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="275" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">2× MIPI CSI (22-pin)</text>
+<text x="982" y="292" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">two cameras</text>
+<polyline points="732,374 732,374 680,374" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="680" cy="374" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="379" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">2× M.2 Key M (underneath)</text>
+<text x="982" y="396" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">NVMe SSD: boot from it</text>
+<polyline points="732,442 642.5,442 553,442" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="553" cy="442" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="447" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">Gigabit Ethernet</text>
+<polyline points="732,474 673.0,474 614,442" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="614" cy="442" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="479" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">USB-C (data / flashing)</text>
+<text x="990" y="594" font-size="11" text-anchor="end" fill="#94a3b8">simplified drawing, not to scale</text>
+</svg>

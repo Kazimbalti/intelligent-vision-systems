@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif">
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="500.0" y="34" font-size="26" text-anchor="middle" font-weight="700" fill="#28568a">Four more vision microcontrollers</text>
+<rect x="70" y="120" width="150" height="180" rx="10" fill="#1e3a8a" stroke="#172554" stroke-width="3"/>
+<rect x="120" y="108" width="50" height="24" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="145.0" y="123.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<rect x="116" y="156" width="4" height="4" fill="#9ca3af"/><rect x="116" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="126" y="156" width="4" height="4" fill="#9ca3af"/><rect x="126" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="136" y="156" width="4" height="4" fill="#9ca3af"/><rect x="136" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="146" y="156" width="4" height="4" fill="#9ca3af"/><rect x="146" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="156" y="156" width="4" height="4" fill="#9ca3af"/><rect x="156" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="166" y="156" width="4" height="4" fill="#9ca3af"/><rect x="166" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="106" y="166" width="4" height="4" fill="#9ca3af"/><rect x="180" y="166" width="4" height="4" fill="#9ca3af"/>
+<rect x="106" y="176" width="4" height="4" fill="#9ca3af"/><rect x="180" y="176" width="4" height="4" fill="#9ca3af"/>
+<rect x="106" y="186" width="4" height="4" fill="#9ca3af"/><rect x="180" y="186" width="4" height="4" fill="#9ca3af"/>
+<rect x="106" y="196" width="4" height="4" fill="#9ca3af"/><rect x="180" y="196" width="4" height="4" fill="#9ca3af"/>
+<rect x="110" y="160" width="70" height="50" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="145.0" y="189.2" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">ESP32-S3</text>
+<rect x="90" y="230" width="110" height="60" rx="4" fill="#111827" stroke="#000" stroke-width="2"/>
+<circle cx="145" cy="260" r="18" fill="#374151"/><circle cx="145" cy="260" r="12.24" fill="#0b1220"/><circle cx="145" cy="260" r="6.84" fill="#1e3a8a"/><circle cx="141.76" cy="256.4" r="2.16" fill="#93c5fd"/>
+<text x="145" y="335" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">XIAO ESP32S3 Sense</text>
+<text x="145" y="355" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">S3 + camera + mic + microSD</text>
+<text x="145" y="373" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">vector instructions · ESP-DL</text>
+<rect x="300" y="120" width="160" height="180" rx="10" fill="#0f172a" stroke="#000" stroke-width="3"/>
+<circle cx="380" cy="200" r="40" fill="#374151"/><circle cx="380" cy="200" r="27.200000000000003" fill="#0b1220"/><circle cx="380" cy="200" r="15.2" fill="#1e3a8a"/><circle cx="372.8" cy="192.0" r="4.8" fill="#93c5fd"/>
+<rect x="326" y="256" width="4" height="4" fill="#9ca3af"/><rect x="326" y="286" width="4" height="4" fill="#9ca3af"/>
+<rect x="336" y="256" width="4" height="4" fill="#9ca3af"/><rect x="336" y="286" width="4" height="4" fill="#9ca3af"/>
+<rect x="346" y="256" width="4" height="4" fill="#9ca3af"/><rect x="346" y="286" width="4" height="4" fill="#9ca3af"/>
+<rect x="316" y="266" width="4" height="4" fill="#9ca3af"/><rect x="360" y="266" width="4" height="4" fill="#9ca3af"/>
+<rect x="320" y="260" width="40" height="26" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="340.0" y="276.85" font-size="11" text-anchor="middle" fill="#e5e7eb" font-weight="700">H7</text>
+<rect x="372" y="267" width="81" height="15" fill="#111827" rx="2"/>
+<rect x="375" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="386" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="397" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="408" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="419" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="430" y="270" width="6" height="6" fill="#facc15"/>
+<rect x="441" y="270" width="6" height="6" fill="#facc15"/>
+<text x="380" y="335" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">OpenMV Cam H7 / Nicla</text>
+<text x="380" y="355" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">STM32H7 · MicroPython</text>
+<text x="380" y="373" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">blobs, AprilTags, QR, FOMO</text>
+<rect x="540" y="120" width="150" height="150" rx="10" fill="#065f46" stroke="#022c22" stroke-width="3"/>
+<rect x="586" y="146" width="4" height="4" fill="#9ca3af"/><rect x="586" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="596" y="146" width="4" height="4" fill="#9ca3af"/><rect x="596" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="606" y="146" width="4" height="4" fill="#9ca3af"/><rect x="606" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="616" y="146" width="4" height="4" fill="#9ca3af"/><rect x="616" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="626" y="146" width="4" height="4" fill="#9ca3af"/><rect x="626" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="636" y="146" width="4" height="4" fill="#9ca3af"/><rect x="636" y="210" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="156" width="4" height="4" fill="#9ca3af"/><rect x="650" y="156" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="166" width="4" height="4" fill="#9ca3af"/><rect x="650" y="166" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="176" width="4" height="4" fill="#9ca3af"/><rect x="650" y="176" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="186" width="4" height="4" fill="#9ca3af"/><rect x="650" y="186" width="4" height="4" fill="#9ca3af"/>
+<rect x="576" y="196" width="4" height="4" fill="#9ca3af"/><rect x="650" y="196" width="4" height="4" fill="#9ca3af"/>
+<rect x="580" y="150" width="70" height="60" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="615.0" y="177.79999999999998" font-size="11" text-anchor="middle" fill="#e5e7eb" font-weight="700">WE2</text>
+<text x="615.0" y="189.89999999999998" font-size="11" text-anchor="middle" fill="#e5e7eb" font-weight="700">U55 NPU</text>
+<rect x="590" y="245" width="50" height="30" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="615.0" y="263.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<rect x="532" y="160" width="20" height="60" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="655" y="220" width="30" height="30" rx="4" fill="#fde68a" stroke="#a16207" stroke-width="2"/>
+<text x="670.0" y="238.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">G</text>
+<text x="615" y="335" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">Seeed Grove Vision AI V2</text>
+<text x="615" y="355" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">Cortex-M55 + Ethos-U55 NPU</text>
+<text x="615" y="373" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">~$16 · YOLOv8n-class at ~0.35 W</text>
+<rect x="780" y="120" width="160" height="180" rx="14" fill="#e5e7eb" stroke="#6b7280" stroke-width="3"/>
+<rect x="792" y="132" width="136" height="120" rx="6" fill="#0f172a" stroke="#000" stroke-width="2"/>
+<text x="860" y="190" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">touch screen</text>
+<text x="860" y="210" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">+ camera (back)</text>
+<rect x="835" y="270" width="50" height="22" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="860.0" y="284.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<text x="860" y="335" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">Sipeed MaixCAM</text>
+<text x="860" y="355" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">SG2002 · 1 TOPS NPU · Linux</text>
+<text x="860" y="373" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">MaixPy: YOLO11n at 20-30 FPS</text>
+<rect x="150" y="420" width="700" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="500" y="455" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">ESP32-P4 (2 × 400 MHz RISC-V, AI instructions, MIPI-CSI camera + ISP, H.264)</text>
+<text x="500" y="482" font-size="15" text-anchor="middle" fill="#5b6b7b" font-weight="400">Espressif's most capable vision chip: YOLO11n / YOLO26n with ESP-DL at a few FPS</text>
+<text x="990" y="554" font-size="11" text-anchor="end" fill="#94a3b8">simplified drawing, not to scale</text>
+</svg>

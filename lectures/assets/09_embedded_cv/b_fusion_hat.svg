@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif">
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="500.0" y="34" font-size="26" text-anchor="middle" font-weight="700" fill="#28568a">SunFounder Fusion HAT+ (vision → servos, motors, audio)</text>
+<rect x="310" y="140" width="380" height="290" rx="14" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+<circle cx="324" cy="154" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="676" cy="154" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="324" cy="416" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="676" cy="416" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<rect x="367" y="147" width="224" height="26" fill="#111827" rx="2"/>
+<rect x="370" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="370" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="381" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="381" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="392" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="392" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="403" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="403" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="414" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="414" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="425" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="425" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="436" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="436" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="447" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="447" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="458" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="458" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="469" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="469" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="480" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="480" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="491" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="491" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="502" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="502" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="513" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="513" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="524" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="524" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="535" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="535" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="546" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="546" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="557" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="557" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="568" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="568" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="579" y="150" width="6" height="6" fill="#facc15"/>
+<rect x="579" y="161" width="6" height="6" fill="#facc15"/>
+<rect x="466" y="246" width="4" height="4" fill="#9ca3af"/><rect x="466" y="310" width="4" height="4" fill="#9ca3af"/>
+<rect x="476" y="246" width="4" height="4" fill="#9ca3af"/><rect x="476" y="310" width="4" height="4" fill="#9ca3af"/>
+<rect x="486" y="246" width="4" height="4" fill="#9ca3af"/><rect x="486" y="310" width="4" height="4" fill="#9ca3af"/>
+<rect x="496" y="246" width="4" height="4" fill="#9ca3af"/><rect x="496" y="310" width="4" height="4" fill="#9ca3af"/>
+<rect x="506" y="246" width="4" height="4" fill="#9ca3af"/><rect x="506" y="310" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="256" width="4" height="4" fill="#9ca3af"/><rect x="520" y="256" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="266" width="4" height="4" fill="#9ca3af"/><rect x="520" y="266" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="276" width="4" height="4" fill="#9ca3af"/><rect x="520" y="276" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="286" width="4" height="4" fill="#9ca3af"/><rect x="520" y="286" width="4" height="4" fill="#9ca3af"/>
+<rect x="456" y="296" width="4" height="4" fill="#9ca3af"/><rect x="520" y="296" width="4" height="4" fill="#9ca3af"/>
+<rect x="460" y="250" width="60" height="60" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="490.0" y="277.40000000000003" font-size="13" text-anchor="middle" fill="#e5e7eb" font-weight="700">GD32</text>
+<text x="490.0" y="291.70000000000005" font-size="13" text-anchor="middle" fill="#e5e7eb" font-weight="700">MCU</text>
+<rect x="350" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="350" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="350" y="392" width="8" height="8" fill="#111827"/>
+<rect x="375" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="375" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="375" y="392" width="8" height="8" fill="#111827"/>
+<rect x="400" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="400" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="400" y="392" width="8" height="8" fill="#111827"/>
+<rect x="425" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="425" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="425" y="392" width="8" height="8" fill="#111827"/>
+<rect x="450" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="450" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="450" y="392" width="8" height="8" fill="#111827"/>
+<rect x="475" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="475" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="475" y="392" width="8" height="8" fill="#111827"/>
+<rect x="500" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="500" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="500" y="392" width="8" height="8" fill="#111827"/>
+<rect x="525" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="525" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="525" y="392" width="8" height="8" fill="#111827"/>
+<rect x="550" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="550" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="550" y="392" width="8" height="8" fill="#111827"/>
+<rect x="575" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="575" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="575" y="392" width="8" height="8" fill="#111827"/>
+<rect x="600" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="600" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="600" y="392" width="8" height="8" fill="#111827"/>
+<rect x="625" y="372" width="8" height="8" fill="#fbbf24"/>
+<rect x="625" y="382" width="8" height="8" fill="#ef4444"/>
+<rect x="625" y="392" width="8" height="8" fill="#111827"/>
+<text x="490" y="416" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">servo ports P0 … P11</text>
+<rect x="646" y="200" width="34" height="30" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<text x="663.0" y="219.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">M0</text>
+<rect x="646" y="242" width="34" height="30" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<text x="663.0" y="261.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">M1</text>
+<rect x="646" y="284" width="34" height="30" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<text x="663.0" y="303.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">M2</text>
+<rect x="646" y="326" width="34" height="30" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<text x="663.0" y="345.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">M3</text>
+<rect x="327" y="217" width="48" height="26" fill="#111827" rx="2"/>
+<rect x="330" y="220" width="6" height="6" fill="#86efac"/>
+<rect x="330" y="231" width="6" height="6" fill="#86efac"/>
+<rect x="341" y="220" width="6" height="6" fill="#86efac"/>
+<rect x="341" y="231" width="6" height="6" fill="#86efac"/>
+<rect x="352" y="220" width="6" height="6" fill="#86efac"/>
+<rect x="352" y="231" width="6" height="6" fill="#86efac"/>
+<rect x="363" y="220" width="6" height="6" fill="#86efac"/>
+<rect x="363" y="231" width="6" height="6" fill="#86efac"/>
+<rect x="330" y="270" width="52" height="30" rx="4" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<text x="356.0" y="289.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">I²C</text>
+<rect x="540" y="210" width="70" height="70" rx="35" fill="#111827" stroke="#000" stroke-width="2"/>
+<circle cx="575" cy="245" r="22" fill="#374151"/>
+<rect x="330" y="320" width="40" height="30" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="350.0" y="339.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<rect x="390" y="326" width="50" height="24" rx="3" fill="#fde68a" stroke="#6b7280" stroke-width="2"/>
+<text x="415.0" y="341.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">BAT</text>
+<rect x="460" y="330" width="30" height="18" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<circle cx="510" cy="339" r="5" fill="#22c55e"/>
+<circle cx="526" cy="339" r="5" fill="#22c55e"/>
+<circle cx="560" cy="339" r="9" fill="#e5e7eb" stroke="#6b7280"/>
+<polyline points="268,161 359.0,161 450,161" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="450" cy="161" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="166" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">40-pin header</text>
+<text x="18" y="183" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">sits on the Pi 5</text>
+<polyline points="268,228 309.0,228 350,228" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="350" cy="228" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="233" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">ADC A0-A3 + digital IO</text>
+<text x="18" y="250" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">sensors, buttons, LEDs</text>
+<polyline points="268,285 299.0,285 330,285" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="330" cy="285" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="290" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">I²C port</text>
+<text x="18" y="307" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">more sensors</text>
+<polyline points="268,335 299.0,335 330,335" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="330" cy="335" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="340" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">USB-C: charges the battery</text>
+<text x="18" y="357" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">~2 h for a full charge</text>
+<polyline points="268,384 341.5,384 415,350" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="415" cy="350" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="389" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">battery port (2× 18650, 7.4 V)</text>
+<text x="18" y="406" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">the HAT does not work without it</text>
+<polyline points="268,433 309.0,433 350,380" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="350" cy="380" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="18" y="438" font-size="17" text-anchor="start" font-weight="700" fill="#1f2933">12 servo ports P0-P11</text>
+<text x="18" y="455" font-size="14" text-anchor="start" font-weight="400" fill="#5b6b7b">signal · + · − (pan = P2, tilt = P3)</text>
+<polyline points="732,215 732,215 680,215" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="680" cy="215" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="220" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">4 DC motor ports M0-M3</text>
+<text x="982" y="237" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">share P4-P11</text>
+<polyline points="732,264 664.5,264 597,245" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="597" cy="245" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="269" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">speaker + microphone (I²S)</text>
+<text x="982" y="286" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">spoken alarms</text>
+<polyline points="732,313 626.0,313 520,265" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="520" cy="265" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="318" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">GD32 microcontroller</text>
+<text x="982" y="335" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">makes the PWM; I²C address 0x17</text>
+<polyline points="732,362 611.0,362 490,339" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="490" cy="339" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="367" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">power switch</text>
+<polyline points="732,394 625.0,394 518,339" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="518" cy="339" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="399" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">2 battery LEDs</text>
+<text x="982" y="416" font-size="14" text-anchor="end" font-weight="400" fill="#5b6b7b">both on = above ~7.4 V</text>
+<polyline points="732,443 650.5,443 569,339" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="569" cy="339" r="5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+<text x="982" y="448" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">USR button</text>
+<text x="990" y="594" font-size="11" text-anchor="end" fill="#94a3b8">simplified drawing, not to scale</text>
+</svg>

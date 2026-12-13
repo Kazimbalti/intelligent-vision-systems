@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A step-by-step hands-on workshop for Lecture 9: set up and run real-time detection on a Raspberry Pi 5 + Hailo AI HAT+, make a camera follow you with the Fusion HAT+, compile TensorRT engines on a Jetson, flash an ESP32-CAM, try four more accelerators, then measure every board with the same benchmark and compare them fairly. Every step has the command, what you should see, a done-when check and a fix for the usual errors.">
+
+<title>12 — Embedded Vision Workshop: Five Boards, One Shoot-out – Intelligent Vision Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e1f6b5b6641ef8455c08f02648c34504.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<style>
+.vid{position:relative;padding-top:56.25%;margin:0.5rem 0 0.25rem;border-radius:8px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidmeta{color:#5b6b7b;margin-bottom:0.2rem}
+.quizbox{background:#fffbea;border:1px solid #f2c94c;border-radius:8px;padding:0.6rem 0.9rem;margin:0.8rem 0}
+.quizbox details{margin:0.2rem 0 0.4rem}.quizbox summary{cursor:pointer;color:#7a5b00}
+.labbtn{background:#eef3f9;border-left:5px solid #28568a;border-radius:6px;padding:0.5rem 0.7rem;margin-top:0.8rem}
+</style>
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Intelligent Vision Systems</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html">
+<span class="menu-text">Home</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html">
+<span class="menu-text">Syllabus</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html">
+<span class="menu-text">Schedule</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../labs.html">
+<span class="menu-text">Labs</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../tas.html">
+<span class="menu-text">TAs</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../tutorials/index.html">
+<span class="menu-text">Tutorials</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../lectures/index.html">
+<span class="menu-text">Lectures</span></a>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+
+  <ul>
+  <li><a href="#how-to-use" id="toc-how-to-use" class="nav-link active" data-scroll-target="#how-to-use">How to use this workshop</a></li>
+  <li><a href="#plan" id="toc-plan" class="nav-link" data-scroll-target="#plan">1 · The plan for the day</a></li>
+  <li><a href="#station-a" id="toc-station-a" class="nav-link" data-scroll-target="#station-a">2 · Station A: Raspberry Pi 5 + Hailo AI HAT+</a></li>
+  <li><a href="#station-b" id="toc-station-b" class="nav-link" data-scroll-target="#station-b">3 · Station B: Pi 5 + SunFounder Fusion HAT+</a></li>
+  <li><a href="#station-c" id="toc-station-c" class="nav-link" data-scroll-target="#station-c">4 · Station C: NVIDIA Jetson (Nano or Orin Nano Super)</a></li>
+  <li><a href="#station-d" id="toc-station-d" class="nav-link" data-scroll-target="#station-d">5 · Station D: ESP32-CAM and microcontrollers</a></li>
+  <li><a href="#station-e" id="toc-station-e" class="nav-link" data-scroll-target="#station-e">6 · Station E: more accelerators (pick one)</a></li>
+  <li><a href="#shootout" id="toc-shootout" class="nav-link" data-scroll-target="#shootout">7 · The shoot-out: one test, every device</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">8 · Make sense of the numbers</a></li>
+  <li><a href="#log-sheet" id="toc-log-sheet" class="nav-link" data-scroll-target="#log-sheet">9 · Log sheet (print this)</a></li>
+  <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report">10 · Hand-in and marking</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">12 — Embedded Vision Workshop: Five Boards, One Shoot-out</h1>
+  <div class="quarto-categories"><div class="quarto-category">Embedded</div><div class="quarto-category">Hands-on</div><div class="quarto-category">Workshop</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A step-by-step hands-on workshop for Lecture 9: set up and run real-time detection on a Raspberry Pi 5 + Hailo AI HAT+, make a camera follow you with the Fusion HAT+, compile TensorRT engines on a Jetson, flash an ESP32-CAM, try four more accelerators, then measure every board with the same benchmark and compare them fairly. Every step has the command, what you should see, a done-when check and a fix for the usual errors.
+  </div>
+</div>
+
+<div class="quarto-title-meta">
+  </div>
+
+</header>
+<style>
+.ws-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;margin:.8em 0}
+.ws-map div{border-radius:10px;padding:.7em .9em;background:#eef3f9;border-top:5px solid #28568a;font-size:.95em}
+.ws-map b{display:block;font-size:1.05em}
+.ws-two{display:grid;grid-template-columns:1fr 1fr;gap:1em;align-items:start}
+.ws-fig{margin:.6em 0 1em;text-align:center}.ws-fig img{border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.ws-fig figcaption{font-size:.88em;color:#5b6b7b;margin-top:.3em}
+.ws-step{display:grid;grid-template-columns:44px 1fr;gap:.8em;margin:1.1em 0;padding:.8em 1em;border:1px solid #e2e8f0;border-radius:12px;background:#fbfdff}
+.ws-n{width:40px;height:40px;border-radius:50%;background:#28568a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.15em}
+.ws-body h4{margin:.2em 0 .5em;font-size:1.12em}
+.ws-out{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:.6em .9em;font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.3em 0 .8em}
+.ws-out:before{content:"You should see (example)";display:block;color:#7ee787;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2em}
+.ws-done{background:#ecfdf5;border-left:5px solid #16a34a;border-radius:6px;padding:.5em .9em;margin:.6em 0}
+.ws-tip{background:#eff6ff;border-left:5px solid #28568a;border-radius:6px;padding:.5em .9em;margin:.6em 0}
+.ws-warn{background:#fff7e6;border-left:5px solid #f2a900;border-radius:6px;padding:.5em .9em;margin:.6em 0}
+.ws-why{background:#f5f3ff;border-left:5px solid #7c3aed;border-radius:6px;padding:.5em .9em;margin:.6em 0}
+.ws-fix{margin:.8em 0 1.4em;border:1px solid #fecaca;border-radius:10px;padding:.4em .9em;background:#fff8f8}
+.ws-fix summary{cursor:pointer;font-weight:700;color:#b91c1c}
+.ws-table{width:100%;border-collapse:collapse;margin:.6em 0 1em;font-size:.94em}
+.ws-table th{background:#28568a;color:#fff;text-align:left;padding:.4em .6em}
+.ws-table td{border-bottom:1px solid #e2e8f0;padding:.4em .6em;vertical-align:top}
+.ws-log td:last-child{width:45%;height:2.1em}
+.ws-links{font-size:.95em;background:#f8fafc;border-radius:8px;padding:.4em .8em;display:inline-block}
+ul.ws-check{list-style:none;padding-left:.2em}ul.ws-check li:before{content:"☐ ";color:#28568a;font-weight:700}
+@media(max-width:800px){.ws-map,.ws-two{grid-template-columns:1fr}}
+@media print{#quarto-header,#quarto-margin-sidebar,.ws-fix summary{display:none}.ws-fix{display:block}}
+</style>
+<section id="how-to-use" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use">How to use this workshop</h2>
+
+<p>Lecture 9 explained the ideas. Today you make them work on real boards. You will work in <b>groups of three</b>, visit
+<b>four of the five stations</b> (35 minutes each), and finish with a <b>shoot-out</b>: every group runs the same benchmark on its device,
+and the class builds one comparison table.</p>
+<div class="ws-map">
+<div style="border-top-color:#ea580c"><b>A · Pi 5 + Hailo</b>NPU detection, people counter</div>
+<div style="border-top-color:#0284c7"><b>B · Fusion HAT+</b>see → decide → act with servos</div>
+<div style="border-top-color:#16a34a"><b>C · Jetson</b>GPU, TensorRT engines</div>
+<div style="border-top-color:#0d9488"><b>D · ESP32-CAM</b>a $10 camera, Wi-Fi, motion on the chip</div>
+<div style="border-top-color:#7c3aed"><b>E · more NPUs</b>AI Camera, Coral, OAK-D, RK3588, MaixCAM, OpenMV</div>
+<div style="border-top-color:#dc2626"><b>★ Shoot-out</b>same test on every board → one CSV</div>
+</div>
+<h3>Three roles (swap at every station)</h3>
+<table class="ws-table"><thead><tr><th>Role</th><th>Job</th></tr></thead><tbody><tr><td>🎮 Driver</td><td>types the commands, only the driver touches the keyboard</td></tr><tr><td>🧭 Navigator</td><td>reads this page aloud, checks each <i>done when</i> before you move on</td></tr><tr><td>🔬 Scientist</td><td>fills the log sheet (section 9): numbers, errors, and <b>why</b></td></tr></tbody></table>
+<h3>Every step on this page has the same four parts</h3>
+<ol><li><b>Run</b>: the exact command (copy button on the right of every code box).</li>
+<li><b>You should see</b>: an example of the output. Your numbers will differ; the <i>shape</i> should match.</li>
+<li><b>✅ Done when</b>: the check. Do not go on until it is true.</li>
+<li><b>🔧 Something went wrong?</b>: the usual errors and their fixes.</li></ol>
+<div class="ws-tip"><b>💡 Tip</b> Every Python script in Lab 9 also runs on a laptop: add <code>--source synthetic</code> (fake camera) or <code>--dry-run</code> (no hardware). Use it to read the code before your slot at the station.</div>
+
+</section>
+<section id="plan" class="level2">
+<h2 class="anchored" data-anchor-id="plan">1 · The plan for the day</h2>
+<table class="ws-table"><thead><tr><th>Time</th><th>What</th><th>Output</th></tr></thead><tbody><tr><td>0:00</td><td>Lecture 9 (45 slides)</td><td>—</td></tr><tr><td>0:50</td><td>Briefing: roles, safety, how to log</td><td>groups and station order</td></tr><tr><td>1:00</td><td>Station rotation 1</td><td>log sheet rows</td></tr><tr><td>1:35</td><td>Station rotation 2</td><td>log sheet rows</td></tr><tr><td>2:10</td><td>Break (10 min)</td><td>—</td></tr><tr><td>2:20</td><td>Station rotation 3</td><td>log sheet rows</td></tr><tr><td>2:55</td><td>Station rotation 4</td><td>log sheet rows</td></tr><tr><td>3:30</td><td>Shoot-out: run <code>benchmark.py</code> on your last device</td><td>one CSV row</td></tr><tr><td>3:50</td><td>Class table + discussion (section 8)</td><td>Pareto chart on the projector</td></tr><tr><td>4:10</td><td>End</td><td>hand in: log sheet + CSV row; report within a week</td></tr></tbody></table>
+<h3 id="before">Before the day (instructor or lab technician)</h3>
+<ul class="ws-check">
+<li>Flash <b>Raspberry Pi OS (64-bit, Bookworm or newer)</b> on every Pi 5; run <code>sudo apt full-upgrade</code> once with internet.</li>
+<li>Pi 5 + Hailo: install <code>hailo-all</code> (or <code>hailo-h10-all</code> for AI HAT+ 2) and check <code>hailortcli fw-control identify</code>.</li>
+<li>Fusion HAT+: <b>charge the batteries</b> the day before (about 2 h by USB-C). The HAT does not work without them.</li>
+<li>Jetson: pull the Docker images in advance (several GB): <code>dustynv/jetson-inference</code> and the Ultralytics JetPack image.</li>
+<li>ESP32-CAM: install Arduino IDE 2 and the <i>esp32 by Espressif</i> board package on the station laptop.</li>
+<li>Every station: a USB power meter, a printed copy of section 9, and <code>git clone</code> of the course repo in <code>~/Lab_9</code>.</li>
+<li>Put the coco128 test images on each device (<code>benchmark.py</code> downloads them once if there is internet).</li>
+</ul>
+<div class="ws-warn"><b>⚠️ Careful</b> Hot boards: the Pi 5 and Hailo need the <b>active cooler</b>. Never touch the Jetson heatsink after a benchmark. Unplug power before you connect a HAT or a ribbon cable.</div>
+</section>
+<section id="station-a" class="level2">
+<h2 class="anchored" data-anchor-id="station-a">2 · Station A: Raspberry Pi 5 + Hailo AI HAT+</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/hailo">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/pi5-board">🎞 Lecture slide: Meet the Pi 5</a></p>
+<div class="ws-two"><figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_pi5.svg" alt="Labelled Raspberry Pi 5" style="max-width:100%;"><figcaption>The Pi 5. You use the PCIe connector (to the Hailo), a camera port and the cooler header.</figcaption></figure>
+<figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_hailo_stack.svg" alt="Side view of the Pi 5 with the AI HAT+" style="max-width:100%;"><figcaption>How the AI HAT+ stacks on the Pi 5: standoffs, PCIe ribbon, cooler underneath.</figcaption></figure></div>
+<p><b>Goal:</b> run a detector on the NPU at camera speed, measure it honestly, and turn it into a small product (a people counter).</p>
+<p><b>Kit:</b> Pi 5 (8 GB), AI HAT+ (13 or 26 TOPS) or AI HAT+ 2, active cooler, Camera Module 3, 27 W USB-C supply, monitor + keyboard, USB power meter.</p>
+<h3>Set up once (skip if the board is ready)</h3>
+<div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo apt install -y hailo-all        # AI HAT+ 2: sudo apt install -y hailo-h10-all
+sudo reboot
+python3 -m venv --system-site-packages ~/edge-env &amp;&amp; source ~/edge-env/bin/activate
+pip install ultralytics ncnn</code></pre></div>
+<div class="ws-warn"><b>⚠️ Careful</b> Always use <code>--system-site-packages</code>: Picamera2 and the Hailo Python bindings are installed by apt, not pip.</div>
+<h3>Steps</h3><div class="ws-step"><div class="ws-n">1</div><div class="ws-body"><h4>Check the NPU is there</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">cd ~/Lab_9/LAB/Lab_9/hailo
+bash 01_check_hailo.sh</code></pre></div><p>You should see (example):</p><pre class="ws-out">== Raspberry Pi model
+Raspberry Pi 5 Model B Rev 1.0
+== PCIe devices (look for &#x27;Hailo&#x27;)
+0001:01:00.0 Co-processor: Hailo Technologies Ltd. Hailo-8 AI Processor
+== chip identity (architecture HAILO8L / HAILO8 / HAILO10H)
+Device Architecture: HAILO8L
+== temperature
+temp=48.3&#x27;C</pre><div class="ws-done"><b>✅ Done when</b> <code>identify</code> prints <code>HAILO8L</code>, <code>HAILO8</code> or <code>HAILO10H</code>. Write it in the log: it decides which <code>.hef</code> files you can use.</div></div></div><div class="ws-step"><div class="ws-n">2</div><div class="ws-body"><h4>Zero-code demos with rpicam-hello</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">bash 02_rpicam_ai_demos.sh       # detection, then pose, then segmentation (q to go on)</code></pre></div><p>A window opens with boxes (or skeletons, or masks) on the live camera. The FPS is printed in the terminal.</p><div class="ws-done"><b>✅ Done when</b> all three demos ran and you logged the FPS of each.</div></div></div><div class="ws-step"><div class="ws-n">3</div><div class="ws-body"><h4>Your own Python loop (Picamera2 + Hailo)</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python 03_picamera2_hailo_detect.py          # press d: drawing on/off, q: quit</code></pre></div><pre class="ws-out">(live window: boxes, scores and the FPS in the corner)
+keys: d = drawing on/off · s = snapshot · q = quit
+812 frames, last FPS 29.6; detections in detections.csv</pre><div class="ws-why"><b>🧠 Why it matters</b> Press <b>d</b> to switch drawing off. If FPS goes up a lot, drawing on the CPU was a bottleneck: that is Amdahl's law from the lecture.</div><div class="ws-done"><b>✅ Done when</b> boxes follow you live, and <code>detections.csv</code> exists. Log FPS with drawing on and off.</div></div></div><div class="ws-step"><div class="ws-n">4</div><div class="ws-body"><h4>CPU vs NPU: the honest speed-up</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">yolo export model=yolo26n.pt format=ncnn imgsz=320      # once, about 1 min
+python 04_cpu_vs_hailo.py</code></pre></div><p>The script prints a table with <b>inference-only</b> and <b>end-to-end</b> times for the Pi 5 CPU (NCNN) and the Hailo.</p><div class="ws-done"><b>✅ Done when</b> you can explain in one sentence why the end-to-end speed-up is smaller than the inference speed-up.</div></div></div><div class="ws-step"><div class="ws-n">5</div><div class="ws-body"><h4>Mini-project: a people counter</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python 05_people_counter.py --line 0.5      # a virtual line across the middle</code></pre></div><p>Walk across the line 5 times each way. The counter shows IN and OUT.</p><div class="ws-done"><b>✅ Done when</b> the counts are right for 10 walks, or you wrote down why they were not (occlusion, two people at once, ID switch).</div></div></div><div class="ws-step"><div class="ws-n">6</div><div class="ws-body"><h4>Extension: hailo-apps</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">bash 06_hailo_apps_tour.sh      # hailo-detect, hailo-pose, hailo-seg</code></pre></div><div class="ws-done"><b>✅ Done when</b> three apps ran and you found the <code>app_callback</code> function, where your own logic would go.</div></div></div>
+<details class='ws-fix'><summary>🔧 Something went wrong? (click)</summary><table class="ws-table"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>no Hailo in <code>lspci</code></td><td>power off, reseat the HAT and the PCIe ribbon (contacts the right way), <code>sudo apt full-upgrade</code>, reboot</td></tr><tr><td><code>HAILO_INVALID_HEF</code></td><td>the <code>.hef</code> was compiled for another chip: use <code>_h8l</code> files on a Hailo-8L, <code>_h8</code> on a Hailo-8</td></tr><tr><td><code>Hailo device busy</code></td><td>another program holds the NPU: close rpicam-hello or hailo-apps, or reboot</td></tr><tr><td><code>No module named picamera2</code></td><td>the venv was made without <code>--system-site-packages</code></td></tr><tr><td>FPS falls after a minute</td><td>cooler plugged in? <code>vcgencmd measure_temp</code> and <code>vcgencmd get_throttled</code></td></tr></tbody></table></details>
+
+</section>
+<section id="station-b" class="level2">
+<h2 class="anchored" data-anchor-id="station-b">3 · Station B: Pi 5 + SunFounder Fusion HAT+</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/fusion_hat">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/fusion-board">🎞 Lecture slide: Meet the Fusion HAT+</a></p>
+<figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_fusion_hat.svg" alt="Labelled Fusion HAT+" style="max-width:85%;"><figcaption>Pan servo on P2, tilt servo on P3. Battery pack underneath. The HAT sits on the Pi 5 (with the Hailo below it on a stacking header).</figcaption></figure>
+<p><b>Goal:</b> close the loop: <b>see</b> (Hailo) → <b>decide</b> (PID) → <b>act</b> (servos, speaker).</p>
+<p><b>Kit:</b> the Station A stack + Fusion HAT+ with charged batteries, a pan-tilt bracket with two servos, the camera on the bracket.</p>
+<p>Install the <code>fusion_hat</code> library as in SunFounder's <i>Fusion HAT+ → Quick Start</i>, run their <code>fusion_hat_audio.sh</code> once for the speaker, then:</p>
+<div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">sudo apt install -y espeak-ng
+python -c &quot;from fusion_hat.servo import Servo; Servo(2).angle(0)&quot;     # the pan servo moves to the centre</code></pre></div>
+<div class="ws-warn"><b>⚠️ Careful</b> Never power servos from the Pi's 5 V pin, and switch the HAT on with its own power switch. Keep fingers out of the bracket when a script starts.</div>
+<h3>Steps</h3><div class="ws-step"><div class="ws-n">1</div><div class="ws-body"><h4>Check the HAT: servos, battery, speaker</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">cd ~/Lab_9/LAB/Lab_9/fusion_hat
+python 01_hat_check.py</code></pre></div><pre class="ws-out">battery: 7.86 V
+servo sweep: pan -45..45, tilt -20..20, then centre
+centre both servos now: fix the horns so the camera looks straight ahead at angle 0
+press the USR button within 5 s ...
+button OK</pre><div class="ws-done"><b>✅ Done when</b> both servos sweep smoothly, the battery reads 7-8.4 V, you heard &ldquo;Fusion hat ready&rdquo; and the button works.</div></div></div><div class="ws-step"><div class="ws-n">2</div><div class="ws-body"><h4>Make the camera follow you (vision + PID)</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python 02_hailo_pan_tilt.py --kp 0.035 --kd 0.005</code></pre></div><p>Stand in front of the camera and walk slowly left and right. The camera turns to keep you in the centre. A file <code>track_log.csv</code> records the error every frame.</p><div class="ws-tip"><b>💡 Tip</b> If the camera turns <b>away</b> from you, add <code>--pan-dir -1</code>. If it shakes, lower <code>--kp</code> or raise <code>--kd</code>. Change one number at a time.</div><div class="ws-done"><b>✅ Done when</b> the camera follows you smoothly for 30 s. Log the Kp / Kd you tried and which one worked.</div></div></div><div class="ws-step"><div class="ws-n">3</div><div class="ws-body"><h4>A vision alarm</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python 03_vision_alarm.py --zone 0.6 0.3 1.0 1.0      # x0 y0 x1 y1 as fractions of the image</code></pre></div><div class="ws-done"><b>✅ Done when</b> walking into the zone triggers voice + LED + a snapshot <b>once</b> (not every frame), and there were no false alarms in 2 minutes.</div></div></div><div class="ws-step"><div class="ws-n">4</div><div class="ws-body"><h4>Why fast vision matters for control</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python 04_cpu_vs_npu_tracking.py --seconds 30</code></pre></div><p>The same tracker runs twice: with the detector on the CPU (slow) and on the Hailo (fast). The script prints FPS, mean error and how often the servo changes direction.</p><div class="ws-why"><b>🧠 Why it matters</b> Slow vision = late information = the controller over-corrects = shaking. This is the <i>vision delay</i> slider from the lecture demo.</div><div class="ws-done"><b>✅ Done when</b> you have the CPU vs NPU table and can explain why the CPU run oscillates.</div></div></div>
+<details class='ws-fix'><summary>🔧 Something went wrong? (click)</summary><table class="ws-table"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td><code>No device at 0x17</code></td><td>HAT switched off or battery flat: charge it; check it is pressed fully onto the header</td></tr><tr><td>servo jitters or resets the Pi</td><td>battery low; never power servos from USB only</td></tr><tr><td>camera turns the wrong way</td><td><code>--pan-dir -1</code> (or <code>--tilt-dir -1</code>)</td></tr><tr><td>oscillation</td><td>lower Kp, add a little Kd, keep the dead zone (≈ 30 px)</td></tr></tbody></table></details>
+
+</section>
+<section id="station-c" class="level2">
+<h2 class="anchored" data-anchor-id="station-c">4 · Station C: NVIDIA Jetson (Nano or Orin Nano Super)</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/jetson">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/jetson-nano">🎞 Lecture slide: Meet the Jetson Nano</a></p>
+<div class="ws-two"><figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_jetson_nano.svg" alt="Labelled Jetson Nano" style="max-width:100%;"><figcaption>Jetson Nano (2019): JetPack 4.6 is its last software. Barrel jack + jumper J48 for full power.</figcaption></figure>
+<figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_jetson_orin.svg" alt="Labelled Jetson Orin Nano Super" style="max-width:100%;"><figcaption>Orin Nano Super: JetPack 6, boots from NVMe, 7/15/25 W modes.</figcaption></figure></div>
+<p><b>Goal:</b> see why a GPU plus a compiler (TensorRT) is fast, and measure it.</p>
+<p><b>Kit:</b> Jetson Nano 4 GB or Orin Nano Super, CSI camera (IMX219), 5 V 4 A barrel supply (Nano) or the 19 V supply (Orin), fan.</p>
+<h3>Steps</h3><div class="ws-step"><div class="ws-n">1</div><div class="ws-body"><h4>Know your Jetson</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">cd ~/Lab_9/LAB/Lab_9/jetson
+bash 01_check_jetson.sh
+sudo nvpmodel -m 0 &amp;&amp; sudo jetson_clocks       # max performance mode</code></pre></div><pre class="ws-out">== model
+NVIDIA Jetson Nano Developer Kit
+== L4T release
+# R32 (release), REVISION: 7.x ...
+== CUDA
+Cuda compilation tools, release 10.2
+== power mode
+NV Power Mode: MAXN
+== 5 s of tegrastats (VDD_IN = board power in mW on many models)</pre><div class="ws-done"><b>✅ Done when</b> you logged the model, JetPack and power mode. All later numbers depend on them.</div></div></div><div class="ws-step"><div class="ws-n">2</div><div class="ws-body"><h4>detectnet: camera → GPU → screen</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">git clone --recursive --depth=1 https://github.com/dusty-nv/jetson-inference
+cd jetson-inference &amp;&amp; docker/run.sh --volume ~/Lab_9:/Lab_9
+# inside the container:
+cd /Lab_9/LAB/Lab_9/jetson &amp;&amp; python3 02_detectnet.py</code></pre></div><div class="ws-done"><b>✅ Done when</b> boxes appear on the CSI camera, and you logged the network FPS from the profiler.</div></div></div><div class="ws-step"><div class="ws-n">3</div><div class="ws-body"><h4>YOLO with OpenCV on the CSI camera</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python3 03_csi_opencv.py --model yolo26n.pt --imgsz 320</code></pre></div><div class="ws-done"><b>✅ Done when</b> you logged pre / inference / post milliseconds. Which one is largest?</div></div></div><div class="ws-step"><div class="ws-n">4</div><div class="ws-body"><h4>Compile with TensorRT</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python3 04_tensorrt_benchmark.py        # PyTorch vs TensorRT FP16 (and INT8 on Orin)</code></pre></div><p>Building an engine takes several minutes on a Nano. The script prints a table of ms per image and mAP for each format.</p><div class="ws-warn"><b>⚠️ Careful</b> Build the <code>.engine</code> on the Jetson that will run it. An engine from another JetPack or GPU will not load.</div><div class="ws-done"><b>✅ Done when</b> you have the speed-up and the mAP change for FP16 (and INT8 if you have an Orin).</div></div></div>
+<details class='ws-fix'><summary>🔧 Something went wrong? (click)</summary><table class="ws-table"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td><code>nvarguscamerasrc</code> fails / no camera</td><td>ribbon contacts face the heatsink; <code>sudo systemctl restart nvargus-daemon</code>; pass <code>-v /tmp/argus_socket:/tmp/argus_socket</code> to Docker</td></tr><tr><td>Docker: unknown runtime nvidia</td><td>use <code>--runtime=nvidia</code>; the image must match your L4T version</td></tr><tr><td>the Nano switches off under load</td><td>barrel-jack supply + jumper J48, not micro-USB</td></tr><tr><td>engine fails to load</td><td>it was built elsewhere or for another TensorRT: rebuild on this board</td></tr></tbody></table></details>
+
+</section>
+<section id="station-d" class="level2">
+<h2 class="anchored" data-anchor-id="station-d">5 · Station D: ESP32-CAM and microcontrollers</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/esp32cam">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/esp32cam-board">🎞 Lecture slide: Meet the ESP32-CAM</a></p>
+<figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_esp32cam.svg" alt="Labelled ESP32-CAM and MB programmer" style="max-width:85%;"><figcaption>AI-Thinker ESP32-CAM on its MB programmer board: plug in micro-USB, no wires.</figcaption></figure>
+<p><b>Goal:</b> see what a $10, 0.5 W camera can and cannot do, and the two ways to use it.</p>
+<p><b>Kit:</b> ESP32-CAM + ESP32-CAM-MB, a <b>data</b> micro-USB cable, a laptop with Arduino IDE 2, a 2.4 GHz Wi-Fi hotspot (5 GHz will not work).</p>
+<h3>Steps</h3><div class="ws-step"><div class="ws-n">1</div><div class="ws-body"><h4>Flash CameraWebServer</h4><ol><li>Arduino IDE → <i>Boards Manager</i> → install <b>esp32 by Espressif</b>.</li><li><i>Tools → Board</i> → <b>AI Thinker ESP32-CAM</b>; PSRAM <b>enabled</b>.</li><li><i>File → Examples → ESP32 → Camera → CameraWebServer</i>. Choose <code>CAMERA_MODEL_AI_THINKER</code> (in <code>board_config.h</code> on new cores) and type your Wi-Fi name and password.</li><li>Upload. On the MB board: <b>hold IO0, press RST</b>, release, upload; then press RST again to run.</li></ol><pre class="ws-out">WiFi connected
+Camera Ready! Use &#x27;http://192.168.1.57&#x27; to connect</pre><div class="ws-done"><b>✅ Done when</b> <code>http://&lt;ip&gt;/</code> shows the camera in your browser (Serial Monitor at 115200 baud shows the IP).</div></div></div><div class="ws-step"><div class="ws-n">2</div><div class="ws-body"><h4>Pattern 1: stream to a laptop, detect there</h4><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">cd LAB/Lab_9/esp32cam
+python 01_stream_client.py --url http://&lt;ip&gt;:81/stream</code></pre></div><p>Fill this table: change the resolution in the web page between runs.</p><table class="ws-table"><thead><tr><th>Resolution</th><th>JPEG KB</th><th>net + decode ms</th><th>YOLO ms</th><th>FPS</th></tr></thead><tbody><tr><td>QVGA 320×240</td><td></td><td></td><td></td><td></td></tr><tr><td>VGA 640×480</td><td></td><td></td><td></td><td></td></tr><tr><td>SVGA 800×600</td><td></td><td></td><td></td><td></td></tr></tbody></table><div class="ws-done"><b>✅ Done when</b> YOLO boxes on the ESP32 stream, and the table is full. Which column grows fastest?</div></div></div><div class="ws-step"><div class="ws-n">3</div><div class="ws-body"><h4>Pattern 2: motion detection on the chip</h4><p>Open <code>02_motion_cam/02_motion_cam.ino</code>, upload, open <i>Tools → Serial Plotter</i>. Wave your hand.</p><div class="ws-tip"><b>💡 Tip</b> Two numbers matter: <code>THRESH</code> (how different a pixel must be) and <code>MIN_PIXELS</code> (how many must change). Raise them until noise stops triggering, exactly like the slider in the lecture demo.</div><div class="ws-done"><b>✅ Done when</b> the LED blinks when you wave, and stays off when you stand still for 20 s.</div></div></div><div class="ws-step"><div class="ws-n">4</div><div class="ws-body"><h4>Extension: FOMO with Edge Impulse</h4><p>Follow <code>03_edge_impulse_fomo.md</code>: collect 60-150 photos of one object, label, train FOMO (96×96 grey), export an Arduino library, upload.</p><div class="ws-done"><b>✅ Done when</b> the board prints object centres on the Serial Monitor. Log F1, RAM and ms per inference from Edge Impulse.</div></div></div>
+<details class='ws-fix'><summary>🔧 Something went wrong? (click)</summary><table class="ws-table"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td><code>Failed to connect to ESP32: Timed out</code></td><td>hold IO0, press RST, release, then upload</td></tr><tr><td><code>Brownout detector was triggered</code></td><td>a better cable and a 5 V supply (not a laptop hub)</td></tr><tr><td><code>Camera init failed with error 0x105</code></td><td>wrong board model, loose camera ribbon, or PSRAM disabled</td></tr><tr><td>no IP / no Wi-Fi</td><td>2.4 GHz only; check the SSID spelling; move closer</td></tr><tr><td>stream very slow</td><td>lower the resolution or JPEG quality in the web page</td></tr></tbody></table></details>
+
+</section>
+<section id="station-e" class="level2">
+<h2 class="anchored" data-anchor-id="station-e">6 · Station E: more accelerators (pick one)</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/more_devices">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/accel-gallery">🎞 Lecture slide: Four more accelerators</a></p>
+<div class="ws-two"><figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_accel_gallery.svg" alt="AI Camera, Coral, OAK-D, RK3588" style="max-width:100%;"><figcaption>Where does the AI run? In the sensor, in a USB stick, in the camera, or in the SoC.</figcaption></figure>
+<figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_mcu_gallery.svg" alt="XIAO ESP32S3, OpenMV, Grove Vision AI V2, MaixCAM" style="max-width:100%;"><figcaption>Vision microcontrollers with a camera and (some) an NPU.</figcaption></figure></div>
+<p><b>Goal:</b> run one more kind of accelerator and place it on the class chart.</p>
+<table class="ws-table"><thead><tr><th>Device</th><th>Script</th><th>Setup in one line</th><th>✅ Done when</th></tr></thead><tbody><tr><td>Pi AI Camera (IMX500)</td><td><code>imx500_detect.py</code></td><td><code>sudo apt install imx500-all &amp;&amp; sudo reboot</code></td><td>detections come <b>from the sensor</b>; Pi CPU load stays low</td></tr><tr><td>Google Coral USB</td><td><code>coral_detect.py</code></td><td>export <code>format=edgetpu</code> on Colab; install <code>libedgetpu</code></td><td>boxes live; you logged USB 2 vs USB 3 speed</td></tr><tr><td>Luxonis OAK-D</td><td><code>oak_detect.py</code></td><td><code>pip install depthai</code></td><td>each box shows a distance in metres</td></tr><tr><td>RK3588 (Orange Pi 5…)</td><td><code>rknn_detect.py</code></td><td>export <code>format=rknn name=rk3588</code>; <code>pip install rknn-toolkit-lite2</code></td><td>boxes live; NPU load in <code>/sys/kernel/debug/rknpu/load</code></td></tr><tr><td>Sipeed MaixCAM</td><td><code>maixcam_detect.py</code></td><td>open in MaixVision, Run</td><td>YOLO boxes on the camera's own screen</td></tr><tr><td>OpenMV / Nicla</td><td><code>openmv_blobs.py</code></td><td>open in OpenMV IDE, Run</td><td>the red blob's centre printed every frame</td></tr></tbody></table>
+<p>Log for every device: FPS, how hot the host gets, the host's CPU load (<code>top</code>), and one sentence on how hard it was to set up.</p>
+
+</section>
+<section id="shootout" class="level2">
+<h2 class="anchored" data-anchor-id="shootout">7 · The shoot-out: one test, every device</h2>
+
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/shootout">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/workshop">🎞 Lecture slide: The workshop</a></p>
+<p>A comparison is only fair when everyone measures <b>the same thing the same way</b>. <code>benchmark.py</code> does that for you:</p>
+<ul><li>the same test images (coco128, downloaded once),</li><li>50 warm-up frames, then a fixed time (<code>--minutes</code>),</li>
+<li>end-to-end <b>and</b> inference-only times, median (p50) and slow frames (p95),</li><li>person precision / recall / F1 at IoU 0.5,</li>
+<li>the temperature at the end, and the watts and price you type in.</li></ul>
+<h3>Step 1: try it on a laptop first (30 s)</h3>
+<div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash">python LAB/Lab_9/shootout/benchmark.py --device laptop --backend ultralytics --source synthetic --minutes 0.3 --watts 0</code></pre></div>
+<h3>Step 2: run it on your device</h3>
+<div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash"># Pi 5 + Hailo
+python benchmark.py --device &quot;pi5+hailo8l&quot; --backend hailo --model yolov8s_h8l.hef --watts 8.7 --price 150
+# Pi 5 CPU only
+python benchmark.py --device &quot;pi5-cpu&quot; --backend ultralytics --model yolo26n_ncnn_model --imgsz 320 --watts 6.8 --price 80
+# Jetson Nano (TensorRT engine built in Station C)
+python benchmark.py --device &quot;jetson-nano&quot; --backend ultralytics --model yolo26n.engine --imgsz 320 --source 0 --watts 7.5 --price 99</code></pre></div>
+<div class="ws-warn"><b>⚠️ Careful</b> <b>Watts:</b> read the USB meter <b>while the benchmark runs</b>, not at idle. <b>Price:</b> the whole system you need (a Hailo HAT needs a Pi 5).</div>
+<h3>Step 3: add your row to the class table</h3>
+<p>Each run appends one row to <code>results.csv</code>. Send it to the instructor (or paste it in the shared sheet). The columns:</p>
+<table class="ws-table"><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>fps</code>, <code>p50_ms</code>, <code>p95_ms</code></td><td>end-to-end: camera read + detection</td></tr><tr><td><code>fps_infer</code></td><td>inference only (what vendors quote)</td></tr><tr><td><code>person_f1</code></td><td>accuracy on the same images</td></tr><tr><td><code>watts</code>, <code>price</code>, <code>temp_c</code></td><td>your meter, system price, final temperature</td></tr></tbody></table>
+<div class="ws-done"><b>✅ Done when</b> your row is in the class CSV and the <code>note</code> column says anything unusual (fan off, power mode, imgsz).</div>
+
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">8 · Make sense of the numbers</h2>
+
+<p>Open <a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">Lab 9E in Colab</a>
+and load the class CSV (or the reference file <code>shootout/reference_results.csv</code>). It makes the charts for you.</p>
+<div class="ws-map">
+<div style="border-top-color:#28568a"><b>① Ratios</b>FPS ÷ watts (battery) · FPS ÷ price (many cameras)</div>
+<div style="border-top-color:#ea580c"><b>② Pareto front</b>drop every device that is slower <i>and</i> dearer than another</div>
+<div style="border-top-color:#16a34a"><b>③ Weighted score</b>weights from <i>your</i> project brief; change them ±20 % and check the winner</div>
+</div>
+<h3>Worked example (small numbers)</h3>
+<table class="ws-table"><thead><tr><th>Device</th><th>FPS</th><th>Watts</th><th>Price $</th><th>FPS/W</th><th>FPS/$</th></tr></thead><tbody><tr><td>A</td><td>60</td><td>10</td><td>200</td><td>6.0</td><td>0.30</td></tr><tr><td>B</td><td>25</td><td>2.5</td><td>45</td><td>10.0</td><td>0.56</td></tr><tr><td>C</td><td>12</td><td>7</td><td>80</td><td>1.7</td><td>0.15</td></tr></tbody></table>
+<p>C is slower than A <b>and</b> B, dearer than B: it is not on the Pareto front. A is fastest; B is the most efficient and cheapest.
+For a <b>battery camera trap</b> choose B; for a <b>60 FPS conveyor</b> choose A. Same table, different answer: that is the point.</p>
+<h3>Discussion questions for the class</h3>
+<ol><li>Which device had the biggest gap between <code>fps_infer</code> and <code>fps</code>? Why?</li>
+<li>Did any device get faster or slower after 5 minutes? What was its temperature?</li>
+<li>Is it fair to compare the ESP32-CAM's FOMO with YOLO on the Hailo? What would make it fair?</li>
+<li>Your weights changed by 20 % and the winner changed. What do you write in the report?</li></ol>
+
+</section>
+<section id="log-sheet" class="level2">
+<h2 class="anchored" data-anchor-id="log-sheet">9 · Log sheet (print this)</h2>
+<p>Group: ______  Names: ____________________  Date: ________</p><table class="ws-table ws-log"><thead><tr><th>Station</th><th>Measure</th><th>Your value + one-line why</th></tr></thead><tbody><tr><td>A</td><td>Hailo chip (identify)</td><td></td></tr><tr><td>A</td><td>rpicam FPS: detect / pose / seg</td><td></td></tr><tr><td>A</td><td>own loop FPS: drawing on / off</td><td></td></tr><tr><td>A</td><td>CPU vs NPU: inference ×, end-to-end ×</td><td></td></tr><tr><td>A</td><td>people counter errors (of 10)</td><td></td></tr><tr><td>B</td><td>battery V</td><td></td></tr><tr><td>B</td><td>best Kp / Kd</td><td></td></tr><tr><td>B</td><td>false alarms in 2 min</td><td></td></tr><tr><td>B</td><td>CPU vs NPU: mean error, flips/s</td><td></td></tr><tr><td>C</td><td>model · JetPack · power mode</td><td></td></tr><tr><td>C</td><td>pre / infer / post ms</td><td></td></tr><tr><td>C</td><td>TensorRT FP16 speed-up, mAP change</td><td></td></tr><tr><td>D</td><td>IP and flashing problems</td><td></td></tr><tr><td>D</td><td>FPS at QVGA / VGA / SVGA</td><td></td></tr><tr><td>D</td><td>THRESH / MIN_PIXELS chosen</td><td></td></tr><tr><td>E</td><td>device · FPS · host CPU %</td><td></td></tr><tr><td>★</td><td>benchmark row (fps · p95 · W · F1)</td><td></td></tr></tbody></table><p class='small'>Print with your browser (Ctrl+P): the navigation bar is hidden in print.</p>
+</section>
+<section id="report" class="level2">
+<h2 class="anchored" data-anchor-id="report">10 · Hand-in and marking</h2>
+<table class="ws-table"><thead><tr><th>What</th><th>Weight</th><th>Good looks like</th></tr></thead><tbody><tr><td>Notebooks 9A-9E (auto-checks pass)</td><td>30 %</td><td>every check prints ✓</td></tr><tr><td>Log sheet</td><td>20 %</td><td>numbers <b>and</b> a reason for each</td></tr><tr><td>Benchmark row</td><td>10 %</td><td>measured under load, note column filled</td></tr><tr><td>2-page comparison report</td><td>40 %</td><td>a brief, the shortlist, Pareto + weighted score, the sensitivity check, a clear choice and its limits</td></tr></tbody></table>
+<h3>Report template (2 pages)</h3>
+<ol><li><b>Brief</b> (3 lines): the task, the four budgets as numbers.</li>
+<li><b>Candidates</b>: the devices that pass the rules (price, watts, min FPS).</li>
+<li><b>Evidence</b>: a table from the class CSV and one chart.</li>
+<li><b>Decision</b>: Pareto front, weighted score, and what happens when the weights change ±20 %.</li>
+<li><b>Limits</b>: what you did not measure (accuracy on your own data, long-term heat, cost of setup time).</li></ol>
+<p>Back to the <a href="../lectures/09_Embedded_CV.html#/lecture-9-embedded">Lecture 9 slides</a> · <a href="../labs.html#lab-9-embedded">Lab 9 on the labs page</a>.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

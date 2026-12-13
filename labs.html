@@ -850,31 +850,31 @@ window.Quarto = {
 <tr id="lab-9b" class="even">
 <td style="text-align:center;"><strong>9B</strong></td>
 <td><strong>INT8 quantisation from scratch</strong><br><small>Symmetric, asymmetric and per-channel quantisation in NumPy, calibration, a fully integer forward pass with INT32 accumulators, and accuracy from 8 down to 2 bits; what a bad calibration set does.</small></td>
-<td>3 &middot; making models fit<br><a href="lectures/09_Embedded_CV.html#/quantisation">lecture slide</a></td>
+<td>3 &middot; making models fit<br><a href="lectures/09_Embedded_CV.html#/int8">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/02-int8-quantization-from-scratch.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/02-int8-quantization-from-scratch.ipynb">View</a> &middot; <a href="LAB/Lab_9/02-int8-quantization-from-scratch.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-9c" class="odd">
 <td style="text-align:center;"><strong>9C</strong></td>
 <td><strong>Export &amp; benchmark every format</strong><br><small>YOLO26n to ONNX, OpenVINO FP32/INT8 and NCNN; an honest benchmark (warm-up, p50/p95); file size; mAP after conversion; an image-size sweep.</small></td>
-<td>3 &middot; toolchains<br><a href="lectures/09_Embedded_CV.html#/toolchains">lecture slide</a></td>
+<td>3 &middot; toolchains<br><a href="lectures/09_Embedded_CV.html#/formats">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/03-export-and-benchmark-every-format.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/03-export-and-benchmark-every-format.ipynb">View</a> &middot; <a href="LAB/Lab_9/03-export-and-benchmark-every-format.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-9d" class="even">
 <td style="text-align:center;"><strong>9D</strong></td>
 <td><strong>Classical CV for microcontrollers</strong><br><small>Frame differencing and a running background at 160&times;120, operation counting (24&nbsp;000&times; cheaper than YOLO), red-ball centroid tracking, and a motion gate that wakes the network only when needed.</small></td>
-<td>4 &middot; classical CV<br><a href="lectures/09_Embedded_CV.html#/why-classical">lecture slide</a></td>
+<td>4 &middot; classical CV<br><a href="lectures/09_Embedded_CV.html#/classical">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb">View</a> &middot; <a href="LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-9e" class="odd">
 <td style="text-align:center;"><strong>9E</strong></td>
 <td><strong>Device shoot-out analysis</strong><br><small>FPS/W and FPS/$, the landscape chart, the Pareto front, a weighted decision with sensitivity analysis, TOPSIS and radar charts, on the reference data and then on your class's measured results.</small></td>
-<td>10 &middot; comparison<br><a href="lectures/09_Embedded_CV.html#/pareto">lecture slide</a></td>
+<td>10 &middot; comparison<br><a href="lectures/09_Embedded_CV.html#/advisor">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">View</a> &middot; <a href="LAB/Lab_9/05-device-shootout-analysis.ipynb" download>Download</a></td>
 </tr>
 <tr class="even">
 <td style="text-align:center;"><strong>A</strong></td>
 <td><strong>Pi&nbsp;5 + Hailo AI HAT+</strong><br><small>Check the NPU, zero-code rpicam demos, your own Picamera2 + Hailo loop, CPU (NCNN) vs NPU, a people counter, the hailo-apps pipelines and compiling a custom <code>.hef</code>.</small></td>
-<td>5 &middot; Hailo<br><a href="lectures/09_Embedded_CV.html#/hailo-python">lecture slide</a></td>
+<td>5 &middot; Hailo<br><a href="lectures/09_Embedded_CV.html#/hailo-code">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/hailo">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/hailo/README.md">README</a></td>
 </tr>
 <tr class="odd">
@@ -892,19 +892,19 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align:center;"><strong>D</strong></td>
 <td><strong>ESP32-CAM</strong><br><small>CameraWebServer, split computing with YOLO on a laptop or Pi, motion detection on the chip, and an Edge Impulse FOMO detector on the ESP32.</small></td>
-<td>8 &middot; microcontrollers<br><a href="lectures/09_Embedded_CV.html#/split-computing">lecture slide</a></td>
+<td>8 &middot; microcontrollers<br><a href="lectures/09_Embedded_CV.html#/esp32-patterns">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/esp32cam">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/esp32cam/README.md">README</a></td>
 </tr>
 <tr class="even">
 <td style="text-align:center;"><strong>E</strong></td>
 <td><strong>More accelerators</strong><br><small>Starters for the Pi AI Camera (IMX500), Coral USB, OAK-D (depth), RK3588, MaixCAM and OpenMV.</small></td>
-<td>9 &middot; more NPUs<br><a href="lectures/09_Embedded_CV.html#/imx500">lecture slide</a></td>
+<td>9 &middot; more NPUs<br><a href="lectures/09_Embedded_CV.html#/accel-gallery">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/more_devices">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/more_devices/README.md">README</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align:center;"><strong>&#9733;</strong></td>
 <td><strong>Class shoot-out</strong><br><small><code>benchmark.py</code>: the same person-accuracy test and 5-minute speed test on every device &rarr; one CSV row; 9E merges the class's rows for the comparative report.</small></td>
-<td>10 &middot; protocol<br><a href="lectures/09_Embedded_CV.html#/benchmark-protocol">lecture slide</a></td>
+<td>10 &middot; protocol<br><a href="lectures/09_Embedded_CV.html#/workshop">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/shootout">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/shootout/README.md">README</a></td>
 </tr>
 </tbody>

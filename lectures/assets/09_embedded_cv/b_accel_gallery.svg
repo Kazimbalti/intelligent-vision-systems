@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif">
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="500.0" y="34" font-size="26" text-anchor="middle" font-weight="700" fill="#28568a">Four more ways to add an AI accelerator</text>
+<rect x="60" y="110" width="170" height="150" rx="10" fill="#1f7a55" stroke="#0f4d34" stroke-width="3"/>
+<circle cx="145" cy="180" r="42" fill="#374151"/><circle cx="145" cy="180" r="28.560000000000002" fill="#0b1220"/><circle cx="145" cy="180" r="15.96" fill="#1e3a8a"/><circle cx="137.44" cy="171.6" r="5.04" fill="#93c5fd"/>
+<rect x="115" y="250" width="60" height="18" rx="3" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+<rect x="60" y="285" width="170" height="22" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="145.0" y="299.85" font-size="11" text-anchor="middle" fill="#1f2933" font-weight="700">pixel layer 12 MP</text>
+<rect x="60" y="309" width="170" height="30" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<text x="145.0" y="328.2" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">logic: DSP + 8 MB</text>
+<text x="145" y="370" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">Raspberry Pi AI Camera</text>
+<text x="145" y="390" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">Sony IMX500: AI inside the sensor</text>
+<text x="145" y="408" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">~$70 · works on a Pi Zero 2 W</text>
+<rect x="290" y="140" width="180" height="80" rx="12" fill="#e5e7eb" stroke="#6b7280" stroke-width="3"/>
+<rect x="340" y="160" width="70" height="40" rx="4" fill="#0f172a" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="375.0" y="184.2" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">Edge TPU</text>
+<rect x="465" y="165" width="26" height="30" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="478.0" y="183.5" font-size="10" text-anchor="middle" fill="#1f2933" font-weight="700">C</text>
+<circle cx="315" cy="180" r="6" fill="#ffffff" stroke="#6b7280"/>
+<text x="380" y="370" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">Google Coral USB</text>
+<text x="380" y="390" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">Edge TPU 4 TOPS · ~2 W</text>
+<text x="380" y="408" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">plug into any USB host (legacy)</text>
+<rect x="530" y="140" width="200" height="70" rx="12" fill="#111827" stroke="#000" stroke-width="2"/>
+<circle cx="560" cy="175" r="16" fill="#374151"/><circle cx="560" cy="175" r="10.88" fill="#0b1220"/><circle cx="560" cy="175" r="6.08" fill="#1e3a8a"/><circle cx="557.12" cy="171.8" r="1.92" fill="#93c5fd"/>
+<circle cx="700" cy="175" r="16" fill="#374151"/><circle cx="700" cy="175" r="10.88" fill="#0b1220"/><circle cx="700" cy="175" r="6.08" fill="#1e3a8a"/><circle cx="697.12" cy="171.8" r="1.92" fill="#93c5fd"/>
+<circle cx="630" cy="175" r="22" fill="#374151"/><circle cx="630" cy="175" r="14.96" fill="#0b1220"/><circle cx="630" cy="175" r="8.36" fill="#1e3a8a"/><circle cx="626.04" cy="170.6" r="2.6399999999999997" fill="#93c5fd"/>
+<text x="560" y="230" font-size="12" text-anchor="middle" fill="#5b6b7b" font-weight="400">mono L</text>
+<text x="630" y="230" font-size="12" text-anchor="middle" fill="#5b6b7b" font-weight="400">colour 12 MP</text>
+<text x="700" y="230" font-size="12" text-anchor="middle" fill="#5b6b7b" font-weight="400">mono R</text>
+<path d="M560 250 L 630 310 L 700 250" stroke="#ea580c" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<text x="630" y="330" font-size="13" text-anchor="middle" fill="#ea580c" font-weight="700">stereo → depth z</text>
+<text x="630" y="370" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">Luxonis OAK-D</text>
+<text x="630" y="390" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">RVC2 VPU: detect + depth on camera</text>
+<text x="630" y="408" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">boxes in metres (x, y, z) over USB</text>
+<rect x="780" y="110" width="170" height="150" rx="10" fill="#1f7a55" stroke="#0f4d34" stroke-width="3"/>
+<circle cx="794" cy="124" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="936" cy="124" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="794" cy="246" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<circle cx="936" cy="246" r="7" fill="#f8fafc" stroke="#d4a017" stroke-width="3"/>
+<rect x="836" y="146" width="4" height="4" fill="#9ca3af"/><rect x="836" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="846" y="146" width="4" height="4" fill="#9ca3af"/><rect x="846" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="856" y="146" width="4" height="4" fill="#9ca3af"/><rect x="856" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="866" y="146" width="4" height="4" fill="#9ca3af"/><rect x="866" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="876" y="146" width="4" height="4" fill="#9ca3af"/><rect x="876" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="886" y="146" width="4" height="4" fill="#9ca3af"/><rect x="886" y="220" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="156" width="4" height="4" fill="#9ca3af"/><rect x="900" y="156" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="166" width="4" height="4" fill="#9ca3af"/><rect x="900" y="166" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="176" width="4" height="4" fill="#9ca3af"/><rect x="900" y="176" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="186" width="4" height="4" fill="#9ca3af"/><rect x="900" y="186" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="196" width="4" height="4" fill="#9ca3af"/><rect x="900" y="196" width="4" height="4" fill="#9ca3af"/>
+<rect x="826" y="206" width="4" height="4" fill="#9ca3af"/><rect x="900" y="206" width="4" height="4" fill="#9ca3af"/>
+<rect x="830" y="150" width="70" height="70" rx="3" fill="#111827" stroke="#000" stroke-width="2"/>
+<text x="865.0" y="182.6" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">RK3588</text>
+<text x="865.0" y="195.79999999999998" font-size="12" text-anchor="middle" fill="#e5e7eb" font-weight="700">NPU</text>
+<rect x="920" y="140" width="36" height="40" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="938.0" y="163.5" font-size="10" text-anchor="middle" fill="#1f2933" font-weight="700">USB</text>
+<rect x="920" y="195" width="36" height="40" rx="3" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+<text x="938.0" y="218.5" font-size="10" text-anchor="middle" fill="#1f2933" font-weight="700">LAN</text>
+<text x="865" y="370" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">RK3588 board (Orange Pi 5…)</text>
+<text x="865" y="390" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">8 CPU cores + 6 TOPS NPU</text>
+<text x="865" y="408" font-size="13" text-anchor="middle" fill="#5b6b7b" font-weight="400">many H.265 streams · RKNN</text>
+<rect x="110" y="450" width="780" height="70" rx="10" fill="#eff6ff" stroke="#28568a" stroke-width="2"/>
+<text x="500" y="480" font-size="18" text-anchor="middle" fill="#28568a" font-weight="700">Where does the AI run?  in the SENSOR · in a USB STICK · in the CAMERA · in the SoC</text>
+<text x="500" y="505" font-size="15" text-anchor="middle" fill="#5b6b7b" font-weight="400">the closer to the sensor, the less data moves, the less power and the less flexibility</text>
+<text x="990" y="554" font-size="11" text-anchor="end" fill="#94a3b8">simplified drawing, not to scale</text>
+</svg>
