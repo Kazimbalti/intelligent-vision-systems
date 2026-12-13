@@ -60,3 +60,20 @@ LAB/Lab_8/**/*.jsonl
 LAB/Lab_8/**/*.csv
 lectures/Lecture_8/project_videos/
 lectures/Lecture_8/project_guides/
+lectures/Lecture_9/_build/
+# Outputs produced when students run Lab 9 (weights, exports, runs, datasets, logs, snapshots)
+LAB/Lab_9/**/*.pt
+LAB/Lab_9/**/*.onnx
+LAB/Lab_9/**/*.engine
+LAB/Lab_9/**/*.hef
+LAB/Lab_9/**/*.tflite
+LAB/Lab_9/**/*_model/
+LAB/Lab_9/**/runs/
+LAB/Lab_9/**/datasets/
+LAB/Lab_9/**/alarms/
+LAB/Lab_9/**/snap_*.jpg
+LAB/Lab_9/**/*.mp4
+LAB/Lab_9/**/*.avi
+LAB/Lab_9/**/*.csv
+!LAB/Lab_9/shootout/reference_results.csv
+LAB/Lab_9/**/__pycache__/

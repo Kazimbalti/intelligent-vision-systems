@@ -1,0 +1,18 @@
+# Lab 9 — Computer Vision on Embedded Devices (companion to Lecture 9)
+# Python 3.10-3.12.  Laptop / Colab:  pip install -r requirements.txt
+# Raspberry Pi 5: picamera2 and the Hailo Python bindings come from apt (python3-picamera2, hailo-all);
+#                 make the venv with --system-site-packages and install only ultralytics + ncnn from pip.
+# Jetson: use the jetson-inference and Ultralytics containers (see jetson/README.md).
+numpy
+opencv-python
+matplotlib
+pandas
+scikit-learn         # 9B: the digits network
+ultralytics          # YOLO26 / YOLO11 / YOLOv8, export to every format (tested with 8.4.x)
+onnx
+onnxruntime          # 9C
+openvino             # 9C (FP32 + INT8)
+ncnn                 # 9C + Raspberry Pi CPU
+requests             # esp32cam/01_stream_client.py
+jupyter
+ipykernel

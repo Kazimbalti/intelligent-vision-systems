@@ -176,6 +176,7 @@ window.Quarto = {
   <li><a href="#lab-7-project-1" id="toc-lab-7-project-1" class="nav-link" data-scroll-target="#lab-7-project-1">Project 1: implement one new paper</a></li>
   <li><a href="#lab-8-yolo" id="toc-lab-8-yolo" class="nav-link" data-scroll-target="#lab-8-yolo">Lab 8 YOLO on the Edge</a></li>
   <li><a href="#lab-8-final-projects" id="toc-lab-8-final-projects" class="nav-link" data-scroll-target="#lab-8-final-projects">Final projects: restaurant &amp; padel</a></li>
+  <li><a href="#lab-9-embedded" id="toc-lab-9-embedded" class="nav-link" data-scroll-target="#lab-9-embedded">Lab 9 Embedded CV workshop</a></li>
   <li><a href="#research-papers" id="toc-research-papers" class="nav-link" data-scroll-target="#research-papers">Reading &amp; Implementing Research Papers</a></li>
   <li><a href="#opencv5-deep-dive" id="toc-opencv5-deep-dive" class="nav-link" data-scroll-target="#opencv5-deep-dive">OpenCV 5.0 Deep Dive</a></li>
   <li><a href="#capstone-project" id="toc-capstone-project" class="nav-link" data-scroll-target="#capstone-project">Capstone Project</a>
@@ -275,9 +276,9 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align:center;">9</td>
 <td><strong>Lab 9</strong></td>
-<td><strong>Build a Real-World CV System.</strong></td>
-<td>Plan the project and design its architecture; measure the size of an object in 2-D (using calibration); build a defect-recognition system; integrate a database (SQLite/MySQL) to log results.</td>
-<td>An end-to-end measuring / defect system logging to a database.</td>
+<td><strong>Computer Vision on Embedded Devices (workshop).</strong> Hands-on companion to <a href="lectures/09_Embedded_CV.html">Lecture&nbsp;9</a>.</td>
+<td>Five notebooks: (9A) edge budgets; (9B) INT8 quantisation from scratch; (9C) export &amp; benchmark every format; (9D) classical CV for microcontrollers; (9E) shoot-out analysis (Pareto, weighted scoring, TOPSIS). Device stations: Pi&nbsp;5 + Hailo, Pi&nbsp;5 + Fusion HAT+, Jetson, ESP32-CAM, more NPUs; then the class shoot-out. <a href="#lab-9-embedded">Details</a>.</td>
+<td>9A&ndash;9E with every check passing; station log; shoot-out CSV row; 2-page comparative report.</td>
 </tr>
 <tr class="even">
 <td style="text-align:center;">10</td>
@@ -820,6 +821,95 @@ window.Quarto = {
 </tbody></table></div>
 <p><strong>Hand in:</strong> a GitHub repository (one script per step, a README that says how to run it), the report, a 2-minute demo video and an AI-use declaration. Marked with the <a href="#grading-rubric">capstone rubric</a> (technical 30&nbsp;% &middot; real time on the Pi 25&nbsp;% &middot; rigour 20&nbsp;% &middot; report 15&nbsp;% &middot; demo 10&nbsp;%). You may use Ultralytics, OpenCV and any library; the <strong>logic</strong> (zones, timers, identities, statistics) must be your own code that you can explain line by line.</p>
 </section>
+</section>
+
+<section id="lab-9-embedded" class="level2">
+<style>#lab-9-embedded tr[id]{scroll-margin-top:90px}#lab-9-embedded tr:target td{background:#fff4cc;transition:background .6s}</style>
+<h2 class="anchored" data-anchor-id="lab-9-embedded">Lab 9 &mdash; Computer Vision on Embedded Devices (workshop)</h2>
+<p>Lab 9 is the hands-on half of <a href="lectures/09_Embedded_CV.html"><strong>Lecture 9 &mdash; Computer Vision on Embedded Devices</strong></a> (<a href="lectures/pdf/09_Embedded_CV.pdf">PDF</a>). Five notebooks build the skills on any laptop; on workshop day groups rotate through the device stations and finish with a class <strong>shoot-out</strong>: the same measurement on every device, analysed together.</p>
+<div class="d-flex gap-4 flex-wrap align-items-start mb-3">
+<img src="lectures/assets/09_embedded_cv/g_landscape.png" alt="Embedded vision devices plotted by speed against price, bubble size showing power" style="width:340px; max-width:100%; border-radius:6px;">
+<div style="flex:1; min-width:260px;">
+<p class="mb-2"><strong>How to run:</strong> click <em>Colab</em>, then <em>File &rarr; Save a copy in Drive</em>. All five notebooks run on the free <strong>CPU</strong>. Locally: <code>pip install -r <a href="LAB/Lab_9/requirements.txt">requirements.txt</a></code>. Built-in &#x2705; checks give a &#x1F4A1; hint, never the answer; <a href="LAB/Lab_9/AGENTS.md"><code>AGENTS.md</code></a> puts AI tools in tutor mode.</p>
+<p class="mb-2"><strong>Workshop day:</strong> groups of 3 (driver &middot; navigator &middot; scientist), four stations &times; 35 minutes, then the 45-minute shoot-out. Every station README lists the kit, the steps, &ldquo;done when&rdquo; and what to log. Every Python station script also runs on a laptop (<code>--backend ultralytics --source 0</code>, <code>--dry-run</code> for servos). Overview: <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/README.md">Lab 9 README</a>.</p>
+<p class="mb-2"><strong>Safety:</strong> Fusion HAT+ battery inserted and charged; servos never on the Pi&rsquo;s 5&nbsp;V pin; ESP32 boards on a solid 5&nbsp;V supply; no Wi-Fi passwords in code you hand in.</p>
+<p class="mb-0"><strong>Deliverable:</strong> 9A&ndash;9E with every check passing and the questions answered; your station log (commands, FPS, ms, watts, temperature, fixes); your group&rsquo;s <code>results.csv</code> row(s); and a <strong>2-page comparative report</strong> (marking 20: protocol 6 &middot; charts 4 &middot; decision justified with numbers 6 &middot; limitations 4) with an AI-use declaration.</p>
+</div>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup><col style="width: 6%"><col style="width: 50%"><col style="width: 22%"><col style="width: 22%"></colgroup>
+<thead><tr class="header"><th style="text-align:center;">Part</th><th>What you do</th><th>Lecture 9 level</th><th>Notebook / folder</th></tr></thead>
+<tbody>
+<tr id="lab-9a" class="odd">
+<td style="text-align:center;"><strong>9A</strong></td>
+<td><strong>Edge budgets</strong><br><small>Frame memory vs an ESP32's SRAM, sequential vs pipelined FPS, a real pipeline timed, Amdahl's law, TOPS &rarr; FPS, energy per inference and battery life with duty cycling; three design questions.</small></td>
+<td>1&ndash;2 &middot; budgets, TOPS<br><a href="lectures/09_Embedded_CV.html#/pipeline">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/01-edge-budgets.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/01-edge-budgets.ipynb">View</a> &middot; <a href="LAB/Lab_9/01-edge-budgets.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-9b" class="even">
+<td style="text-align:center;"><strong>9B</strong></td>
+<td><strong>INT8 quantisation from scratch</strong><br><small>Symmetric, asymmetric and per-channel quantisation in NumPy, calibration, a fully integer forward pass with INT32 accumulators, and accuracy from 8 down to 2 bits; what a bad calibration set does.</small></td>
+<td>3 &middot; making models fit<br><a href="lectures/09_Embedded_CV.html#/quantisation">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/02-int8-quantization-from-scratch.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/02-int8-quantization-from-scratch.ipynb">View</a> &middot; <a href="LAB/Lab_9/02-int8-quantization-from-scratch.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-9c" class="odd">
+<td style="text-align:center;"><strong>9C</strong></td>
+<td><strong>Export &amp; benchmark every format</strong><br><small>YOLO26n to ONNX, OpenVINO FP32/INT8 and NCNN; an honest benchmark (warm-up, p50/p95); file size; mAP after conversion; an image-size sweep.</small></td>
+<td>3 &middot; toolchains<br><a href="lectures/09_Embedded_CV.html#/toolchains">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/03-export-and-benchmark-every-format.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/03-export-and-benchmark-every-format.ipynb">View</a> &middot; <a href="LAB/Lab_9/03-export-and-benchmark-every-format.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-9d" class="even">
+<td style="text-align:center;"><strong>9D</strong></td>
+<td><strong>Classical CV for microcontrollers</strong><br><small>Frame differencing and a running background at 160&times;120, operation counting (24&nbsp;000&times; cheaper than YOLO), red-ball centroid tracking, and a motion gate that wakes the network only when needed.</small></td>
+<td>4 &middot; classical CV<br><a href="lectures/09_Embedded_CV.html#/why-classical">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb">View</a> &middot; <a href="LAB/Lab_9/04-classical-cv-for-microcontrollers.ipynb" download>Download</a></td>
+</tr>
+<tr id="lab-9e" class="odd">
+<td style="text-align:center;"><strong>9E</strong></td>
+<td><strong>Device shoot-out analysis</strong><br><small>FPS/W and FPS/$, the landscape chart, the Pareto front, a weighted decision with sensitivity analysis, TOPSIS and radar charts, on the reference data and then on your class's measured results.</small></td>
+<td>10 &middot; comparison<br><a href="lectures/09_Embedded_CV.html#/pareto">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">View</a> &middot; <a href="LAB/Lab_9/05-device-shootout-analysis.ipynb" download>Download</a></td>
+</tr>
+<tr class="even">
+<td style="text-align:center;"><strong>A</strong></td>
+<td><strong>Pi&nbsp;5 + Hailo AI HAT+</strong><br><small>Check the NPU, zero-code rpicam demos, your own Picamera2 + Hailo loop, CPU (NCNN) vs NPU, a people counter, the hailo-apps pipelines and compiling a custom <code>.hef</code>.</small></td>
+<td>5 &middot; Hailo<br><a href="lectures/09_Embedded_CV.html#/hailo-python">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/hailo">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/hailo/README.md">README</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align:center;"><strong>B</strong></td>
+<td><strong>Pi&nbsp;5 + Fusion HAT+</strong><br><small>HAT check (servos, battery, speaker), an NPU pan-tilt tracker with a PID loop, a vision alarm, and CPU vs NPU tracking stability.</small></td>
+<td>6 &middot; vision &rarr; control<br><a href="lectures/09_Embedded_CV.html#/fusion-code">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/fusion_hat">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/fusion_hat/README.md">README</a></td>
+</tr>
+<tr class="even">
+<td style="text-align:center;"><strong>C</strong></td>
+<td><strong>NVIDIA Jetson</strong><br><small>JetPack and power mode, jetson-inference detectNet, the CSI camera via GStreamer in OpenCV, and PyTorch vs TensorRT FP16/INT8.</small></td>
+<td>7 &middot; Jetson<br><a href="lectures/09_Embedded_CV.html#/jetson-trt">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/jetson">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/jetson/README.md">README</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align:center;"><strong>D</strong></td>
+<td><strong>ESP32-CAM</strong><br><small>CameraWebServer, split computing with YOLO on a laptop or Pi, motion detection on the chip, and an Edge Impulse FOMO detector on the ESP32.</small></td>
+<td>8 &middot; microcontrollers<br><a href="lectures/09_Embedded_CV.html#/split-computing">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/esp32cam">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/esp32cam/README.md">README</a></td>
+</tr>
+<tr class="even">
+<td style="text-align:center;"><strong>E</strong></td>
+<td><strong>More accelerators</strong><br><small>Starters for the Pi AI Camera (IMX500), Coral USB, OAK-D (depth), RK3588, MaixCAM and OpenMV.</small></td>
+<td>9 &middot; more NPUs<br><a href="lectures/09_Embedded_CV.html#/imx500">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/more_devices">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/more_devices/README.md">README</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align:center;"><strong>&#9733;</strong></td>
+<td><strong>Class shoot-out</strong><br><small><code>benchmark.py</code>: the same person-accuracy test and 5-minute speed test on every device &rarr; one CSV row; 9E merges the class's rows for the comparative report.</small></td>
+<td>10 &middot; protocol<br><a href="lectures/09_Embedded_CV.html#/benchmark-protocol">lecture slide</a></td>
+<td style="white-space:nowrap;"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/shootout">Scripts</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/shootout/README.md">README</a></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section id="research-papers" class="level2">

@@ -1,0 +1,17 @@
+device,family,backend,model,imgsz,precision,fps,p50_ms,p95_ms,watts,price,temp_c,person_f1,s_speed,s_eff,s_cost,s_ease,s_eco,s_flex,note
+ESP32-CAM,MCU,C++ library (int8),,,,4,,,0.8,10,,,1,3,5,3,2,1,"indicative: FOMO 96×96 (Edge Impulse), ~2-6 FPS"
+ESP32-S3-EYE,MCU,.espdl (int8/int16),,,,5,,,1.0,45,,,1,4,4,2,2,2,"indicative: face / pedestrian detect; YOLO11n small input, a few FPS"
+ESP32-P4,MCU,.espdl,,,,8,,,1.5,55,,,2,4,4,2,2,2,"indicative: YOLO11n / YOLO26n (ESP-DL), several FPS"
+Grove Vision AI V2,MCU+NPU,".tflite (Vela, int8)",,,,15,,,0.35,16,,,2,5,5,4,2,2,"indicative: YOLOv8n-class at 192×192, ~10-20 FPS"
+OpenMV / Nicla,MCU,.tflite (int8),,,,20,,,0.6,90,,,2,4,3,5,3,2,indicative: colour blobs / AprilTags 20-60 FPS; FOMO ~10 FPS
+MaixCAM,SoC+NPU,.mud / .cvimodel,,,,25,,,1.5,45,,,3,5,5,4,2,3,"indicative: YOLO11n 320×224, ~20-30 FPS"
+Pi AI Camera,Smart sensor,.rpk (packaged),,,,30,,,2.5,85,,,3,4,4,4,3,2,indicative: MobileNet-SSD / YOLO11n at sensor frame rate (~30 FPS)
+Pi 5 CPU,SBC,NCNN / ONNX,,,,12,,,7.0,80,,,2,2,4,5,5,5,"indicative: YOLO26n NCNN: ~15 FPS @640, ~30 @320 (inference only)"
+Pi 5 + Hailo-8L,SBC+NPU,.hef (compiled),,,,60,,,9.0,150,,,4,4,4,4,4,4,indicative: YOLOv8s ~110 FPS chip (Model Zoo); 30-60 FPS live camera
+Pi 5 + Hailo-8,SBC+NPU,.hef (compiled for hailo8),,,,120,,,10.0,190,,,5,5,3,4,4,4,indicative: YOLOv8s several hundred FPS chip; PCIe/camera limit live FPS
+Pi 5 + Hailo-10H,SBC+NPU,.hef (hailo10h),,,,100,,,11.0,210,,,5,4,3,3,3,4,indicative: YOLOv8s ~166 FPS chip (Model Zoo v5); also LLM/VLM
+Pi 5 + Coral,USB NPU,_edgetpu.tflite,,,,50,,,9.0,140,,,3,4,4,2,2,2,indicative: MobileNet-SSD ~70-100 FPS; YOLO splits CPU/TPU
+OAK-D (+Pi 5),Smart camera,.blob / NN archive,,,,30,,,9.5,380,,,3,3,2,4,3,3,indicative: YOLOv6n 416 ~30 FPS + stereo depth on the camera
+RK3588,SoC+NPU,.rknn,,,,40,,,8.0,130,,,4,4,4,2,3,4,indicative: YOLO11n 640 ~25-50 FPS (NPU)
+Jetson Nano,GPU module,TensorRT .engine,,,,25,,,7.5,99,,,3,2,4,2,3,4,indicative: SSD-MobileNet-v2 300×300 ~39 FPS (NVIDIA); YOLO-n FP16 ~15-25
+Orin Nano Super,GPU module,TensorRT .engine,,,,150,,,15.0,249,,,5,3,2,3,5,5,indicative: YOLO-n TensorRT FP16 ~3-6 ms; many streams
