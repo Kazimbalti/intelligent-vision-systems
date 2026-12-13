@@ -68,7 +68,7 @@ one place.
 | `syllabus.html` | Description, CLOs, prerequisites, textbooks, grading (40/20/30/10), policies, weekly topic map |
 | `schedule.html` | **16-week Monday** lecture+lab table with readings, matching the schedule docx |
 | `labs.html` | 15 Raspberry Pi 5 labs + capstone project, paper-implementation labs, OpenCV 5.0 deep dive, milestones, rubric, project bank |
-| `lectures/index.html` | Lecture list; `lectures/01_intro.html`…`16_capstone.html` are interactive reveal.js slides, one per week |
+| `lectures/index.html` | Lecture list; the lecture decks (`lectures/0N_*.html`, Lectures 1-9) are interactive reveal.js slides |
 | `code/index.html` | Runnable code samples (`code/samples/`, copied from `applied-cv-course/code/`) mapped to labs |
 | `assignments/index.html` | The 4-assignment bank (out/due weeks) from the schedule docx |
 | `tutorials/` | Tool setup guides (Raspberry Pi, Git, Python/Conda, VS Code, NumPy, Pydantic) — carried over from the source |

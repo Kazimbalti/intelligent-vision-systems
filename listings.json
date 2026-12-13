@@ -26,20 +26,9 @@
       "/lectures/05_Images_Colour_Filters.html",
       "/lectures/05_SDC_Lane_Finding.html",
       "/lectures/06_Camera_Calibration.html",
-      "/lectures/06_filtering_frequency_restoration_morphology.html",
       "/lectures/07_Paper_Implementation.html",
-      "/lectures/07_edges_features.html",
       "/lectures/08_YOLO_Edge.html",
-      "/lectures/08_descriptors_ransac.html",
-      "/lectures/09_Embedded_CV.html",
-      "/lectures/09_segmentation.html",
-      "/lectures/10_calibration_stereo.html",
-      "/lectures/11_flow_tracking.html",
-      "/lectures/12_recognition_nn.html",
-      "/lectures/13_cnn_papers.html",
-      "/lectures/14_edge_opencv5.html",
-      "/lectures/15_vit_review.html",
-      "/lectures/16_capstone.html"
+      "/lectures/09_Embedded_CV.html"
     ]
   }
 ]
