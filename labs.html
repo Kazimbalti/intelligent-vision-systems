@@ -750,25 +750,25 @@ window.Quarto = {
 <tr id="lab-8d" class="even">
 <td style="text-align:center;"><strong>8D</strong></td>
 <td><strong>Labels &amp; datasets</strong><br><small>xyxy &harr; YOLO conversions, Pascal VOC XML &rarr; YOLO, a 70/20/10 split, <code>data.yaml</code>, drawing labels to check them, <code>check_det_dataset</code>, and downloading a Roboflow export with Colab Secrets.</small></td>
-<td>5 &middot; your own data<br><a href="lectures/08_YOLO_Edge.html#/yolo-label-format">lecture slide</a></td>
+<td>5 &middot; your own data<br><a href="lectures/08_YOLO_Edge.html#/roboflow-steps">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/04-labels-and-datasets.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/04-labels-and-datasets.ipynb">View</a> &middot; <a href="LAB/Lab_8/04-labels-and-datasets.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-8e" class="odd">
 <td style="text-align:center;"><strong>8E</strong></td>
 <td><strong>Train YOLO26 on potholes</strong><br><small>Fine-tune YOLO26n (Roboflow, your own zip, or a synthetic set on a CPU); read <code>results.png</code>; P, R and F1 from the confusion matrix; choose a threshold; validate, predict, and a small ablation. Best on a free Colab T4.</small></td>
-<td>6 &middot; training &amp; metrics<br><a href="lectures/08_YOLO_Edge.html#/train-command">lecture slide</a></td>
+<td>6 &middot; training &amp; metrics<br><a href="lectures/08_YOLO_Edge.html#/lab-8-overview">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/05-train-yolo26-potholes.ipynb">View</a> &middot; <a href="LAB/Lab_8/05-train-yolo26-potholes.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-8f" class="even">
 <td style="text-align:center;"><strong>8F</strong></td>
 <td><strong>Export &amp; benchmark for the Pi</strong><br><small>Export to ONNX and NCNN at 640 and 320, an honest benchmark (warm-up, median, whole loop), file sizes, why x86 and ARM rank formats differently, the Pi&nbsp;5 numbers, and checking that NCNN gives the same boxes.</small></td>
-<td>7 &middot; export<br><a href="lectures/08_YOLO_Edge.html#/export-formats">lecture slide</a></td>
+<td>7 &middot; export<br><a href="lectures/08_YOLO_Edge.html#/pi-scripts">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb">View</a> &middot; <a href="LAB/Lab_8/06-export-and-benchmark-for-the-pi.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-8g" class="odd">
 <td style="text-align:center;"><strong>8G</strong></td>
 <td><strong>Bug hunt &#x1F41E; (pairs)</strong><br><small>Eight real YOLO mistakes: xywh drawn as corners, swapped W/H in labels, RGB vs BGR, off-by-one class ids, a lying FPS counter, a negative IoU, missing label folders and a pan-tilt controller that runs away.</small></td>
-<td>pitfalls<br><a href="lectures/08_YOLO_Edge.html#/pitfalls">lecture slide</a></td>
+<td>pitfalls<br><a href="lectures/08_YOLO_Edge.html#/lab-8-overview">lecture slide</a></td>
 <td style="white-space:nowrap;"><a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/07-yolo-bug-hunt.ipynb">Colab</a> &middot; <a href="https://github.com/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_8/07-yolo-bug-hunt.ipynb">View</a> &middot; <a href="LAB/Lab_8/07-yolo-bug-hunt.ipynb" download>Download</a></td>
 </tr>
 <tr id="lab-8h" class="even">
@@ -783,7 +783,7 @@ window.Quarto = {
 
 <section id="lab-8-final-projects" class="level3">
 <h3 class="anchored" data-anchor-id="lab-8-final-projects">Final projects &mdash; restaurant analytics or padel analytics</h3>
-<p>The final project is the course <a href="#capstone-project">Capstone / Lab Project (30&nbsp;marks)</a>: one real-time YOLO system, built step by step, measured honestly and demonstrated live on the Raspberry&nbsp;Pi&nbsp;5. Choose <strong>A</strong> or <strong>B</strong> (or propose your own YOLO system with the same depth). Lecture slides: <a href="lectures/08_YOLO_Edge.html#/proj-a-overview">Project A guide</a>, <a href="lectures/08_YOLO_Edge.html#/proj-b-overview">Project B guide</a>, <a href="lectures/08_YOLO_Edge.html#/project-handin">milestones &amp; marks</a>.</p>
+<p>The final project is the course <a href="#capstone-project">Capstone / Lab Project (30&nbsp;marks)</a>: one real-time YOLO system, built step by step, measured honestly and demonstrated live on the Raspberry&nbsp;Pi&nbsp;5. Choose <strong>A</strong> or <strong>B</strong> (or propose your own YOLO system with the same depth). Lecture slides: <a href="lectures/08_YOLO_Edge.html#/proj-a-overview">Project A guide</a>, <a href="lectures/08_YOLO_Edge.html#/proj-b-overview">Project B guide</a>, <a href="lectures/08_YOLO_Edge.html#/proj-a-overview">milestones &amp; marks</a>.</p>
 <p><strong>The design rule.</strong> Build in small steps. Each step gives a result you can <em>see</em> on the video; that result has one problem; the next step fixes it. Keep one script per step, named exactly as in the index below (<code>phase_1/01_people_detection.py</code>, <code>phase_1/02_&hellip;</code>) so you can show the progression, and write your report the same way: <em>result &rarr; problem &rarr; fix &rarr; measured improvement</em>.</p>
 
 <h4>Project A &mdash; Restaurant analytics from a CCTV camera</h4>
