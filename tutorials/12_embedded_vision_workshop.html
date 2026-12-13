@@ -189,10 +189,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#station-c" id="toc-station-c" class="nav-link" data-scroll-target="#station-c">4 · Station C: NVIDIA Jetson (Nano or Orin Nano Super)</a></li>
   <li><a href="#station-d" id="toc-station-d" class="nav-link" data-scroll-target="#station-d">5 · Station D: ESP32-CAM and microcontrollers</a></li>
   <li><a href="#station-e" id="toc-station-e" class="nav-link" data-scroll-target="#station-e">6 · Station E: more accelerators (pick one)</a></li>
-  <li><a href="#shootout" id="toc-shootout" class="nav-link" data-scroll-target="#shootout">7 · The shoot-out: one test, every device</a></li>
-  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">8 · Make sense of the numbers</a></li>
-  <li><a href="#log-sheet" id="toc-log-sheet" class="nav-link" data-scroll-target="#log-sheet">9 · Log sheet (print this)</a></li>
-  <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report">10 · Hand-in and marking</a></li>
+  <li><a href="#pick" id="toc-pick" class="nav-link" data-scroll-target="#pick">7 · Pick a device for your own project (worksheet)</a></li>
+  <li><a href="#shootout" id="toc-shootout" class="nav-link" data-scroll-target="#shootout">8 · The shoot-out: one test, every device</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">9 · Make sense of the numbers</a></li>
+  <li><a href="#log-sheet" id="toc-log-sheet" class="nav-link" data-scroll-target="#log-sheet">10 · Log sheet (print this)</a></li>
+  <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report">11 · Hand-in and marking</a></li>
   </ul>
 </nav>
     </div>
@@ -258,7 +259,7 @@ and the class builds one comparison table.</p>
 <div style="border-top-color:#dc2626"><b>★ Shoot-out</b>same test on every board → one CSV</div>
 </div>
 <h3>Three roles (swap at every station)</h3>
-<table class="ws-table"><thead><tr><th>Role</th><th>Job</th></tr></thead><tbody><tr><td>🎮 Driver</td><td>types the commands, only the driver touches the keyboard</td></tr><tr><td>🧭 Navigator</td><td>reads this page aloud, checks each <i>done when</i> before you move on</td></tr><tr><td>🔬 Scientist</td><td>fills the log sheet (section 9): numbers, errors, and <b>why</b></td></tr></tbody></table>
+<table class="ws-table"><thead><tr><th>Role</th><th>Job</th></tr></thead><tbody><tr><td>🎮 Driver</td><td>types the commands, only the driver touches the keyboard</td></tr><tr><td>🧭 Navigator</td><td>reads this page aloud, checks each <i>done when</i> before you move on</td></tr><tr><td>🔬 Scientist</td><td>fills the log sheet (section 10): numbers, errors, and <b>why</b></td></tr></tbody></table>
 <h3>Every step on this page has the same four parts</h3>
 <ol><li><b>Run</b>: the exact command (copy button on the right of every code box).</li>
 <li><b>You should see</b>: an example of the output. Your numbers will differ; the <i>shape</i> should match.</li>
@@ -269,7 +270,7 @@ and the class builds one comparison table.</p>
 </section>
 <section id="plan" class="level2">
 <h2 class="anchored" data-anchor-id="plan">1 · The plan for the day</h2>
-<table class="ws-table"><thead><tr><th>Time</th><th>What</th><th>Output</th></tr></thead><tbody><tr><td>0:00</td><td>Lecture 9 (45 slides)</td><td>—</td></tr><tr><td>0:50</td><td>Briefing: roles, safety, how to log</td><td>groups and station order</td></tr><tr><td>1:00</td><td>Station rotation 1</td><td>log sheet rows</td></tr><tr><td>1:35</td><td>Station rotation 2</td><td>log sheet rows</td></tr><tr><td>2:10</td><td>Break (10 min)</td><td>—</td></tr><tr><td>2:20</td><td>Station rotation 3</td><td>log sheet rows</td></tr><tr><td>2:55</td><td>Station rotation 4</td><td>log sheet rows</td></tr><tr><td>3:30</td><td>Shoot-out: run <code>benchmark.py</code> on your last device</td><td>one CSV row</td></tr><tr><td>3:50</td><td>Class table + discussion (section 8)</td><td>Pareto chart on the projector</td></tr><tr><td>4:10</td><td>End</td><td>hand in: log sheet + CSV row; report within a week</td></tr></tbody></table>
+<table class="ws-table"><thead><tr><th>Time</th><th>What</th><th>Output</th></tr></thead><tbody><tr><td>0:00</td><td>Lecture 9 (45 slides)</td><td>—</td></tr><tr><td>0:50</td><td>Briefing: roles, safety, how to log</td><td>groups and station order</td></tr><tr><td>1:00</td><td>Station rotation 1</td><td>log sheet rows</td></tr><tr><td>1:35</td><td>Station rotation 2</td><td>log sheet rows</td></tr><tr><td>2:10</td><td>Break (10 min)</td><td>—</td></tr><tr><td>2:20</td><td>Station rotation 3</td><td>log sheet rows</td></tr><tr><td>2:55</td><td>Station rotation 4</td><td>log sheet rows</td></tr><tr><td>3:30</td><td>Shoot-out: run <code>benchmark.py</code> on your last device</td><td>one CSV row</td></tr><tr><td>3:50</td><td>Class table + discussion (section 9)</td><td>Pareto chart on the projector</td></tr><tr><td>4:10</td><td>End</td><td>hand in: log sheet + CSV row; report within a week</td></tr></tbody></table>
 <h3 id="before">Before the day (instructor or lab technician)</h3>
 <ul class="ws-check">
 <li>Flash <b>Raspberry Pi OS (64-bit, Bookworm or newer)</b> on every Pi 5; run <code>sudo apt full-upgrade</code> once with internet.</li>
@@ -277,7 +278,7 @@ and the class builds one comparison table.</p>
 <li>Fusion HAT+: <b>charge the batteries</b> the day before (about 2 h by USB-C). The HAT does not work without them.</li>
 <li>Jetson: pull the Docker images in advance (several GB): <code>dustynv/jetson-inference</code> and the Ultralytics JetPack image.</li>
 <li>ESP32-CAM: install Arduino IDE 2 and the <i>esp32 by Espressif</i> board package on the station laptop.</li>
-<li>Every station: a USB power meter, a printed copy of section 9, and <code>git clone</code> of the course repo in <code>~/Lab_9</code>.</li>
+<li>Every station: a USB power meter, a printed copy of section 10, and <code>git clone</code> of the course repo in <code>~/Lab_9</code>.</li>
 <li>Put the coco128 test images on each device (<code>benchmark.py</code> downloads them once if there is internet).</li>
 </ul>
 <div class="ws-warn"><b>⚠️ Careful</b> Hot boards: the Pi 5 and Hailo need the <b>active cooler</b>. Never touch the Jetson heatsink after a benchmark. Unplug power before you connect a HAT or a ribbon cable.</div>
@@ -335,7 +336,7 @@ button OK</pre><div class="ws-done"><b>✅ Done when</b> both servos sweep smoot
 <section id="station-c" class="level2">
 <h2 class="anchored" data-anchor-id="station-c">4 · Station C: NVIDIA Jetson (Nano or Orin Nano Super)</h2>
 
-<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/jetson">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/jetson-nano">🎞 Lecture slide: Meet the Jetson Nano</a></p>
+<p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/jetson">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/jetson-boards">🎞 Lecture slide: Meet the Jetson boards</a></p>
 <div class="ws-two"><figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_jetson_nano.svg" alt="Labelled Jetson Nano" style="max-width:100%;"><figcaption>Jetson Nano (2019): JetPack 4.6 is its last software. Barrel jack + jumper J48 for full power.</figcaption></figure>
 <figure class="ws-fig"><img src="../lectures/assets/09_embedded_cv/b_jetson_orin.svg" alt="Labelled Jetson Orin Nano Super" style="max-width:100%;"><figcaption>Orin Nano Super: JetPack 6, boots from NVMe, 7/15/25 W modes.</figcaption></figure></div>
 <p><b>Goal:</b> see why a GPU plus a compiler (TensorRT) is fast, and measure it.</p>
@@ -381,8 +382,27 @@ python 01_stream_client.py --url http://&lt;ip&gt;:81/stream</code></pre></div><
 <p>Log for every device: FPS, how hot the host gets, the host's CPU load (<code>top</code>), and one sentence on how hard it was to set up.</p>
 
 </section>
+<section id="pick" class="level2">
+<h2 class="anchored" data-anchor-id="pick">7 · Pick a device for your own project (worksheet)</h2>
+
+<p>Before you buy or borrow a board, answer these on paper. It takes 15 minutes and saves weeks.
+Slides: <a href="../lectures/09_Embedded_CV.html#/pick-questions">five questions</a> · <a href="../lectures/09_Embedded_CV.html#/ms-budget">millisecond budget</a> · <a href="../lectures/09_Embedded_CV.html#/runtime-map">runtime map</a>.</p>
+<h3>Step 1: the five questions</h3>
+<table class="ws-table ws-log"><thead><tr><th>Question</th><th>Your answer</th><th>Example: people counter at a shop door</th></tr></thead><tbody><tr><td>🎯 Task &amp; accuracy: classify, detect, segment or pose? How many classes?</td><td></td><td>detect 1 class (person)</td></tr><tr><td>📷 Data in: resolution, FPS, how many cameras, RGB / thermal / depth?</td><td></td><td>1 RGB camera, 640×640, 15 FPS</td></tr><tr><td>⚡ Power &amp; place: battery or mains? indoor / outdoor? heat, dust, space?</td><td></td><td>mains, indoor, small box above the door</td></tr><tr><td>🔌 Connections: camera link (CSI, USB, GigE)? how do you act (GPIO, Wi-Fi)?</td><td></td><td>CSI camera, Wi-Fi to a dashboard</td></tr><tr><td>👩‍💻 Team &amp; lifetime: Python? docs and community? will it still be sold?</td><td></td><td>Python team, needs good docs</td></tr></tbody></table>
+<h3>Step 2: the millisecond budget</h3>
+<p><b>model budget = (1000 ÷ FPS − decode − post − 20 % headroom) ÷ cameras</b></p>
+<p>Example: (1000 ÷ 15 = 66.7 ms) − 10 ms decode − 5 ms post − 13.3 ms headroom = <b>38 ms</b> for the model, on 1 camera.</p>
+<h3>Step 3: shortlist, then measure</h3>
+<ol><li><b>Rules:</b> cross out every device over your price, over your power tier, or without a runtime for your model (<a href="../lectures/09_Embedded_CV.html#/runtime-map">runtime map</a>).</li>
+<li><b>Shortlist</b> 2-3 devices with the <a href="../lectures/09_Embedded_CV.html#/decision-tree">decision tree</a> and the <a href="../lectures/09_Embedded_CV.html#/advisor">advisor demo</a>.</li>
+<li><b>Measure</b> each one with <code>benchmark.py</code> (section 8): is the <b>p95</b> below your budget? watts? person F1?</li>
+<li><b>Decide</b> with a weighted score, then change the weights ±20 %. If the winner changes, say so.</li></ol>
+<div class="ws-done"><b>✅ Done when</b> you have one device, one runtime / file format, the measured p95 against your budget, and one sentence on why the runner-up lost.</div>
+<div class="ws-why"><b>🧠 Why it matters</b> A slow task does not need a fast board. Rovai's bee counter takes one photo every 10 s, so a Raspberry Pi Zero 2W with YOLOv8n in NCNN is enough. Pick for the task, not the spec sheet.</div>
+
+</section>
 <section id="shootout" class="level2">
-<h2 class="anchored" data-anchor-id="shootout">7 · The shoot-out: one test, every device</h2>
+<h2 class="anchored" data-anchor-id="shootout">8 · The shoot-out: one test, every device</h2>
 
 <p class="ws-links"><a href="https://github.com/Kazimbalti/intelligent-vision-systems/tree/main/LAB/Lab_9/shootout">📁 Station folder on GitHub</a> · <a href="../lectures/09_Embedded_CV.html#/workshop">🎞 Lecture slide: The workshop</a></p>
 <p>A comparison is only fair when everyone measures <b>the same thing the same way</b>. <code>benchmark.py</code> does that for you:</p>
@@ -406,7 +426,7 @@ python benchmark.py --device &quot;jetson-nano&quot; --backend ultralytics --mod
 
 </section>
 <section id="analysis" class="level2">
-<h2 class="anchored" data-anchor-id="analysis">8 · Make sense of the numbers</h2>
+<h2 class="anchored" data-anchor-id="analysis">9 · Make sense of the numbers</h2>
 
 <p>Open <a href="https://colab.research.google.com/github/Kazimbalti/intelligent-vision-systems/blob/main/LAB/Lab_9/05-device-shootout-analysis.ipynb">Lab 9E in Colab</a>
 and load the class CSV (or the reference file <code>shootout/reference_results.csv</code>). It makes the charts for you.</p>
@@ -427,11 +447,11 @@ For a <b>battery camera trap</b> choose B; for a <b>60 FPS conveyor</b> choose A
 
 </section>
 <section id="log-sheet" class="level2">
-<h2 class="anchored" data-anchor-id="log-sheet">9 · Log sheet (print this)</h2>
+<h2 class="anchored" data-anchor-id="log-sheet">10 · Log sheet (print this)</h2>
 <p>Group: ______  Names: ____________________  Date: ________</p><table class="ws-table ws-log"><thead><tr><th>Station</th><th>Measure</th><th>Your value + one-line why</th></tr></thead><tbody><tr><td>A</td><td>Hailo chip (identify)</td><td></td></tr><tr><td>A</td><td>rpicam FPS: detect / pose / seg</td><td></td></tr><tr><td>A</td><td>own loop FPS: drawing on / off</td><td></td></tr><tr><td>A</td><td>CPU vs NPU: inference ×, end-to-end ×</td><td></td></tr><tr><td>A</td><td>people counter errors (of 10)</td><td></td></tr><tr><td>B</td><td>battery V</td><td></td></tr><tr><td>B</td><td>best Kp / Kd</td><td></td></tr><tr><td>B</td><td>false alarms in 2 min</td><td></td></tr><tr><td>B</td><td>CPU vs NPU: mean error, flips/s</td><td></td></tr><tr><td>C</td><td>model · JetPack · power mode</td><td></td></tr><tr><td>C</td><td>pre / infer / post ms</td><td></td></tr><tr><td>C</td><td>TensorRT FP16 speed-up, mAP change</td><td></td></tr><tr><td>D</td><td>IP and flashing problems</td><td></td></tr><tr><td>D</td><td>FPS at QVGA / VGA / SVGA</td><td></td></tr><tr><td>D</td><td>THRESH / MIN_PIXELS chosen</td><td></td></tr><tr><td>E</td><td>device · FPS · host CPU %</td><td></td></tr><tr><td>★</td><td>benchmark row (fps · p95 · W · F1)</td><td></td></tr></tbody></table><p class='small'>Print with your browser (Ctrl+P): the navigation bar is hidden in print.</p>
 </section>
 <section id="report" class="level2">
-<h2 class="anchored" data-anchor-id="report">10 · Hand-in and marking</h2>
+<h2 class="anchored" data-anchor-id="report">11 · Hand-in and marking</h2>
 <table class="ws-table"><thead><tr><th>What</th><th>Weight</th><th>Good looks like</th></tr></thead><tbody><tr><td>Notebooks 9A-9E (auto-checks pass)</td><td>30 %</td><td>every check prints ✓</td></tr><tr><td>Log sheet</td><td>20 %</td><td>numbers <b>and</b> a reason for each</td></tr><tr><td>Benchmark row</td><td>10 %</td><td>measured under load, note column filled</td></tr><tr><td>2-page comparison report</td><td>40 %</td><td>a brief, the shortlist, Pareto + weighted score, the sensitivity check, a clear choice and its limits</td></tr></tbody></table>
 <h3>Report template (2 pages)</h3>
 <ol><li><b>Brief</b> (3 lines): the task, the four budgets as numbers.</li>
